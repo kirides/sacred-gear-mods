@@ -5,15 +5,10 @@
   "art_id": 2011,
   "base": 1052,
   "name": { "en": "Star Mist" },
-  "description": { "en": "Poison Mist with a fountain of the game's glow sprite and a ring of stars of its own image (self test of the art emitters)." },
+  "description": { "en": "Made by the editor's writer (self test of the art emitters)." },
   "emitters": [
-    { "name": "fountain", "when": "use", "at": "caster", "height": 10, "texture": "PARTICLE_GLOW01.TGA", "duration": 3, "rate": 60,
-      "life": [0.8, 1.4], "size": [8, 14], "speed": [40, 90], "elevation": 80, "spread": 25, "gravity": 60,
-      "color_start": "#FFC040", "color_end": "#FF2000", "fade_in": 0.1, "fade_out": 0.6 },
-    { "name": "stars", "when": "use", "at": "caster", "delay": 0.3, "height": 40, "file": "fx/star_atlas.png", "atlas": 4, "duration": 2, "rate": 14,
-      "life": 1.6, "size": [16, 22], "speed": [10, 25], "elevation": 90, "spread": 10, "size_end": 1.6, "color_start": "#80D0FF",
-      "color_end": "#FFFFFF", "spin": 90, "rotation": [0, 360] },
-    { "name": "ring", "when": "use", "at": "caster", "height": 2, "file": "fx/ring.png", "additive": false, "duration": 2, "rate": 3, "life": 1.5,
-      "size": 10, "size_end": 6, "speed": 0, "spread": 0, "color_start": "#40FF40", "color_end": "#40FF40", "alpha": 0.9, "fade_in": 0.05, "fade_out": 0.7 }
+    { "name": "fountain", "when": "use", "at": "caster", "height": 10, "texture": "PARTICLE_GLOW01.TGA", "duration": 3, "rate": 60, "life": [0.8, 1.4], "size": [8, 14], "speed": [40, 90], "elevation": 80, "spread": 25, "gravity": 60, "color_start": "#FFC040", "color_end": "#FF2000", "fade_out": 0.6 },
+    { "name": "stars", "when": "use", "at": "caster", "delay": 0.3, "height": 40, "file": "fx/star_atlas.png", "atlas": 4, "duration": 2, "rate": 14, "life": 1.6, "size": [16, 22], "size_end": 1.6, "speed": [10, 25], "spread": 10, "color_start": "#80D0FF", "color_end": "#FFFFFF", "rotation": [0, 360], "spin": 90 },
+    { "name": "ring", "when": "use", "at": "caster", "height": 2, "file": "fx/ring.png", "additive": false, "duration": 2, "rate": 3, "life": 1.5, "size": 10, "size_end": 6, "speed": 0, "spread": 0, "color_start": "#40FF40", "color_end": "#40FF40", "alpha": 0.9, "fade_in": 0.05, "fade_out": 0.7 }
   ]
 }
