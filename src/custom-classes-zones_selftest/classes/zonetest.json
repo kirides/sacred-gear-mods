@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "id": "zonetest",
+  "name": { "en": "Zone test" },
+  "description": { "en": "A Seraphim whose Poison Mist copy leaves burning ground and a fire sentry." },
+  "body": "seraphim",
+  "arts": [
+    { "id": 2012, "learn": "start", "level": 5 }
+  ]
+}

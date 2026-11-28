@@ -1,0 +1,19 @@
+{
+  "format": 3,
+  "id": "fire-ground",
+  "kind": "copy",
+  "art_id": 2012,
+  "base": 1052,
+  "name": { "en": "Fire Ground" },
+  "description": { "en": "Made by the editor's writer (self test of the art zones and sentries)." },
+  "emitters": [
+    { "name": "flames", "when": "zone", "at": "caster", "texture": "PARTICLE_GLOW01.TGA", "duration": 8, "rate": 40, "life": [0.8, 1.4], "size": [10, 18], "speed": [5, 25], "elevation": 90, "spread": 60, "radius": 120, "height_start": 4, "color_start": "#FF8020", "color_end": "#C01000", "alpha": 0.8, "max": 200 },
+    { "name": "bolt", "when": "zone", "at": "caster", "texture": "PARTICLE_GLOW01.TGA", "duration": 0.5, "rate": 0, "burst": 14, "life": 0.6, "size": [10, 16], "speed": [20, 60], "spread": 90, "color_start": "#FFFFFF", "color_end": "#40A0FF" }
+  ],
+  "zones": [
+    { "name": "burning ground", "when": "use", "at": "caster", "radius": 130, "duration": 8, "interval": 1, "damage": [8, 8], "damage_per_level": 1, "emitter": "flames", "emitter_height": 4 }
+  ],
+  "sentries": [
+    { "name": "fire totem", "when": "use", "at": "caster", "offset": 90, "range": 450, "duration": 10, "interval": 1.5, "damage": [15, 15], "targets": 2, "shot_emitter": "bolt" }
+  ]
+}

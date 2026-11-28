@@ -2,13 +2,14 @@
 --
 -- An art file (arts/*.json, format 3) lists `emitters`: effects of the art's own design (a texture of the game or an image of your own, size,
 -- duration, motion, colour over life), started when the art is used or when it hits:
---   { "name": "sparks", "when": "use" | "hit", "at": "caster" | "victim", "delay": 0, "height": 20, "scale": 1,
+--   { "name": "sparks", "when": "use" | "hit" | "zone", "at": "caster" | "victim", "delay": 0, "height": 20, "scale": 1,
 --     "min_level": 1, "max_level": 200,
 --     "texture": "PARTICLE_GLOW01.TGA"   or   "file": "fx/star.png" (PNG, TGA, JPG or DDS inside the mod that holds the art file),
 --     "atlas": 1, "animate": true, "additive": true, "duration": 1, "rate": 20, "burst": 0, "life": [0.8, 1.2], "size": [10, 10], "size_end": 1,
 --     "speed": [20, 40], "elevation": 90, "spread": 20, "gravity": 0, "drag": 0, "radius": 0, "height_start": 0,
 --     "color_start": "#FFFFFF", "color_end": "#FFFFFF", "alpha": 1, "fade_in": 0.1, "fade_out": 0.5,
 --     "rotation": [0, 0], "spin": 0, "max": 150 }
+-- (`when` "zone": not started by the art itself, only by a zone or sentry of the same art that names it, see zones.lua.)
 -- (`height` is where the emitter sits above the ground; `height_start` spreads the particles' start up from it; the other fields are those of
 -- gear.pfx.emitter, `docs/GearPfx.md` of sacred-bild). Each entry becomes one gear.pfx emitter with an id of this mod's block
 -- (400000 + art_id * 16 + number - 1, 16 entries an art). The effect is local (peers see nothing). The editor makes these files and previews them.
@@ -51,7 +52,7 @@ function M.check(list)
     for i, e in ipairs(list) do
         local at = ('emitters[%d]'):format(i)
         if type(e) ~= 'table' then return at .. ' is not an object' end
-        if e.when ~= 'use' and e.when ~= 'hit' then return at .. '.when must be "use" or "hit"' end
+        if e.when ~= 'use' and e.when ~= 'hit' and e.when ~= 'zone' then return at .. '.when must be "use", "hit" or "zone"' end
         if e.at ~= nil and e.at ~= 'caster' and e.at ~= 'victim' then return at .. '.at must be "caster" or "victim"' end
         if e.at == 'victim' and e.when ~= 'hit' then return at .. ': "victim" needs when = "hit"' end
         if (type(e.texture) ~= 'string' or e.texture == '') and (type(e.file) ~= 'string' or e.file == '') then
@@ -132,6 +133,14 @@ function M.apply(art_id, list, where, mod_id)
 end
 
 function M.has(art_id) return rules[art_id] ~= nil end
+
+-- The id of the emitter of art `art_id` whose "name" is `name` (nil: none).
+function M.id_of(art_id, name)
+    for _, r in ipairs(rules[art_id] or {}) do
+        if r.e.name == name then return r.id end
+    end
+    return nil
+end
 
 local function level_of(creature, art)
     local a = creature.ability and creature:ability(art)

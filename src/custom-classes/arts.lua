@@ -21,6 +21,7 @@ local profiles_lib = require('profiles')
 local buffs = require('buffs')
 local fx = require('fx')
 local emit = require('emit')
+local zones = require('zones')
 local M = {}
 M.fx_rules = {}    -- art id -> number of effect rules made
 M.runes = {}       -- art id -> {type, drop_weight, shop_weight, min_level, price, combo_master}: the rune items of the art files
@@ -176,6 +177,7 @@ function M.load()
     for id in pairs(M.runes) do M.runes[id] = nil end
     fx.clear()
     emit.clear()
+    zones.clear()
     for id in pairs(M.fx_rules) do M.fx_rules[id] = nil end
     local problems = {}
     local pending = {}
@@ -234,6 +236,17 @@ function M.load()
                     elseif #p.d.emitters > 0 then
                         local _, em_problems = emit.apply(p.d.art_id, p.d.emitters, p.where, p.mod_id)
                         for _, t in ipairs(em_problems) do problems[#problems + 1] = t end
+                    end
+                end
+                if made and (p.d.zones ~= nil or p.d.sentries ~= nil) then
+                    -- ground zones and sentries: a problem is reported, the art itself is still made
+                    local why_z = zones.check_zones(p.d.zones) or zones.check_sentries(p.d.sentries)
+                    if not why_z and p.d.kind ~= 'copy' then why_z = 'zones and sentries are ignored: a chain starts those of its steps' end
+                    if why_z then
+                        problems[#problems + 1] = p.where .. ': ' .. why_z
+                    elseif #(p.d.zones or {}) + #(p.d.sentries or {}) > 0 then
+                        local _, z_problems = zones.apply(p.d.art_id, p.d.zones, p.d.sentries, p.where, emit.id_of)
+                        for _, t in ipairs(z_problems) do problems[#problems + 1] = t end
                     end
                 end
             end

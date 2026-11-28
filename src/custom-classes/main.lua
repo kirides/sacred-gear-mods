@@ -14,6 +14,7 @@ local arts = require('arts')
 local buffs = require('buffs')
 local fx = require('fx')
 local emit = require('emit')
+local zones = require('zones')
 local master_lib = require('master')
 local window = require('window')
 local ui = gear.ui
@@ -206,6 +207,10 @@ gear.on('ability.route', guard('route', function(type_id, art, vanilla, action, 
         local who = gear.world.object(id)
         if who then emit.used(who, art) end
     end
+    if zones.has(art) then
+        local who = gear.world.object(id)
+        if who then zones.used(who, art) end
+    end
     if arts.chains[art] then start_chain(id, art) end
     if buffs.rules[art] then
         local who = gear.world.object(id)
@@ -261,6 +266,7 @@ end))
 gear.on('ability.hit', guard('hit', function(attacker, victim, art)
     if buffs.rules[art] then buffs.hit(attacker, victim, art) end
     if emit.has(art) then emit.hit(attacker, victim, art) end
+    if zones.has(art) then zones.hit(attacker, victim, art) end
 end))
 
 -- motion.select: a body without a clip for a slot plays one of its own.
