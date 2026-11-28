@@ -1,3 +1,7 @@
+## v0.5.0 (2026-11-28)
+
+- New: custom arts can carry particle emitters: an art file lists `emitters` (a texture of the game or an image of your own, size, duration, motion, colours over life), started when the art is used or when it hits, on the caster or the victim. Needs SacredGear 0.20.0. The Sacred Class Editor makes and previews these files.
+
 ## v0.4.0 (2026-11-28)
 
 - New: merchants can stock the runes of custom arts: `rune.shop_weight` in the art file (percent chance per stock page) and the setting "Runes in shops (%)".
