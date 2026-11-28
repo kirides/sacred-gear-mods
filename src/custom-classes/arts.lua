@@ -20,6 +20,7 @@
 local profiles_lib = require('profiles')
 local buffs = require('buffs')
 local fx = require('fx')
+local emit = require('emit')
 local M = {}
 M.fx_rules = {}    -- art id -> number of effect rules made
 M.runes = {}       -- art id -> {type, drop_weight, shop_weight, min_level, price, combo_master}: the rune items of the art files
@@ -174,6 +175,7 @@ function M.load()
     for id in pairs(buffs.rules) do buffs.rules[id] = nil end
     for id in pairs(M.runes) do M.runes[id] = nil end
     fx.clear()
+    emit.clear()
     for id in pairs(M.fx_rules) do M.fx_rules[id] = nil end
     local problems = {}
     local pending = {}
@@ -185,7 +187,7 @@ function M.load()
                 if not ok or type(d) ~= 'table' or (d.format ~= 1 and d.format ~= 2 and d.format ~= 3) or (d.kind ~= 'copy' and d.kind ~= 'chain') then
                     problems[#problems + 1] = where .. ': not an art file of format 1 to 3 (kind copy or chain)'
                 else
-                    pending[#pending + 1] = {d = d, where = where}
+                    pending[#pending + 1] = {d = d, where = where, mod_id = m.id}
                 end
             end
         end
@@ -223,6 +225,17 @@ function M.load()
                         end
                     end
                 else problems[#problems + 1] = p.where .. ': ' .. tostring(why) end
+                if made and p.d.emitters ~= nil then
+                    -- particle emitters: a problem is reported, the art itself is still made
+                    local why_em = emit.check(p.d.emitters)
+                    if not why_em and p.d.kind ~= 'copy' then why_em = 'emitters are ignored: a chain starts the emitters of its steps' end
+                    if why_em then
+                        problems[#problems + 1] = p.where .. ': ' .. why_em
+                    elseif #p.d.emitters > 0 then
+                        local _, em_problems = emit.apply(p.d.art_id, p.d.emitters, p.where, p.mod_id)
+                        for _, t in ipairs(em_problems) do problems[#problems + 1] = t end
+                    end
+                end
             end
         end
     end

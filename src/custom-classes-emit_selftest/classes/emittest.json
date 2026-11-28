@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "id": "emittest",
+  "name": { "en": "Emitter test" },
+  "description": { "en": "A Seraphim that casts Poison Mist and its copy with particle emitters of its own design." },
+  "body": "seraphim",
+  "arts": [
+    { "id": 2011, "learn": "start", "level": 5 }
+  ]
+}
