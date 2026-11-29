@@ -224,4 +224,4 @@ widget, so the controller reaches all of it; text fields have an on-screen keybo
 2. Mod `auction-house` (sacred-gear-mods): `core.lua` (market, pure Lua, unit tests), `client.lua` (journal,
    requests, crash check), `ui.lua` (panel), `main.lua`.
 3. Single-player test (market in the same game) with `-gear-auto`, then a LAN host test with one instance (market and
-   client in one game through the real channel loopback). Two-client test on John's second PC.
+   client in one game through the real channel loopback). Two-client test on a second PC.
