@@ -128,9 +128,27 @@ local function give(rule, art, caster, target)
 end
 
 -- The art started (called for every sign that it is in flight: once per use).
+-- A network game: the computer of the caster's own hero acts (its buffs reach other players' heroes as packets of gear.buffs).
+local function not_mine(creature)
+    return gear.mp and gear.mp.mode() ~= 'single' and creature.id ~= gear.mp.local_slot()
+end
+
+-- The heroes an area buff can reach: the party in single player, every player's hero in a network game.
+local function heroes_near()
+    if gear.party.available() then return gear.party.heroes() end
+    local out = {}
+    if gear.mp and gear.mp.mode() ~= 'single' then
+        for _, p in ipairs(gear.mp.players()) do
+            local h = p:hero()
+            if h then out[#out + 1] = h end
+        end
+    end
+    return out
+end
+
 function M.used(caster, art)
     local rules = M.rules[art]
-    if not rules then return end
+    if not rules or not_mine(caster) then return end
     local key = caster.id .. ':' .. art
     local now = gear.time()
     local again = last_use[key] and now - last_use[key] < 0.8
@@ -139,9 +157,9 @@ function M.used(caster, art)
     for _, rule in ipairs(rules) do
         if rule.when == 'use' then
             give(rule, art, caster, caster)
-            if rule.radius > 0 and gear.party.available() then
+            if rule.radius > 0 then
                 local cx, cy = caster:position()
-                for _, h in ipairs(gear.party.heroes()) do
+                for _, h in ipairs(heroes_near()) do
                     if h ~= caster and not h:is_dead() then
                         local x, y = h:position()
                         local d = math.sqrt((x - cx) ^ 2 + (y - cy) ^ 2) / gear.world.TILE
@@ -156,7 +174,7 @@ end
 -- A hit of the art on `victim`.
 function M.hit(attacker, victim, art)
     local rules = M.rules[art]
-    if not rules then return end
+    if not rules or not_mine(attacker) then return end
     for _, rule in ipairs(rules) do
         if rule.when == 'hit' then give(rule, art, attacker, victim) end
     end

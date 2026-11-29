@@ -10,7 +10,7 @@ return {
         .. 'animal of the game. Allies fight for you, have the level of the hero you play (so their damage grows with you) and grow bigger '
         .. 'every 18 levels up to level 216. Pets are drawn larger, follow you around, cannot be targeted or hurt and do nothing else. Each '
         .. 'species has its own base size (big monsters like spiders are drawn smaller). Pick them in the Beastmaster window (Ctrl+B, or the '
-        .. "controller's mod menu), where each animal also gets orders (aggressive, defensive, passive, wait here). Single player only.",
+        .. "controller's mod menu), where each animal also gets orders (aggressive, defensive, passive, wait here). Also in network games (LAN, open net): your animals are made on every computer, so every player needs the mod to see them as they are.",
     settings = {
         {id = 'max_allies', type = 'number', label = 'Allies at most', min = 0, max = 8, step = 1, default = 3, section = 'Allies',
             tooltip = 'How many fighting animals follow you at once'},

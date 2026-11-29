@@ -6,7 +6,7 @@ A small mod that is meant to be read and copied: one custom NPC made with `gear.
 
 ## What you need
 
-Sacred Gear 0.14.0 or later (`gear.npc`, `creature:set_name_text`, `gear.world.clock`) and the mod in your `mods` folder (see [Install](../Install.md)). Single player only.
+Sacred Gear 0.14.0 or later (`gear.npc`, `creature:set_name_text`, `gear.world.clock`) and the mod in your `mods` folder (see [Install](../Install.md)). Single player and network games (LAN, open net).
 
 ## How to use it
 

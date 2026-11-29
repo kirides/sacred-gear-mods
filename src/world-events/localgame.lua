@@ -53,6 +53,7 @@ end
 
 -- Run a few times a second.
 function G.poll()
+    if gear.mp and gear.mp.mode() ~= 'single' then return end       -- a network game: the `kill` event tells (main.lua)
     local hero = W.hero()
     if not hero or not W.can_change() then return end
     hero_type = hero:type()

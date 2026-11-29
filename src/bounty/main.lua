@@ -78,8 +78,12 @@ local mine_file = nil
 local mine_hero = nil
 local dirty, last_tick, last_save = false, nil, 0
 
+-- The own board works in single player and in network games without a game server that has a board (a server with custom net
+-- messages owns the board then).
 is_local = function()
-    return gear.settings.get('own_board') ~= false and not (gear.mp and gear.mp.active())
+    if gear.settings.get('own_board') == false then return false end
+    if not (gear.mp and gear.mp.active()) then return true end
+    return not (net and net.supported())
 end
 
 local function toast(title, ...) gear.toast.show(title, ...) end
