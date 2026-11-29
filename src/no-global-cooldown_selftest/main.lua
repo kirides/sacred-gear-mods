@@ -1,0 +1,91 @@
+-- A self test of the no-global-cooldown mod, for runs without a player:
+--
+--     Sacred.exe -gear-auto -gear-instance=nogcd -gear-load=10 -gear-mods=no-global-cooldown,no-global-cooldown_selftest
+--
+-- The hero uses one combat art (or spell) and the test looks at the regeneration of all his abilities afterwards: with the mod only the
+-- ability in use regenerates (its `regen` is above 0), without it (config expect_separate = false, mod not loaded) the abilities of its
+-- group do as well. Results: GearAutomation\<instance>\no-global-cooldown.json.
+
+if not gear.auto then
+    print('no automation (start the game with -gear-auto): nothing to do')
+    return
+end
+
+local A, cfg, W = gear.auto, gear.config, gear.world
+local results = {passed = 0, failed = 0, notes = {}}
+local function check(name, ok, detail)
+    if ok then results.passed = results.passed + 1 else results.failed = results.failed + 1 end
+    print(('%s %s%s'):format(ok and 'PASS' or 'FAIL', name, detail ~= nil and (': ' .. tostring(detail)) or ''))
+end
+local function note(key, value) results.notes[key] = value; print(('NOTE %s = %s'):format(key, gear.json.encode(value))) end
+local function finish()
+    print(('%d passed, %d failed'):format(results.passed, results.failed))
+    A.write('no-global-cooldown.json', gear.json.encode(results))
+    if cfg.quit then A.quit(results.failed == 0 and 0 or 1) end
+end
+
+local function cooling(hero)
+    local out = {}
+    for _, a in ipairs(hero:abilities() or {}) do
+        if (a.regen or 0) > 0.5 then out[#out + 1] = a.id end
+    end
+    return out
+end
+
+gear.task(function()
+    A.wait_for_menu(cfg.timeout_menu)
+    if not A.wait_for_game(cfg.timeout_game) then
+        check('game with a hero', false)
+        return finish()
+    end
+    gear.wait(3)
+    local hero = W.hero()
+    local x, y, layer = hero:position()
+    -- the hero of the save knows one art: teach him some that need no target
+    local taught = 0
+    for id = 1000, 1130 do
+        local d = gear.data.abilities[id]
+        if d and (d.target_mode == 0 or d.target_mode == 2 or d.target_mode == 3 or d.target_mode == 5) and (d.regen_base or 0) >= 4 and taught < 10 then
+            if hero:learn(id, 1) then taught = taught + 1 end
+        end
+    end
+    note('taught', taught)
+    gear.wait(1)
+    local abilities = hero:abilities() or {}
+    local arts = {}
+    for _, a in ipairs(abilities) do
+        local d = gear.data.abilities[a.id]
+        if a.art and a.ready and (a.regen_max or 0) > 3 and d and (d.target_mode == 0 or d.target_mode == 3) then arts[#arts + 1] = a.id end
+    end
+    do local l = {} for _, a in ipairs(abilities) do local d = gear.data.abilities[a.id]; l[#l+1] = {a.id, a.art, a.ready, a.regen_max, d and d.target_mode} end note('abilities', l) end
+    note('arts', arts)
+    check('the hero knows arts that can be used without a target', #arts >= 2, #arts)
+    if #arts < 2 then return finish() end
+    local used
+    local before = cooling(hero)
+    note('cooling before', before)
+    for _, id in ipairs(arts) do
+        local ok = hero:order_ability(id, x + 300, y + 300)
+        gear.wait(1.2)
+        local now = cooling(hero)
+        if #now > 0 then used = id; note('used', id); note('cooling after', now); break end
+    end
+    check('an art was used and went on cooldown', used ~= nil)
+    if used then
+        local now = cooling(hero)
+        local others = 0
+        for _, id in ipairs(now) do if id ~= used then others = others + 1 end end
+        if cfg.expect_separate then
+            check('only the art in use regenerates', others == 0, #now .. ' cooling, others ' .. others)
+            -- a second art of the arts list can be used at once
+            local second
+            for _, id in ipairs(arts) do if id ~= used then second = id; break end end
+            local a2 = second and hero:ability(second)
+            check('another art is still ready right after', a2 ~= nil and a2.ready == true, a2 and a2.regen)
+        else
+            note('baseline: others cooling', others)
+            check('baseline: the group cooldown shows (others cool too)', others > 0, others)
+        end
+    end
+    finish()
+end)
