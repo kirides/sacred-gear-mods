@@ -128,6 +128,8 @@ local function start(rule, creature, art, victim)
     local e = rule.e
     local lvl = level_of(creature, art)
     if (e.min_level and lvl < e.min_level) or (e.max_level and lvl > e.max_level) then return end
+    -- in a network game the computer of the caster's own hero acts: it sends packets (gear.zones), the host relays them to the others
+    if gear.mp and gear.mp.mode() ~= 'single' and creature.id ~= gear.mp.local_slot() then return end
     local where = (e.at == 'victim' and victim) or creature
     local function go()
         if not where:exists() then return end

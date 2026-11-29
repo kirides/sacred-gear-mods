@@ -151,8 +151,12 @@ local function start(rule, creature, art)
     local e = rule.e
     local lvl = level_of(creature, art)
     if (e.min_level and lvl < e.min_level) or (e.max_level and lvl > e.max_level) then return end
+    -- in a network game the computer of the caster's own hero acts: it sends packets (gear.zones), the host relays them to the others
+    if gear.mp and gear.mp.mode() ~= 'single' and creature.id ~= gear.mp.local_slot() then return end
     local function go()
-        local ok, err = gear.pfx.emit(rule.id, creature, {height = e.height or 0, scale = e.scale or 1})
+        -- gear.zones.emit is the packet version of gear.pfx.emit: every computer of a network game starts the emitter
+        local emit_fn = (gear.zones and gear.zones.emit) or gear.pfx.emit
+        local ok, err = emit_fn(rule.id, creature, {height = e.height or 0, scale = e.scale or 1})
         if not ok then gear.log('[custom-classes] emitter %d: %s', rule.id, tostring(err)) end
     end
     if e.delay and e.delay > 0 then gear.after(e.delay, go) else go() end
