@@ -8,7 +8,7 @@ A re-run keeps hand-written top-level fields, `indexes`, the tags/thumbnail/imag
 import argparse, difflib, fnmatch, json, os, re, subprocess, sys
 
 ESC = {'n': '\n', 't': '\t', 'r': '\r', 'a': '\a', 'b': '\b', 'f': '\f', 'v': '\v'}
-ORDER = ['id', 'path', 'name', 'version', 'author', 'description', 'tags', 'thumbnail', 'images', 'changelog', 'requires', 'recommended', 'defaultEnabled']
+ORDER = ['id', 'path', 'name', 'version', 'author', 'description', 'tags', 'thumbnail', 'images', 'changelog', 'requires', 'recommended', 'incompatible', 'defaultEnabled']
 LONG = re.compile(r'\[(=*)\[')
 
 
@@ -121,6 +121,16 @@ def clean_recommended(listed, mod_id, requires):
     return out or None
 
 
+def clean_incompatible(listed, mod_id):
+    """mod.lua's `incompatible` (plain ids of mods that must not be on together with this one; Sacred Gear ignores the field): trimmed, without duplicates and without the mod itself."""
+    out = []
+    for r in listed or []:
+        r = r.strip()
+        if r and r != mod_id and r not in out:
+            out.append(r)
+    return out or None
+
+
 DOC_EXTRA = {'bounty': ['quests'], 'realms': ['realm-more']}   # pictures of docs/images whose name does not start with the mod's id
 
 
@@ -205,8 +215,9 @@ def main():
             gen['defaultEnabled'] = False
         gen['requires'] = merge_requires(f.get('requires'), extra.get(f['id']))
         gen['recommended'] = clean_recommended(f.get('recommended'), f['id'], gen['requires'])
+        gen['incompatible'] = clean_incompatible(f.get('incompatible'), f['id'])
         e = dict(old_mods.get(f['id'], {}))
-        for k in ('author', 'description', 'requires', 'recommended'):  # regenerated fields win, even by disappearing
+        for k in ('author', 'description', 'requires', 'recommended', 'incompatible'):  # regenerated fields win, even by disappearing
             e.pop(k, None)
         e.update({k: v for k, v in gen.items() if v not in (None, '', [])})
         if not e.get('thumbnail'):

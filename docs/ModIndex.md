@@ -42,6 +42,7 @@ needed when `mods` is present, unless every mod carries its own `download`.
 | `changelog` | string | no | A markdown file with the mod's release notes: one `## vX.Y.Z (date)` section per version, newest first, bullets below. A path relative to the zip root or an absolute https URL. The manager shows what is new between the installed and the available version (mod details, and the Update all list) |
 | `requires` | string[] | no | Ids of mods this one needs, copied from `mod.lua` |
 | `recommended` | string[] | no | Ids of mods that go well with this one, copied from `mod.lua`; same syntax as `requires` (`"sacred-theme"`, or `"sacred-theme>=0.3.0"`). The manager shows them in the mod's details and offers the missing ones when the mod is installed (the player opts in; they are never installed on their own) |
+| `incompatible` | string[] | no | Ids of mods that must not be on together with this one, copied from `mod.lua` (`incompatible = {'reborn'}`; plain ids, no versions). It counts both ways: if A lists B, B is incompatible with A as well. The manager shows the conflict in the mod's details, and when the player switches the mod on while an incompatible one is on it asks to turn that one off. Sacred Gear itself ignores the field |
 | `defaultEnabled` | boolean | no | `false` when `mod.lua` says `enabled = false`; leave out otherwise |
 | `download` | object | no | `{ "url": ..., "version": ..., "sha256": ... }`: overrides the index's `download` for this mod |
 

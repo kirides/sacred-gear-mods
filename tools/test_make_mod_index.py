@@ -45,6 +45,14 @@ class Recommended(unittest.TestCase):
         keys = list(mods['ui'])
         self.assertLess(keys.index('requires'), keys.index('recommended'))
 
+    def test_incompatible_is_copied_without_self_and_duplicates(self):
+        self.assertEqual(mi.clean_incompatible([' reborn ', 'reborn', 'a', ''], 'a'), ['reborn'])
+        self.assertIsNone(mi.clean_incompatible(['a'], 'a'))
+        self.assertIsNone(mi.clean_incompatible(None, 'a'))
+        mods = self.run_index({'a': "    incompatible = {'b', 'a', 'b'},\n", 'plain': ''})
+        self.assertEqual(mods['a']['incompatible'], ['b'])
+        self.assertNotIn('incompatible', mods['plain'])
+
     def test_a_removed_recommendation_disappears_on_regeneration(self):
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, 'src', 'ui'))
