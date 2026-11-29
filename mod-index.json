@@ -454,6 +454,18 @@
       ]
     },
     {
+      "id": "no-global-cooldown",
+      "path": "mods/no-global-cooldown",
+      "name": "No global cooldown",
+      "version": "1.0.0",
+      "author": "kirides",
+      "description": "Every combat art and spell keeps its own cooldown: using one no longer puts the others of its group on cooldown, so you can chain them at once. For your hero and, if you like, your companions.",
+      "changelog": "mods/no-global-cooldown/changelog/history.md",
+      "requires": [
+        "sacred-gear>=0.15.4"
+      ]
+    },
+    {
       "id": "npc-example",
       "path": "mods/npc-example",
       "name": "NPC example",
