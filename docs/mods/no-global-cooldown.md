@@ -15,5 +15,5 @@ Turn the mod on in the Mods screen (**F11**). There is one setting: *Companions 
 The game starts the cooldown of an art by adding a large negative time to every ability of its group. The mod uses Sacred Gear's `effect.add` hook (the one ReBorn uses for the same change) so that the time goes only to the art in use. Nothing in the game's code is patched, and with the mod off the game is as before.
 
 - Only the heroes of your own computer are changed: your hero and your companions. Other players' heroes and all creatures of the AI keep the game's own cooldowns, so in a network game every computer runs its own hero's cooldowns as the game does.
-- Do not run it together with ReBorn: both answer the same hook, the first one wins.
+- Do not run it together with ReBorn: both answer the same hook, the first one wins. The mod is marked incompatible with `reborn`, so the mod manager warns and offers to turn one off.
 - The cooldown of each art itself (how long it takes before you can use that art again) is unchanged.

@@ -463,6 +463,9 @@
       "changelog": "mods/no-global-cooldown/changelog/history.md",
       "requires": [
         "sacred-gear>=0.15.4"
+      ],
+      "incompatible": [
+        "reborn"
       ]
     },
     {
