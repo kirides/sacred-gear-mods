@@ -27,7 +27,7 @@ local TEXT = {
         title_how = 'How it works',
         how = 'Every hostile creature around you brings extra ones of its kind: at 10x, nine more appear around it. That covers the creatures the game spawns (sectors that fill when you arrive, scripted waves) and, if you leave "Creatures already there" on, the ones a savegame or an already visited sector has placed: each creature is multiplied once, the first time the mod sees it, and a loaded savegame is not multiplied again. The nearest creatures come first. Only creatures hostile to your hero are multiplied (not rabbits, doves, birds and other harmless animals), only in single player. Extra creatures are never multiplied again. Extras that are near you are told to attack you, as the creatures the game places would notice you. A higher rate means a fuller world and more to fight, but also a higher load: the safeguards below keep the frame rate up.',
         off = 'The rate is 1x: the mod does nothing.',
-        net = 'Not available in a network game: the mod does nothing there.',
+        net = 'Network game: every computer multiplies the creatures it simulates, so the mod must run on all of them (the host has most of the creatures).',
         title_status = 'Status',
         rows = {
             {'rate', 'Spawn rate now'}, {'alive', 'Extra creatures alive'}, {'queued', 'Waiting in the queue'},
@@ -67,6 +67,26 @@ local ordered = {}          -- extra id -> clock when it was last ordered to att
 local order_failed_logged, like_failed_logged, level_failed_logged = false, false, false
 
 local function rate() return tonumber(S.get('rate', 1)) or 1 end
+
+-- A network game: each computer multiplies the creatures it simulates (the engine's owner of the creature) and makes the extras through
+-- Sacred Gear's creature packets, so every computer has them. The extras go for the nearest player's hero.
+local function net() return gear.mp ~= nil and gear.mp.mode() ~= 'single' end
+local function owned(c) return not net() or c:owned_here() end
+-- The heroes the creatures around are about: the local hero, in a network game every player's.
+local function heroes()
+    local out = {}
+    local own = W.hero()
+    if own then out[1] = own end
+    if net() then
+        for _, p in ipairs(gear.mp.players()) do
+            if not p.is_local then
+                local h = p:hero()
+                if h and h:exists() and not h:is_dead() then out[#out + 1] = h end
+            end
+        end
+    end
+    return out
+end
 local function key(id, ty) return id .. ':' .. tostring(ty) end
 
 local function forget_all()
@@ -80,6 +100,7 @@ local function consider(c, id, ty, x, y, layer, how)
     if known[k] then return end
     local hero = W.hero()
     if not hero or not c or c:is_hero() or c:is_dead() or c:is_enemy(hero) ~= true then return end
+    if not owned(c) then return end                     -- another computer's creature: its mod multiplies it
     if not core.multipliable(c:type_name()) then return end   -- bunnies, doves, birds and the like stay as they are
     known[k] = true
     local n = resume[k] or core.extras(rate(), math.random)
@@ -101,14 +122,14 @@ end))
 
 -- A look around the hero: the hostile creatures the mod has not seen (restored from a savegame, in sectors already populated).
 local function scan()
-    local hero = W.hero()
-    if not hero then return end
-    local hx, hy, layer = hero:position()
-    for _, c in ipairs(W.creatures_near(hx, hy, SCAN_RADIUS, {layer = layer, limit = SCAN_LIMIT})) do
-        local ty = c:type()
-        if c.id ~= hero.id and ty and not known[key(c.id, ty)] then
-            local x, y, l = c:position()
-            if x then consider(c, c.id, ty, x, y, l, 'from_scan') end
+    for _, hero in ipairs(heroes()) do
+        local hx, hy, layer = hero:position()
+        for _, c in ipairs(W.creatures_near(hx, hy, SCAN_RADIUS, {layer = layer, limit = SCAN_LIMIT})) do
+            local ty = c:type()
+            if c.id ~= hero.id and ty and not c:is_hero() and not known[key(c.id, ty)] then
+                local x, y, l = c:position()
+                if x then consider(c, c.id, ty, x, y, l, 'from_scan') end
+            end
         end
     end
 end
@@ -117,15 +138,21 @@ end
 -- hero on its own: the engine's sector fill leaves natural monsters in a state a plain create does not (measured: the same
 -- type 420 units from the hero stands still for 14 s, a natural one charges from 450). So the extras near the hero get the
 -- order a script would give: attack the hero. Needs Sacred Gear's creature:order_attack on non-party creatures.
-local function awaken(hero, hx, hy, hlayer)
+local function awaken(list)
     local r2, sent = NOTICE_RADIUS * NOTICE_RADIUS, 0
     for id in pairs(alive) do
         if sent >= ORDERS_PER_PASS then break end
         if not ordered[id] or clock - ordered[id] >= REORDER_EVERY then
             local c = W.object(id)
-            if c and c:exists() and not c:is_dead() then
+            if c and c:exists() and not c:is_dead() and owned(c) then
                 local x, y, l = c:position()
-                if x and l == hlayer and (x - hx) ^ 2 + (y - hy) ^ 2 <= r2 then
+                local hero, best = nil, r2
+                for _, h in ipairs(list) do
+                    local hx, hy, hl = h:position()
+                    local d = hx and hl == l and (x - hx) ^ 2 + (y - hy) ^ 2
+                    if d and d <= best then hero, best = h, d end
+                end
+                if x and hero then
                     local ok, err = c:order_attack(hero)
                     ordered[id] = clock
                     sent = sent + 1
@@ -208,6 +235,7 @@ gear.on('frame', gear.guard('frame', function(dt)
     if not W.can_change() then return end
     local hero = W.hero()
     if not hero then return end
+    local list = heroes()
     local hx, hy, hlayer = hero:position()
     if S.get('existing', true) then
         scan_t = scan_t + dt
@@ -216,7 +244,7 @@ gear.on('frame', gear.guard('frame', function(dt)
     awaken_t = awaken_t + dt
     if awaken_t >= AWAKEN_EVERY then
         awaken_t = 0
-        if alive_count > 0 and (hero:hp() or 1) > 0 then awaken(hero, hx, hy, hlayer) end
+        if alive_count > 0 and (hero:hp() or 1) > 0 then awaken(list) end
     end
     if queue:size() == 0 then return end
     -- jobs far from the hero (or on another layer) are given up; their originals are seen again when the hero comes back
@@ -224,7 +252,14 @@ gear.on('frame', gear.guard('frame', function(dt)
     if drop_t >= 1 then
         drop_t = 0
         local r2 = DROP_RADIUS * DROP_RADIUS
-        for _, job in ipairs(queue:drop_if(function(j) return j.layer ~= hlayer or (j.x - hx) ^ 2 + (j.y - hy) ^ 2 > r2 end)) do
+        local function far(j)
+            for _, h in ipairs(list) do
+                local x, y, l = h:position()
+                if x and l == j.layer and (j.x - x) ^ 2 + (j.y - y) ^ 2 <= r2 then return false end
+            end
+            return true
+        end
+        for _, job in ipairs(queue:drop_if(far)) do
             known[key(job.origin, job.type)] = nil
             pending[job.origin] = nil
             stats.gave_up = stats.gave_up + 1
@@ -314,7 +349,7 @@ gear.mods.page(function(x, y, w, h)
         ui.text(l, area.content_x + 8, area.content_y + cy, opts)
         cy = cy + 20
     end
-    local note = (rate() <= 1 and T.off) or (not W.can_change() and gear.mp and gear.mp.active and gear.mp.active() and T.net) or nil
+    local note = (rate() <= 1 and T.off) or (net() and T.net) or nil
     if note then
         cy = cy + 6
         ui.text(note, area.content_x + 8, area.content_y + cy, head)

@@ -9,7 +9,7 @@ return {
     description = 'The Town Portal Scroll: reading it saves where you stand and opens the list of the game\'s teleport portals (the ones you have found), '
         .. 'made again as a window you can use with the mouse, the keys or the controller. You arrive at the portal you pick, a portal of the mod opens there '
         .. 'for you, and stepping through it takes you back to the spot you left and closes it. The scroll is sold by merchants. You can add points of your own (the window, or a custom_teleports.lua). '
-        .. 'The portal and the spot are kept with the savegame. Single player only.',
+        .. 'The portal and the spot are kept with the savegame. Works in network games too (LAN, open net): the portal is yours, the other players see its creature.',
     settings = {
         {id = 'in_shops', type = 'bool', label = 'Merchants sell the scroll', default = true, section = 'Scroll',
             tooltip = 'When the game stocks a merchant that sells potions (the Miscellaneous tab), the mod may add scrolls to it'},

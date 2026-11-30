@@ -131,7 +131,7 @@ end
 
 -- Takes an animal along: spawns it next to the hero on the hero's side. Returns the creature, or nil and why.
 local function recruit(type_id, role)
-    if not W.can_change() then return nil, 'Only in single player.' end
+    if not W.can_change() then return nil, 'Not possible here (no game, or Closed Net).' end
     local hero = W.hero()
     if not hero or hero:is_dead() then return nil, 'No hero.' end
     if role ~= 'pet' then role = 'ally' end

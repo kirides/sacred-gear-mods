@@ -140,7 +140,7 @@ local function portal_creature()
 end
 
 local function can_read()
-    if not gear.world.can_change() then return false, L('sp', 'The scroll works in single player games only.', 'Die Schriftrolle wirkt nur im Einzelspieler.') end
+    if not gear.world.can_change() then return false, L('sp', 'The scroll does not work in this game (no game running, or Closed Net).', 'Die Schriftrolle wirkt hier nicht (kein Spiel, oder Closed Net).') end
     local h = hero()
     if not h then return false, L('nohero', 'There is no hero.', 'Es gibt keinen Helden.') end
     if store.data.home then return false, L('open', 'A portal is open already: step through it to come back first.', 'Ein Portal ist schon offen: geh erst hindurch, um zurückzukehren.') end

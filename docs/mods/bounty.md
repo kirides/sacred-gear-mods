@@ -34,7 +34,7 @@ once your hero has the level for them.
   (`creature:remove()`, needs a Sacred Gear with it). Gold grows with your hero's level.
 - **Saved per savegame:** the board is kept with the savegame being played (`board.json` in `saves/GAME05/` of the mod's folder), so it is there after loading that savegame and another character has its own. A board from before (`board_<hero>.json`) goes to the first savegame loaded with that hero.
   It is not tamper-proof: single player, your game.
-- **Network games** use the server's board. The own board is for single player only.
+- **Network games** use the server's board when the game server has one (Sacred Gear game server with `bounty_board.lua`). Without one (the original `GameServer.exe`, LAN, Open Net) every player keeps their own board: kills are the `kill` event (your own kills only) and the reward goes to your hero.
 
 ### Your own bounties (the editor)
 
@@ -162,7 +162,7 @@ Open the Mods screen with **F11** and pick the mod.
 
 | Setting | What it does |
 |---|---|
-| Own board in single player | On: the mod posts, counts and pays the bounties itself. Off: no board without a server. |
+| Own board (single player, and network games without a bounty server) | On: the mod posts, counts and pays the bounties itself. Off: no board without a server. |
 | Pool bounties | On: the board also draws bounties from the built-in list. Off: only your own bounties. |
 | Tracker | Shows or hides the small progress list at the top right. |
 

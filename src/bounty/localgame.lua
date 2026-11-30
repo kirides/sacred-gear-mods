@@ -57,8 +57,21 @@ local function counts(entry, now)
     return (h and now - h <= HIT_WINDOW) or (r and now - r <= 2)
 end
 
+-- A network game: the engine tells the killer's computer about every kill (the `kill` event), so no watching is needed and another
+-- player's kills never count here.
+local function network() return gear.mp ~= nil and gear.mp.mode() ~= 'single' end
+gear.on('kill', function(k)
+    if not network() or type(k) ~= 'table' or not k.by_local or not k.type then return end
+    local name = k.type_name or ''
+    for _, fn in ipairs(kill_listeners) do
+        local ok, err = pcall(fn, name, k.type)
+        if not ok then print('bounty: kill listener: ' .. tostring(err)) end
+    end
+end)
+
 -- Run a few times a second.
 function G.poll()
+    if network() then return end
     local hero = W.hero()
     if not hero or not W.can_change() then return end
     hero_type = hero:type()

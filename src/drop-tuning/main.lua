@@ -73,7 +73,7 @@ local function carry_wanted(item, filter)
 end
 
 local function carry_roll(ev)
-    if ev.network or not ev.id or ev.id <= 16 then return end       -- heroes and network games: nothing
+    if not ev.id or ev.id <= 16 then return end       -- heroes: nothing. In a network game the computer that simulates the creature rolls its loot (this one) and the drop is made through gear.world's packets
     local p = (S.get('carry_chance') or 0) / 100
     if p <= 0 then return end
     local c = gear.world.object(ev.id)

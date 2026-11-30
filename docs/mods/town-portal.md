@@ -8,7 +8,7 @@ The list has the lines of the game's own "Transferportal" window, in its order; 
 
 ## What you need
 
-Sacred Gear 0.18.0 or later (`gear.inv.define_type`) and the mod in your `mods` folder (see [Install](../Install.md)); `sacred-theme` gives the window the look of the game. Single player only.
+Sacred Gear 0.18.0 or later (`gear.inv.define_type`) and the mod in your `mods` folder (see [Install](../Install.md)); `sacred-theme` gives the window the look of the game. Single player and network games (LAN, open net; the portal is made for you and the other players see it as a creature).
 
 ## How to use it
 

@@ -264,8 +264,9 @@ end
 
 -- A kill reported by the game's `kill` event (network games): counts in the local mode too.
 gear.on('kill', function(kill)
-    if localmode and local_on() and type(kill) == 'table' then
-        pcall(localmode.kill, localmode, kill.name or kill.victim_name, kill.type or kill.victim_type, kill.sector, kill.region)
+    if localmode and local_on() and type(kill) == 'table' and kill.by_local and kill.victim then
+        local sector = kill.victim:sector()
+        pcall(localmode.kill, localmode, kill.type_name or '', kill.type, sector, G and G.region_of and G.region_of(kill.victim) or nil)
     end
 end)
 
