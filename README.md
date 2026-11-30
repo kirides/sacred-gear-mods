@@ -105,6 +105,8 @@ Each mod is a folder in `src`: `mod.lua` is the manifest (id, version, settings,
 | `src/town-portal_selftest` | Automation self test of Town Portal |
 | `src/item-effects` | An example of effects on items and heroes (`gear.pfx.bind`): a thunder warhammer and a set with a poison mist. [Doc](docs/mods/item-effects.md) |
 | `src/item-effects_selftest` | Automation self test of the item effects example |
+| `src/weapon-veils` | Effects along weapon models: a black veil, a frost veil, red mist, green mist. [Doc](docs/mods/weapon-veils.md) |
+| `src/weapon-veils_selftest` | Automation self test of the weapon veils example |
 | `src/improved-shops` | Better pieces in merchants' stock, added when the game stocks a shop. [Doc](docs/mods/improved-shops.md) |
 | `src/improved-shops_selftest` | Automation self test of Improved shops (opens a merchant, checks the finds and that a reopened shop keeps its stock) |
 | `src/better-saveload` | The savegame screen on Gear's replaced windows. [README](src/better-saveload/README.md) |
