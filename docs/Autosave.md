@@ -15,6 +15,9 @@ note ("Autosaved (slot 98)") shows for four seconds below the top of the screen.
 - When the time is up it waits for the first moment the game can save (alive, no trade, chest or blacksmith window, no
   cinematic) and asks again every two seconds. A refused save is retried after 10, 30, 60 and then every 120 seconds;
   `SacredGear.log` says why (`[autosave] ...`).
+- **Not in a fight:** while enemies are about (the game's own "enemies about" state) or your hero takes or deals damage,
+  a due autosave waits and is made about three seconds after the fight is over (after three minutes it is made anyway).
+  **F6** and *Save now* always save at once. Turn it off with *Wait until a fight is over*.
 - Single player only.
 
 ## Slots
@@ -30,6 +33,7 @@ for good, copy `Save\GAME97.PAK` to a free number.
 |---|---|---|
 | Autosave on | on | |
 | Minutes of play between autosaves | 5 | 1 to 60 |
+| Wait until a fight is over | on | a due autosave waits for the end of a fight (at most 3 minutes) |
 | Show a note after each autosave | on | |
 | Savegame slots | `97, 98, 99` | up to 8 numbers from 1 to 32766; keep them away from the numbers of your manual saves |
 | Savegame name | `Autosave %H:%M` | the name in the savegame list |

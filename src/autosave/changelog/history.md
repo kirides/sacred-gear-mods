@@ -1,3 +1,7 @@
+## v1.3.0 (2026-11-30)
+
+- New: an autosave that is due waits while you are in a fight (enemies about, or your hero taking or dealing damage) and is made a few seconds after it is over, at most 3 minutes later. Setting "Wait until a fight is over" (on by default); F6 and Save now still save at once.
+
 ## v1.2.4 (2026-11-25)
 
 - New: the mod manager offers to install the Sacred theme along with this mod (optional).

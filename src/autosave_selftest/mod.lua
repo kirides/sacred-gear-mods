@@ -12,5 +12,6 @@ return {
         saves = 4,              -- autosaves to wait for (3 slots: the 4th reuses the oldest)
         interval_minutes = 0.1, -- the test's autosave interval (6 s)
         quit = true,
+        combat = false,         -- run only the fight deferral test
     },
 }
