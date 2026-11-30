@@ -13,8 +13,8 @@ local PEST = {                                      -- type, the game's item it 
 }
 local HAMMER_BASE = 1711                            -- DWARF_WARHAMMER
 
-gear.pfx.emitter({id = EMITTER_MIST, name = 'Pest mist', file = 'textures/mist.png', additive = false, rate = 22, life = {1.6, 2.6}, size = {18, 30}, size_end = 2.2,
-    speed = {4, 14}, elevation = 70, spread = 70, radius = 55, height = 8, color_start = 0x6FD23A, color_end = 0x1E3A12, alpha = 0.55, fade_in = 0.25, fade_out = 0.6,
+gear.pfx.emitter({id = EMITTER_MIST, name = 'Pest mist', file = 'textures/mist.png', additive = false, rate = 22, life = {1.6, 2.6}, size = {10, 17}, size_end = 1.7,
+    speed = {4, 14}, elevation = 70, spread = 70, radius = 30, height = 6, color_start = 0x6FD23A, color_end = 0x1E3A12, alpha = 0.55, fade_in = 0.25, fade_out = 0.6,
     rotation = {0, 360}, spin = 25, max = 120})
 gear.pfx.emitter({id = EMITTER_THUNDER, name = 'Thunder sparks', texture = 'PARTICLE_GLOW01.TGA', rate = 110, life = {0.15, 0.5}, size = {3, 9}, speed = {10, 45}, spread = 180,
     radius = 10, height = 0, color_start = 0xE8F4FF, color_end = 0x2848FF, alpha = 1, fade_in = 0.05, fade_out = 0.5, max = 140})
