@@ -46,7 +46,7 @@ jobs:
           for d in src/*/; do
             name=$(basename "$d")
             lname=$(echo "$name" | tr '[:upper:]' '[:lower:]')
-            case "$lname" in *test|sector-tools) continue;; esac
+            case "$lname" in *test|sector-tools|item-effects|weapon-veils) continue;; esac
             [ -f "${d}mod.lua" ] || continue
             n=$(jq --arg p "mods/$name" '[(.mods // [])[] | select(.path == $p)] | length' mod-index.json)
             [ "$n" = "1" ] || fail "src/$name is shipped but listed $n times in the index"
@@ -79,7 +79,7 @@ jobs:
             name=$(basename "$d")
             # Every folder whose name ends in "test" (*_selftest, *_bosstest, ...) is an automation test (they overwrite saves etc.); sector-tools is for server admins.
             lname=$(echo "$name" | tr '[:upper:]' '[:lower:]')
-            case "$lname" in *test|sector-tools) continue;; esac
+            case "$lname" in *test|sector-tools|item-effects|weapon-veils) continue;; esac
             mkdir -p "dist/mods/$name"
             cp -r "$d". "dist/mods/$name/"
             # Developer-only material inside a mod.

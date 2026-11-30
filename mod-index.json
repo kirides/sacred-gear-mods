@@ -118,7 +118,7 @@
       "name": "Beastmaster",
       "version": "0.5.0",
       "author": "Sacred Gear",
-      "description": "Animals that travel with your hero: wolves, bears, boars, deer, horses, spiders, scorpions, crabs, lizards, birds ... every animal of the game. Allies fight for you, have the level of the hero you play (so their damage grows with you) and grow bigger every 18 levels up to level 216. Pets are drawn larger, follow you around, cannot be targeted or hurt and do nothing else. Each species has its own base size (big monsters like spiders are drawn smaller). Pick them in the Beastmaster window (Ctrl+B, or the controller's mod menu), where each animal also gets orders (aggressive, defensive, passive, wait here). Single player only.",
+      "description": "Animals that travel with your hero: wolves, bears, boars, deer, horses, spiders, scorpions, crabs, lizards, birds ... every animal of the game. Allies fight for you, have the level of the hero you play (so their damage grows with you) and grow bigger every 18 levels up to level 216. Pets are drawn larger, follow you around, cannot be targeted or hurt and do nothing else. Each species has its own base size (big monsters like spiders are drawn smaller). Pick them in the Beastmaster window (Ctrl+B, or the controller's mod menu), where each animal also gets orders (aggressive, defensive, passive, wait here). Also in network games (LAN, open net): your animals are made on every computer, so every player needs the mod to see them as they are.",
       "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/beastmaster.jpg",
       "images": [
         "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/beastmaster.jpg",
@@ -623,7 +623,7 @@
       "name": "Spawn rate",
       "version": "1.1.0",
       "author": "kirides",
-      "description": "Multiplies the creatures the game spawns, from 1x (the game as it is) up to 100x. Every hostile creature around you, those the world creates and those already there, brings extra ones of its kind with it. Single player only; safeguards keep the frame rate up.",
+      "description": "Multiplies the creatures the game spawns, from 1x (the game as it is) up to 100x. Every hostile creature around you, those the world creates and those already there, brings extra ones of its kind with it. Also in network games (LAN, open net), when every player has the mod: each computer multiplies the creatures it simulates. Safeguards keep the frame rate up.",
       "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/spawn-rate.jpg",
       "changelog": "mods/spawn-rate/changelog/history.md",
       "requires": [
@@ -669,7 +669,7 @@
       "name": "Town Portal",
       "version": "0.4.0",
       "author": "Sacred Gear",
-      "description": "The Town Portal Scroll: reading it saves where you stand and opens the list of the game's teleport portals (the ones you have found), made again as a window you can use with the mouse, the keys or the controller. You arrive at the portal you pick, a portal of the mod opens there for you, and stepping through it takes you back to the spot you left and closes it. The scroll is sold by merchants. You can add points of your own (the window, or a custom_teleports.lua). The portal and the spot are kept with the savegame. Single player only.",
+      "description": "The Town Portal Scroll: reading it saves where you stand and opens the list of the game's teleport portals (the ones you have found), made again as a window you can use with the mouse, the keys or the controller. You arrive at the portal you pick, a portal of the mod opens there for you, and stepping through it takes you back to the spot you left and closes it. The scroll is sold by merchants. You can add points of your own (the window, or a custom_teleports.lua). The portal and the spot are kept with the savegame. Works in network games too (LAN, open net): the portal is yours, the other players see its creature.",
       "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/town-portal.jpg",
       "images": [
         "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/town-portal.jpg",

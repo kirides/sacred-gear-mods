@@ -161,11 +161,11 @@ def main():
     a = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     for f in ('src', 'prefix', 'out', 'name', 'author', 'description', 'homepage', 'download-url', 'version', 'thumb-base', 'asset'):
         a.add_argument('--' + f, default={'src': 'src', 'prefix': 'mods', 'out': 'mod-index.json', 'asset': 'mods.zip'}.get(f))
-    a.add_argument('--exclude', action='append', help='folder glob to skip (repeatable); default: any folder whose name ends with "test" (case-insensitive) and sector-tools')
+    a.add_argument('--exclude', action='append', help='folder glob to skip (repeatable); default: any folder whose name ends with "test" (case-insensitive) , sector-tools and item-effects and weapon-veils (examples that are not shipped)')
     a.add_argument('--extra-requires', default='tools/index-requires.json', help='JSON file {"mod id": ["other-id>=1.2.0", ...]}: requirements (with minimum versions) that only the index states, merged into the mod.lua ones; skipped when missing')
     a.add_argument('--check', action='store_true', help='write nothing; exit 1 when the file differs')
     o = a.parse_args()
-    excl = o.exclude or ['*test', 'sector-tools']
+    excl = o.exclude or ['*test', 'sector-tools', 'item-effects', 'weapon-veils']
     old, old_text = {}, ''
     if os.path.exists(o.out):
         with open(o.out, encoding='utf-8-sig', newline='') as fh:
