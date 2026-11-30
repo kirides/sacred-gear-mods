@@ -3,7 +3,7 @@ name: Build and release mods
 # A push to main that changes something under src/ builds mods.zip and publishes it as a GitHub release named
 # "YYYY-MM-DD HHmm GIT_SHA" (UTC). Git tags cannot contain spaces, so the tag is "YYYY-MM-DD-HHmm-GIT_SHA".
 # The zip holds a ready-to-use `mods` folder: extract it into the game folder (next to Sacred.exe).
-# Pull requests / manual runs build the same zip as a workflow artifact only.
+# A manual run (workflow_dispatch) on main publishes the same way; pull requests and manual runs of other branches build the zip as a workflow artifact only.
 
 on:
   push:
@@ -113,7 +113,7 @@ jobs:
           path: mods.zip
 
       - name: Publish the release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.RELEASE_TAG }}
