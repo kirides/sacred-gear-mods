@@ -1,3 +1,7 @@
+## v0.4.0 (2026-11-30)
+
+- New: the scroll works in network games (LAN, open net): the portal is yours and the other players see its creature. It no longer refuses with 'single player only' (only with no game running or in Closed Net).
+
 ## v0.3.0 (2026-11-28)
 
 - Improved: the Town Portal item now looks like a scroll (the model and inventory icon of a game scroll) and takes one grid cell and is called the Town Portal Scroll / Stadtportal-Schriftrolle. It is used as before: a right click in the backpack or the `Ctrl+Shift+T` key. Items you already had keep working and take the new look.

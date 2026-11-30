@@ -1,3 +1,8 @@
+## v0.5.0 (2026-11-30)
+
+- New: works in network games (LAN, open net): your animals are made on every computer, so every player needs the mod to see them as they are.
+- Changed: the refusal message when no game is running (or in Closed Net) says so instead of 'Only in single player'.
+
 ## v0.4.1 (2026-11-26)
 
 - Fixed: animals without a run animation, such as cows and bulls, now keep up with the hero instead of trailing at walking pace.

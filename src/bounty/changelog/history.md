@@ -1,3 +1,7 @@
+## v0.6.0 (2026-11-30)
+
+- New: network games without a bounty server (the original game server, LAN, open net) get the mod's own board: your kills come from the engine's `kill` event, other players' kills never count for you. A game server with a bounty board still owns the board.
+
 ## v0.5.5 (2026-11-25)
 
 - New: the mod manager offers to install the Sacred theme along with this mod (optional).

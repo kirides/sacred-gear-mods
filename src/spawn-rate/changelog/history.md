@@ -1,3 +1,7 @@
+## v1.1.0 (2026-11-30)
+
+- New: works in network games (LAN, open net) when every player has the mod: each computer multiplies the creatures it simulates, the extras go for the nearest player's hero, and they are made through Sacred Gear's creature packets so every computer has them.
+
 ## v1.0.6 (2026-11-26)
 
 - Fixed: extra creatures are level 1 with 100 health on a Sacred Gear older than 0.9.0, which does not copy the level of the original. The mod index now asks for Sacred Gear 0.9.0 or newer, and the log names the problem once if it happens anyway.

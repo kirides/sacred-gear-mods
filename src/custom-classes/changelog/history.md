@@ -1,3 +1,8 @@
+## v0.6.0 (2026-11-30)
+
+- New: art files can carry `zones` (a patch of ground that hurts the creatures standing in it for a while) and `sentries` (a post that picks and hits enemies near it, optionally with a body of its own), started when the art is used or hits; their emitters use the new emitter timing `"when": "zone"`.
+- New: in network games the computer of the caster's hero starts zones, sentries and emitters of its arts (sent as packets, every player sees them), and area buffs of an art reach every player's hero, not only party members.
+
 ## v0.5.0 (2026-11-28)
 
 - New: custom arts can carry particle emitters: an art file lists `emitters` (a texture of the game or an image of your own, size, duration, motion, colours over life), started when the art is used or when it hits, on the caster or the victim. Needs SacredGear 0.20.0. The Sacred Class Editor makes and previews these files.

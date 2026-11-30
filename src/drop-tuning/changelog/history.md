@@ -1,3 +1,7 @@
+## v1.4.0 (2026-11-30)
+
+- New: works in network games: the computer that simulates a creature rolls its drops, and the drop is made through Sacred Gear's creature packets.
+
 ## v1.3.1 (2026-11-19)
 
 - Under the hood: Icon Set and X-MAS drop chances share one calculation; results stay the same.

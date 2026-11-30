@@ -1,3 +1,7 @@
+## v0.4.0 (2026-11-30)
+
+- New: kills count in network games: your own kills come from the engine's `kill` event, other players' kills do not count for you.
+
 ## v0.3.0 (2026-11-28)
 
 - New: world bosses get the game's own boss ring, the red spiky circle under them (needs a Sacred Gear with `creature:set_flags`; the setting "Draw the game's boss ring under bosses" switches it off).

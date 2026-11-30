@@ -2,7 +2,7 @@
 return {
     id = 'npc-example',
     name = 'NPC example',
-    version = '0.1.0',
+    version = '0.1.1',
     author = 'Sacred Gear',
     description = 'An example of gear.npc, Sacred Gear\'s custom NPCs: Nirael the Collector stands near your hero, uses a model of the game, has a name of her own, talks in dialog pages, opens a window of the mod from her buttons and walks between two places by the game\'s clock. Copy it as the start of an NPC mod of your own.',
     settings = {
