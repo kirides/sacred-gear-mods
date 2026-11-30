@@ -2,7 +2,7 @@
 -- (item effect stats) and screenshots are taken idle and in the swings.
 if not gear.auto then return end
 local A, W = gear.auto, gear.world
-local ONLY = nil      -- 1 to 4: show a single weapon (a fighter on its own, for pictures); nil: all four
+local ONLY = nil
 local res = {passed = 0, failed = 0}
 local function check(n, ok, d)
     if ok then res.passed = res.passed + 1 else res.failed = res.failed + 1 end

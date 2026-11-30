@@ -57,10 +57,10 @@ local function along(key, emitter, spots, id, axis)
         gear.pfx.item_effect({id = key .. '_' .. id .. i, item = TYPES[key], emitter = emitter, offset = {[axis or 'z'] = d}})
     end
 end
-along('sword', E.dark, {-6, -18, -30, -42, -52}, 'veil')
-along('sword', E.dark_spark, {-14, -34, -50}, 'spark')
-along('ice', E.frost, {-6, -18, -30, -42, -52}, 'veil')
-along('ice', E.frost_spark, {-10, -26, -40, -54}, 'glint')
+along('sword', E.dark, {-5, -14, -23, -32, -40}, 'veil')
+along('sword', E.dark_spark, {-10, -24, -38}, 'spark')
+along('ice', E.frost, {-4, -11, -18, -25, -31}, 'veil')
+along('ice', E.frost_spark, {-7, -15, -23, -30}, 'glint')
 along('whip', E.blood, {8, 22, 36, 50, 64, 78}, 'mist', 'x')      -- the spear model used for the whip runs along +x from the grip
 along('bow', E.poison, {-40, -20, 0, 20, 40}, 'mist')
 
