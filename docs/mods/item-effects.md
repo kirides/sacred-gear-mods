@@ -19,6 +19,6 @@ gear.pfx.item_effect({id = 'thunder', item = 6180, emitter = 7402})
 gear.sets.define({id = 'pest-lord', pieces = {6181, 6182, 6183, 6184}, bonuses = {[4] = {stats = {resist_poison = 60}, pfx = {emitter = 7401, height = 10}}}})
 ```
 
-The mist uses a picture of its own (`textures/mist.png`). The hammer's emitters sit at the model's root bone (a plain warhammer has no `weapon_fx` bones) with no turning offset, so they mark the grip; the set's mist is a point at the hero's position. How it works, the multiplayer rules and the limits: [Sacred Bild's docs/GearPfx.md](https://github.com/kirides/sacred-bild/blob/main/docs/GearPfx.md#effects-on-items-and-heroes-attach-and-bind). Needs a Sacred Gear with `gear.pfx.bind` (0.21.0 or newer).
+The mist uses a picture of its own (`textures/mist.png`). The hammer's emitters sit at the model's root bone (a plain warhammer has no `weapon_fx` bones) at offsets along the shaft in the model's own axes, so bolts and sparks stay on the hammer through a swing; the set's mist is a point at the hero's position. How it works, the multiplayer rules and the limits: [Sacred Bild's docs/GearPfx.md](https://github.com/kirides/sacred-bild/blob/main/docs/GearPfx.md#effects-on-items-and-heroes-attach-and-bind). Needs a Sacred Gear with `gear.pfx.bind` (0.21.0 or newer).
 
 Test: `src/item-effects_selftest` (`-gear-mods=item-effects,item-effects_selftest`).
