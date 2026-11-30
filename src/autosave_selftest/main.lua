@@ -47,6 +47,76 @@ local function same_file(a, b)
     return a and b and a.exists == b.exists and a.size == b.size and a.mtime == b.mtime
 end
 
+--- The combat deferral (config combat = true): enemies about hold a due autosave back, it is made after the fight,
+--- and F6 saves at once even in a fight. Run with -gear-mods=autosave,autosave_selftest and config {combat = true}.
+local function run_combat()
+    local game_api = gear.game
+    local hero = gear.world.hero()
+    local saved = {}
+    gear.on('game.saved', function(slot) saved[#saved + 1] = {slot = slot, time = gear.time()} end)
+    local function wipe()
+        local x, y = hero:position()
+        local n = 0
+        for _, c in ipairs(gear.world.creatures_near(x, y, 3000, {limit = 200}) or {}) do
+            if c.id ~= hero.id and hero:is_enemy(c) then c:remove(); n = n + 1 end
+        end
+        return n
+    end
+    local function enemies_near()
+        local x, y = hero:position()
+        local list = {}
+        for _, c in ipairs(gear.world.creatures_near(x, y, 2500, {limit = 50}) or {}) do
+            if c.id ~= hero.id and hero:is_enemy(c) then list[#list + 1] = c end
+        end
+        return list
+    end
+    -- Wait for peace: remove every enemy near and wait for the engine's state to clear.
+    local template = enemies_near()[1]
+    local t_type = template and template:type()
+    check('save has hostile creatures near', t_type ~= nil, t_type)
+    if not t_type then return finish() end
+    print(('in_combat at the start: %s, %d enemies near'):format(tostring(hero:in_combat()), #enemies_near()))
+    gear.emit('autosave.configure', {enabled = true, interval_minutes = 30, defer_in_combat = true})
+    gear.wait(2)
+    -- 1. a fight: enemies of the template's allegiance next to the hero
+    local x, y = hero:position()
+    local foes = {}
+    for i = 1, 3 do
+        local e, err = gear.world.spawn(t_type, x + 60 + i * 20, y + 40, {like = template})
+        if e then foes[#foes + 1] = e else print('spawn failed: ' .. tostring(err)) end
+    end
+    check('enemies spawned', #foes > 0, #foes)
+    check('foe is hostile', #foes > 0 and hero:is_enemy(foes[1]) == true)
+    check('hero in combat', gear.wait_until(function() return hero:in_combat() end, 20))
+    local n1 = #saved
+    gear.emit('autosave.configure', {interval_minutes = 0.05})
+    gear.wait(12)
+    local q = query()
+    check('fight: autosave waits', #saved == n1 and q.due, ('saves %d -> %d, due %s'):format(n1, #saved, tostring(q.due)))
+    check('fight: reason is in combat', q.waiting_reason == 'in combat', q.waiting_reason)
+    A.screenshot('combat-waiting')
+    -- 2. F6 saves in a fight
+    A.press('f6')
+    check('F6 saves in a fight', gear.wait_until(function() return #saved > n1 end, 20))
+    -- 3. the fight is over: the next save comes
+    gear.emit('autosave.configure', {interval_minutes = 30})
+    gear.wait(2)
+    local n2 = #saved
+    gear.emit('autosave.configure', {interval_minutes = 0.05})
+    gear.wait(6)
+    check('still waiting while the fight lasts', #saved == n2, ('saves %d -> %d'):format(n2, #saved))
+    wipe()
+    local over = gear.wait_until(function() wipe(); return not hero:in_combat() end, 90)
+    check('fight over', over)
+    local t_over = gear.time()
+    check('after the fight: autosave is made', gear.wait_until(function() return #saved > n2 end, 40))
+    local t_save = saved[#saved] and saved[#saved].time or 0
+    check('made after the state cleared', t_save >= t_over + 2, ('%.1f s after the state cleared'):format(t_save - t_over))
+    gear.emit('autosave.configure', {enabled = false})
+    A.screenshot('combat-done')
+    finish()
+end
+
 gear.task(function()
     check('main menu', A.wait_for_menu(cfg.timeout_menu))
     local game = A.wait_for_game(cfg.timeout_game)
@@ -62,6 +132,8 @@ gear.task(function()
         A.screenshot('verify')
         return finish()
     end
+
+    if cfg.combat then return run_combat() end
 
     results.initial = query()    -- what the mod manager's settings (mods\gear_mods.json) made of the mod
     local game_api = gear.game

@@ -7,6 +7,11 @@
 -- start now (a window is open, a cinematic plays, a load is pending ...) waits and is tried again every few
 -- seconds; one that fails is logged and retried with growing pauses, never every frame.
 --
+-- Not in a fight: while enemies are about (the engine's own "enemies about" state of the hero, `hero:in_combat()`) or the
+-- hero took or dealt damage a moment ago (the `damage` event), a due save waits and is made a few seconds after the fight
+-- is over. A fight that never ends does not hold it back for ever (MAX_DEFER), and a save the player asks for (F6, Save
+-- now) is made at once.
+--
 -- Other mods can steer it: gear.emit('autosave.configure', {enabled = ..., interval_minutes = ..., slots = ...})
 -- changes the settings for this session, gear.emit('autosave.query', out) fills `out` with its state.
 
@@ -14,14 +19,16 @@ local ui = gear.ui
 local game = gear.game
 local cfg = gear.config
 
-local SAVED_KEYS = {'enabled', 'interval_minutes', 'slots', 'name', 'show_confirmation'}   -- autosave.configure
-local SETTING_IDS = {'enabled', 'interval_minutes', 'name', 'show_confirmation'}   -- the plain ones of the Mods screen
+local SAVED_KEYS = {'enabled', 'interval_minutes', 'slots', 'name', 'show_confirmation', 'defer_in_combat'}   -- autosave.configure
+local SETTING_IDS = {'enabled', 'interval_minutes', 'name', 'show_confirmation', 'defer_in_combat'}   -- the plain ones of the Mods screen
 local DEFAULT_SLOTS = {97, 98, 99}
 local MAX_SLOTS = 8
 local MIN_INTERVAL, MAX_INTERVAL = 0.05, 240     -- minutes
 local RETRY_WAIT = 2          -- seconds between tries while the game is in no state to save
 local FAIL_BACKOFF = {10, 30, 60, 120}           -- seconds after the 1st, 2nd ... failure in a row
 local NOTE_SECONDS = 4
+local COMBAT_CALM = 3          -- seconds without enemies about and without damage to or from the hero before it saves
+local MAX_DEFER = 180          -- seconds a due save may wait for a fight to end, then it is made anyway
 
 ---------------------------------------------------------------------------------------------------------------
 -- Settings
@@ -53,6 +60,7 @@ local function check_config()
     cfg.slots = clean_slots(cfg.slots)
     if type(cfg.name) ~= 'string' or cfg.name == '' then cfg.name = 'Autosave %H:%M' end
     cfg.show_confirmation = cfg.show_confirmation ~= false
+    cfg.defer_in_combat = cfg.defer_in_combat ~= false
     -- A manual save (the game's own "new savegame", Better SaveLoad's) never takes one of these numbers first, however
     -- many savegames there are.
     if game.reserve_slots then game.reserve_slots(cfg.slots) end
@@ -107,6 +115,11 @@ local requested_at = 0
 local note = nil              -- {text, until, ok}
 local last = nil              -- {slot, time, size} of the last successful autosave
 local saves = 0
+local forced = false          -- the player asked for this save (F6, Save now): no waiting for a fight to end
+local defer_since = nil       -- gear.time() since which the due save waits for a fight to end
+local last_combat = -1e9      -- gear.time() of the last moment the hero was in a fight
+local hit_flag = false        -- the hero took or dealt damage since the last frame (set by the damage event)
+local hero_id = 0             -- object id of the hero, for the damage event
 
 --- Whether the hero is playing right now: the game shown, nothing on top of it.
 ---@param s GearUiState
@@ -143,7 +156,32 @@ local function fail_pause()
     return pause
 end
 
+--- Whether the hero is in a fight now or was a moment ago.
+---@param now number
+---@return boolean
+local function fighting(now)
+    if hit_flag then hit_flag, last_combat = false, now end
+    local hero = gear.world.hero()
+    if hero then
+        hero_id = hero.id or 0
+        if hero:in_combat() then last_combat = now end
+    end
+    return now - last_combat < COMBAT_CALM
+end
+
 local function try_save()
+    local now = gear.time()
+    if cfg.defer_in_combat and not forced then
+        if fighting(now) then
+            defer_since = defer_since or now
+            if now - defer_since < MAX_DEFER then
+                waiting_reason = 'in combat'
+                next_try = now + RETRY_WAIT
+                return
+            end
+            print(('autosave: the fight lasts over %d s, saving anyway'):format(MAX_DEFER))
+        end
+    end
     local ok, reason = game.can_save()
     if not ok then
         waiting_reason = reason
@@ -163,6 +201,7 @@ end
 gear.on('game.saved', function(slot, info)
     if not requested then return end    -- a save by another mod
     requested, due, fails, active = false, false, 0, 0
+    forced, defer_since = false, nil
     saves = saves + 1
     last = {slot = slot, time = gear.time(), size = info.size}
     if cfg.show_confirmation then show_note(('Autosaved (slot %d)'):format(slot), true) end
@@ -180,18 +219,28 @@ end)
 -- the progress: the timer starts over, and a save that was waiting for a valid moment is not needed any more.
 gear.on('game.saved_other', function(slot)
     if requested then return end
-    active, due, fails = 0, false, 0
+    active, due, fails, forced, defer_since = 0, false, 0, false, nil
     print(('slot %d was saved by the game or the player: timer restarted'):format(slot))
 end)
 
 gear.on('session.start', function()
     active, due, fails, requested, next_try, waiting_reason = 0, false, 0, false, 0, nil
+    forced, defer_since, last_combat, hit_flag = false, nil, -1e9, false
+end)
+
+-- The hero took or dealt damage: only a flag is set here (this runs inside the engine's damage resolution); the frame
+-- handler turns it into a time.
+gear.on('damage', function(hit)
+    if hero_id ~= 0 and type(hit) == 'table' and (hit.victim == hero_id or hit.attacker == hero_id) then
+        hit_flag = true
+    end
+    return nil
 end)
 
 gear.on('frame', function(dt)
     local s = ui.state()
     if not cfg.enabled then
-        active, due = 0, false
+        active, due, forced, defer_since = 0, false, false, nil
         return
     end
     if playing(s) then
@@ -209,6 +258,14 @@ gear.on('frame', function(dt)
     end
     if not due and active >= cfg.interval_minutes * 60 then due = true end
     if due and gear.time() >= next_try then try_save() end
+    -- Not waiting for a save: keep the hero's id for the damage event, and the flag from piling up.
+    if not due then
+        if hero_id == 0 then
+            local hero = gear.world.hero()
+            hero_id = hero and hero.id or 0
+        end
+        hit_flag = false
+    end
 end)
 
 ---------------------------------------------------------------------------------------------------------------
@@ -229,6 +286,7 @@ gear.on('autosave.query', function(out)
     out.active_seconds, out.total_active_seconds = active, total_active
     out.due, out.requested, out.fails, out.saves = due, requested, fails, saves
     out.waiting_reason = waiting_reason
+    out.defer_in_combat = cfg.defer_in_combat
     out.last_slot = last and last.slot or nil
 end)
 
@@ -268,7 +326,7 @@ gear.mods.page_rml('ui/page.rml', {
     model = {status = '', slots = '', last = '', game_autosave = false, requested = false},
     on_load = function(doc)
         doc:on('#now', 'click', function()
-            if not requested then due, next_try = true, 0 end
+            if not requested then due, next_try, forced = true, 0, true end
         end)
     end,
     update = function(doc)
@@ -294,5 +352,5 @@ gear.on('draw', function(s)
 end)
 
 gear.keys.on('save_now', function()
-    if cfg.enabled and not requested then due, next_try = true, 0 end
+    if cfg.enabled and not requested then due, next_try, forced = true, 0, true end
 end)

@@ -19,6 +19,11 @@ It saves with the game's own save request, `gear.game.save`, which needs a Sacre
   single player, a living hero, the game itself shown, no window drawn alone, no cinematic, no save or load pending, and
   none of the trade / chest / blacksmith windows that make the engine refuse. Until then it asks again every
   2 seconds (not every frame).
+- **Not in a fight.** A due save waits while the hero is in a fight: the engine's "enemies about" state
+  (`hero:in_combat()`) is set, or the `damage` event reported damage to or from the hero in the last 3 seconds (that
+  event only sets a flag, the frame handler reads it). The save is made about 3 seconds after the fight ends; one that
+  has waited 3 minutes is made anyway. F6 and Save now skip the wait. Setting `defer_in_combat` (default `true`); the
+  More tab shows "waiting: in combat".
 - **Own slots, rotating, oldest first.** Default: `Save\GAME97.PAK`, `GAME98.PAK`, `GAME99.PAK`. A slot that does not
   exist yet is used first, then the oldest file by modification time, so the two earlier autosaves survive. The
   quicksave (`GAME00.PAK`, F9) and the manual saves (the game's savegame window numbers them from `GAME01`) are never
@@ -39,6 +44,7 @@ them on its **Settings** page; they are saved at once in `mods\gear_mods.json`. 
 | `interval_minutes` | `5` | Minutes of active play between autosaves (slider, whole minutes 1 to 60; `autosave.configure` takes 0.05 to 240). |
 | `slots` | `97, 98, 99` | The slots to rotate through (text: numbers 1 to 32766 separated by commas, up to 8). Keep them clear of the numbers the game gives to manual saves. |
 | `name` | `Autosave %H:%M` | The display name in the savegame list; `os.date` format, 60 characters at most. |
+| `defer_in_combat` | `true` | A due autosave waits for the end of a fight (at most 3 minutes). |
 | `show_confirmation` | `true` | The note after each autosave. |
 | key `save_now` | `f6` | Autosave right away, into the next slot. Rebind it on the Keys page (F5 is the loot filter, F11 the Mods screen; the layout edit mode is on Alt). |
 
