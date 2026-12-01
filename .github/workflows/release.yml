@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the release notes diff against the previous release's commit
 
       - name: Check every mod has a manifest
         shell: bash
@@ -112,6 +114,23 @@ jobs:
           name: mods
           path: mods.zip
 
+      # The release body: the mods' changelog files added since the previous release; GitHub adds its "Full Changelog" link below.
+      - name: Collect the release notes
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          since=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft == false)][0].target_commitish // empty')
+          : > release-notes.md
+          if [ -n "$since" ] && git cat-file -e "${since}^{commit}" 2>/dev/null; then
+            python3 tools/release_notes.py --since "$since" --until "$GITHUB_SHA" --out release-notes.md
+          else
+            echo "No previous release commit found ('$since'); the body is the generated notes only."
+          fi
+          cat release-notes.md
+
       - name: Publish the release
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
@@ -120,5 +139,6 @@ jobs:
           name: ${{ env.RELEASE_NAME }}
           target_commitish: ${{ github.sha }}
           files: mods.zip
+          body_path: release-notes.md
           generate_release_notes: true
           make_latest: true
