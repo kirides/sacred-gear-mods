@@ -8,6 +8,7 @@ return {
     config = {
         timeout_menu = 120,
         timeout_game = 180,
+        scope = 'all',              -- 'buffs': test the setting "Buffs and auras only" (the mod's settings must say the same)
         expect_separate = true,     -- false: run without the mod (baseline, the group cooldown must show)
         quit = true,
     },
