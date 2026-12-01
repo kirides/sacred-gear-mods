@@ -8,7 +8,10 @@ Sacred Gear (the `effect.add` hook) and the mod in your `mods` folder (see [Inst
 
 ## How to use it
 
-Turn the mod on in the Mods screen (**F11**). There is one setting: *Companions too* (on by default) gives your companions separate cooldowns as well.
+Turn the mod on in the Mods screen (**F11**). There are two settings:
+
+- *Separate cooldowns for*: *All combat arts and spells* (the default) or *Buffs and auras only*. With buffs only, a buff or aura gets a cooldown of its own, and attack arts and spells of the same group keep sharing one cooldown as in the game; casting an attack does not put your buffs on cooldown either. Buffs are the abilities that are aimed at the hero himself (the game's target mode 2).
+- *Companions too* (on by default) gives your companions separate cooldowns as well.
 
 ## How it works and its limits
 

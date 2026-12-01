@@ -4,14 +4,32 @@
 -- and the loop ends. Nothing in the game's code is patched by this mod; without the mod (or with the hook off) the game is as before.
 -- Other players' heroes and the creatures of the AI keep the engine's own behaviour, so a network game stays consistent: every computer
 -- runs its own hero's cooldowns, as the game does.
+--
+-- Setting `scope`: 'all' (default) every art and spell has its own cooldown; 'buffs' only the buffs and auras (abilities that are aimed at
+-- the hero himself, target mode 2) do. With 'buffs' an attack art or spell still starts the group's cooldown as the game does, but the
+-- entries of the group's buffs are left out of it, so casting an attack does not put the buffs on cooldown (and a buff, as above, only
+-- its own entry).
 
 local S = gear.settings
 
 local mine = {}             -- hero id -> true: the heroes that get separate cooldowns
 local with_companions = true
+local buffs_only = false    -- setting scope = 'buffs'
+local buff_of = {}          -- ability id -> true / false: a buff or aura (aimed at the hero himself)
+
+local function is_buff(id)
+    local b = buff_of[id]
+    if b == nil then
+        local rec = gear.data.abilities[id]
+        b = rec ~= nil and rec.target_mode == 2
+        buff_of[id] = b
+    end
+    return b
+end
 
 local function refresh()
     with_companions = S.get('companions', true) ~= false
+    buffs_only = S.get('scope', 'all') == 'buffs'
     local set = {}
     local hero = gear.world.hero()
     if hero then set[hero.id] = true end
@@ -30,6 +48,11 @@ end
 gear.on('effect.add', function(e)
     if not mine[e.creature] then return nil end
     if e.ability == 0x35 then return {clamp = true} end
+    if buffs_only and not is_buff(e.ability) then
+        -- an attack: the group shares the cooldown as in the game, except for its buffs (nothing is stored in their entries)
+        if e.effect ~= e.ability and is_buff(e.effect) then return {clamp = true} end
+        return nil
+    end
     return {value = e.value, effect = e.ability, clamp = false, finish = true, stack = stack_mode(e.flags)}
 end)
 

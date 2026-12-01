@@ -75,7 +75,50 @@ gear.task(function()
         local now = cooling(hero)
         local others = 0
         for _, id in ipairs(now) do if id ~= used then others = others + 1 end end
-        if cfg.expect_separate then
+        if cfg.scope == 'buffs' then
+            -- setting scope = 'buffs': an attack still starts the group's cooldown, but not that of the buffs of the group
+            local buffs_cooling, attacks_cooling = 0, 0
+            for _, id in ipairs(now) do
+                local d = gear.data.abilities[id]
+                if id ~= used then
+                    if d and d.target_mode == 2 then buffs_cooling = buffs_cooling + 1 else attacks_cooling = attacks_cooling + 1 end
+                end
+            end
+            note('cooling', {buffs = buffs_cooling, attacks = attacks_cooling})
+            check('an attack puts no buff on cooldown', buffs_cooling == 0, buffs_cooling)
+            check('an attack still shares the cooldown with the other attacks of its group', attacks_cooling > 0, attacks_cooling)
+            -- a buff then goes on cooldown alone (the auras of the hero switch on and off: they show a cooldown only when they were cast)
+            local candidates = {}
+            for _, a in ipairs(hero:abilities() or {}) do
+                local d = gear.data.abilities[a.id]
+                if a.ready and a.art and d and d.target_mode == 2 and (a.regen_max or 0) > 3 then candidates[#candidates + 1] = a.id end
+            end
+            note('buffs', candidates)
+            check('the hero has buffs that are still ready after the attack', #candidates > 0)
+            local cast
+            for _, buff in ipairs(candidates) do
+                gear.wait(3)
+                hero:order_ability(buff, x, y)
+                for _ = 1, 6 do
+                    gear.wait(0.7)
+                    local now2, own = cooling(hero), false
+                    for _, id in ipairs(now2) do if id == buff then own = true end end
+                    if own then
+                        cast = buff
+                        local buffs2 = 0
+                        for _, id in ipairs(now2) do
+                            local d = gear.data.abilities[id]
+                            if id ~= buff and d and d.target_mode == 2 then buffs2 = buffs2 + 1 end
+                        end
+                        note('buff cooling', {buff = buff, cooling = now2})
+                        check('a buff goes on cooldown, and no other buff does', buffs2 == 0, buffs2)
+                        break
+                    end
+                end
+                if cast then break end
+            end
+            note('buff that showed a cooldown', cast)
+        elseif cfg.expect_separate then
             check('only the art in use regenerates', others == 0, #now .. ' cooling, others ' .. others)
             -- a second art of the arts list can be used at once
             local second
