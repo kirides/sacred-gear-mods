@@ -554,9 +554,10 @@ local function revive_fallen(heroes, leader, hardcore)
         local c = heroes[i]
         local ok, err = pcall(function()
             if c:is_dead() and not (c.id >= party.FIRST_ID and (hardcore or record(c.id).fallen)) then
-                if not anchor then fallen[c.id] = nil return end
                 if not fallen[c.id] then note('hero ' .. c.id .. ' fell') end
+                -- the time of the fall is kept while the whole party is down: the game's 25 s run on
                 fallen[c.id] = fallen[c.id] or clock
+                if not anchor then return end
                 local x, y, l = anchor:position()
                 local near_ok, near = pcall(ai.enemy_near, anchor, setting('engage', 12) * TILE)
                 local quiet = near_ok and not near
