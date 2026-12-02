@@ -4,8 +4,12 @@
 Lua is never executed: a small tolerant tokenizer reads the top-level fields of the table `mod.lua` returns.
 A re-run keeps hand-written top-level fields, `indexes`, the tags/thumbnail/images/defaultEnabled of existing entries, and every entry whose `kind` is plugin or tool
 (those have no mod.lua and are written by hand).
+
+The committed index describes one published release, so only the release workflow rewrites it (--release-tag): the download is that tag's asset with its
+sha256, and the raw.githubusercontent.com pictures of this repository are pinned to the released commit. Without --release-tag an existing index is only
+written when --out names it explicitly (drafts, other repositories); --check generates and compares.
 """
-import argparse, difflib, fnmatch, json, os, re, subprocess, sys
+import argparse, difflib, fnmatch, hashlib, json, os, re, subprocess, sys
 
 ESC = {'n': '\n', 't': '\t', 'r': '\r', 'a': '\a', 'b': '\b', 'f': '\f', 'v': '\v'}
 ORDER = ['id', 'path', 'name', 'version', 'author', 'description', 'tags', 'thumbnail', 'images', 'changelog', 'requires', 'recommended', 'incompatible', 'defaultEnabled']
@@ -157,14 +161,26 @@ def git_remote():
     return m.groups() if m else None
 
 
+def pin_raw(url, remote, sha):
+    """A raw.githubusercontent.com address of this repository (main or an earlier pin) moved to commit `sha`; any other address as it is."""
+    base = 'https://raw.githubusercontent.com/%s/%s/' % remote
+    return re.sub('^' + re.escape(base) + r'(?:main|[0-9a-f]{40})/', lambda _: base + sha + '/', url)
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    for f in ('src', 'prefix', 'out', 'name', 'author', 'description', 'homepage', 'download-url', 'version', 'thumb-base', 'asset'):
-        a.add_argument('--' + f, default={'src': 'src', 'prefix': 'mods', 'out': 'mod-index.json', 'asset': 'mods.zip'}.get(f))
+    for f in ('src', 'prefix', 'out', 'name', 'author', 'description', 'homepage', 'download-url', 'version', 'thumb-base', 'asset', 'release-tag', 'release-sha', 'zip'):
+        a.add_argument('--' + f, default={'src': 'src', 'prefix': 'mods', 'asset': 'mods.zip'}.get(f))
     a.add_argument('--exclude', action='append', help='folder glob to skip (repeatable); default: any folder whose name ends with "test" (case-insensitive) , sector-tools and item-effects and weapon-veils (examples that are not shipped)')
     a.add_argument('--extra-requires', default='tools/index-requires.json', help='JSON file {"mod id": ["other-id>=1.2.0", ...]}: requirements (with minimum versions) that only the index states, merged into the mod.lua ones; skipped when missing')
     a.add_argument('--check', action='store_true', help='write nothing; exit 1 when the file differs')
     o = a.parse_args()
+    explicit_out, o.out = o.out is not None, o.out or 'mod-index.json'
+    if o.release_tag and not (o.release_sha and o.zip):
+        a.error('--release-tag needs --release-sha and --zip')
+    if not (o.release_tag or o.check or explicit_out) and os.path.exists(o.out):
+        print('%s is written by the release workflow after the assets are published; nothing changed (--out FILE writes a draft)' % o.out)
+        return 0
     excl = o.exclude or ['*test', 'sector-tools', 'item-effects', 'weapon-veils']
     old, old_text = {}, ''
     if os.path.exists(o.out):
@@ -172,8 +188,10 @@ def main():
             old_text = fh.read()
         old = json.loads(old_text)
     remote = git_remote()
+    if o.release_tag and not remote:
+        a.error('--release-tag needs a GitHub origin remote')
     if not o.thumb_base and remote:
-        o.thumb_base = 'https://raw.githubusercontent.com/%s/%s/main' % remote
+        o.thumb_base = 'https://raw.githubusercontent.com/%s/%s/' % remote + (o.release_sha if o.release_tag else 'main')
     idx = {k: v for k, v in old.items() if k not in ('schema', 'mods', 'indexes')}
     for k in ('name', 'author', 'description', 'homepage'):
         if getattr(o, k):
@@ -190,6 +208,10 @@ def main():
             dl['url'] = 'https://example.com/CHANGE-ME/' + o.asset
             print('warning: no git remote; download.url is a placeholder, pass --download-url', file=sys.stderr)
     dl.setdefault('version', 'latest')
+    if o.release_tag:
+        with open(o.zip, 'rb') as fh:
+            digest = hashlib.sha256(fh.read()).hexdigest()
+        dl = {'url': 'https://github.com/%s/%s/releases/download/%s/%s' % (remote + (o.release_tag, o.asset)), 'version': o.release_tag, 'sha256': digest}
     idx['download'] = dl
     idx.setdefault('name', remote[1] if remote else 'Mods')
     idx.setdefault('author', remote[0] if remote else 'unknown')
@@ -252,6 +274,12 @@ def main():
             else:
                 mods.append(m)
     mods.sort(key=lambda m: m['id'])
+    if o.release_tag:
+        for m in mods:
+            if m.get('thumbnail'):
+                m['thumbnail'] = pin_raw(m['thumbnail'], remote, o.release_sha)
+            if m.get('images'):
+                m['images'] = [pin_raw(x, remote, o.release_sha) for x in m['images']]
     out = {'schema': 1}
     for k in ('name', 'author', 'description', 'homepage', 'download'):
         if k in idx:

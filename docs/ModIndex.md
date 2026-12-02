@@ -3,9 +3,10 @@
 `mod-index.json` in the root of this repository lists the mods of the latest release for desktop mod managers (the Gear Mod
 Manager reads it). It is plain JSON, UTF-8 without BOM. The manager reads the file from the branch
 (`https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/mod-index.json`, or just the repository address). Every push
-to `main` that changes `src/` publishes a release (tag `YYYY-MM-DD-HHmm-sha7`) with one asset, `mods.zip`, so the stable download URL is:
-
-- `https://github.com/kirides/sacred-gear-mods/releases/latest/download/mods.zip` (GitHub's "latest release": the newest release that is neither draft nor pre-release)
+to `main` that changes `src/` publishes a release (tag `YYYY-MM-DD-HHmm-sha7`) with one asset, `mods.zip`. Once it is published, the
+workflow commits the index for it: `download.url` is that tag's asset
+(`https://github.com/kirides/sacred-gear-mods/releases/download/<tag>/mods.zip`) with its `sha256`, and the pictures are pinned to the
+released commit. The index therefore never names a version whose files are not there yet.
 
 The zip holds `mods/<name>/...` (one folder per mod, ready to extract into the game folder) and `README.txt`.
 
@@ -157,14 +158,15 @@ Lua), keeps the top-level fields, `indexes` and the hand-edited `tags`, `thumbna
 file, and rewrites the rest:
 
 ```
-python tools/make_mod_index.py            # update mod-index.json in place
-python tools/make_mod_index.py --check    # CI: exit 1 with a diff when the file is out of date
+python tools/make_mod_index.py --out draft.json     # what the next release would list (copy mod-index.json to draft.json first)
+python tools/make_mod_index.py --release-tag TAG --release-sha SHA --zip mods.zip   # the release workflow, after publishing
 ```
 
 The defaults fit this repository (`--src src`, `--prefix mods`, `--out mod-index.json`, skipping `*_selftest` and
-`sector-tools`). For your own mods repository, pass for example `--name "My mods" --author me --homepage URL
+`sector-tools`). In this repository do not edit versions or addresses in `mod-index.json`: the release workflow writes them, and a run
+without `--release-tag` or `--out` leaves an existing file alone. Hand-edited fields (`tags`, `thumbnail`, `images`) go live with the commit. For your own mods repository, pass for example `--name "My mods" --author me --homepage URL
 --download-url URL --version latest --thumb-base https://raw.githubusercontent.com/me/repo/main --exclude 'wip_*'`.
-The download URL defaults to the `releases/latest/download/mods.zip` of the `origin` remote (`--asset` changes the file name). A thumbnail is
+Pass `--out mod-index.json` to update an existing file. The download URL defaults to the `releases/latest/download/mods.zip` of the `origin` remote (`--asset` changes the file name). A thumbnail is
 taken from `thumbnail.png|jpg|webp` inside the mod folder, or from `docs/images/<id>.png|jpg|webp` when `--thumb-base`
 is given (it defaults to the raw.githubusercontent.com address of the `origin` remote's `main`, so a plain run finds them).
 When `docs/images` holds more pictures of a mod (`<id>-*.png|jpg|webp`, plus the few listed in `DOC_EXTRA` of the tool), they become the entry's `images`, the mod

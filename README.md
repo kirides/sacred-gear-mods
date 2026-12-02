@@ -164,10 +164,10 @@ The self tests run the real game without a player (`-gear-auto`); see each mod's
 ## Mod manager index
 
 [`mod-index.json`](mod-index.json) lists the mods of this repository for desktop mod managers; the Gear Mod Manager
-reads it from the branch. Every release has one asset, `mods.zip`, so the index points to `releases/latest/download/mods.zip`
-(the newest non-pre-release). A CI step fails when the index and the mods in `src` disagree. Other repositories can publish their own `mod-index.json` the same way, and an index can
+reads it from the branch. The release workflow writes it after publishing a release, so it always points to that release's
+`mods.zip` by tag. Other repositories can publish their own `mod-index.json` the same way, and an index can
 also point at other indexes. The full format is in [Mod index](docs/ModIndex.md).
-`python tools/make_mod_index.py` regenerates the `mods` array from the `mod.lua` files (`--check` for CI); see [Generating the index](docs/ModIndex.md#generating-the-index).
+See [Generating the index](docs/ModIndex.md#generating-the-index).
 
 | Field | |
 |---|---|
@@ -186,6 +186,6 @@ number, a commit message with `feat(<mod>)` raises **minor**, one with `break(<m
 
 ```
 python tools/bump_versions.py            # show the plan
-python tools/bump_versions.py --commit   # bump, one commit per mod, refresh mod-index.json
+python tools/bump_versions.py --commit   # bump, one commit per mod
 python -m unittest tools/test_bump_versions.py tools/test_make_mod_index.py
 ```
