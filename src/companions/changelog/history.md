@@ -1,3 +1,8 @@
+## v0.6.1 (2026-12-02)
+
+- Fixed: companion Dwarfs now use Entrench (Eingraben) when an enemy is close, within 3 tiles.
+- Fixed: a fallen companion's get-up wait no longer starts over when the whole party is down; the game's 25 seconds until it removes the fallen run on, and the companion is helped up as soon as someone stands again.
+
 ## v0.6.0 (2026-11-28)
 
 - Fixed: the Dwarf's War Cry (Kriegsschrei) now reaches the companions of this mod. The game gives it only to the caster, the hero you play and its own followers (quest and story companions); now the heroes of the party near the caster get the same effect, for as long as it has left. Setting "War Cry reaches the whole party" under Buffs (default on). Needs Sacred Gear 0.19.0.
