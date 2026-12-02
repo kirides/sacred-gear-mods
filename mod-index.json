@@ -5,8 +5,9 @@
   "description": "Mods for Sacred Gold on the Sacred Gear mod kit of SacredBild: a better savegame screen, autosave, loot tools, a chat window, companions, custom classes, quests and clients of the SacredEngineRemake game server. Extract the zip into the game folder.",
   "homepage": "https://github.com/kirides/sacred-gear-mods",
   "download": {
-    "url": "https://github.com/kirides/sacred-gear-mods/releases/latest/download/mods.zip",
-    "version": "latest"
+    "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-12-02-1326-d3c5ba0/mods.zip",
+    "version": "2026-12-02-1326-d3c5ba0",
+    "sha256": "22cb184e841b9d4079d8e1007565cb914356f6d0b89dee2c2d9b14be6ecb49df"
   },
   "mods": [
     {
@@ -20,13 +21,63 @@
         "quests",
         "server"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/achievements.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/achievements.jpg",
       "changelog": "mods/achievements/changelog/history.md",
       "requires": [
         "sacred-gear>=0.4.1"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -40,10 +91,10 @@
         "ui",
         "combat"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/art-bars.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/art-bars.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/art-bars.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/art-bars-cooldown.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/art-bars.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/art-bars-cooldown.jpg"
       ],
       "changelog": "mods/art-bars/changelog/history.md",
       "requires": [
@@ -51,6 +102,64 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-1941-42e77e3/mods.zip",
+            "version": "2026-11-25-1941-42e77e3",
+            "sha256": "ef8e1ec8ab7597e3a4d9e95f1cb2689064bb87043a040d1291a99278187c8517"
+          }
+        },
+        {
+          "version": "0.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -64,13 +173,95 @@
         "multiplayer",
         "economy"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/auction-house.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/auction-house.jpg",
       "changelog": "mods/auction-house/changelog/history.md",
       "requires": [
         "sacred-gear>=0.14.0"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.6",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-1539-02785a5/mods.zip",
+            "version": "2026-11-25-1539-02785a5",
+            "sha256": "5279affca665cf35fb78f42b071662173f12f18d41db2d64a093c554c1430903"
+          }
+        },
+        {
+          "version": "0.2.5",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1139-42902f6/mods.zip",
+            "version": "2026-11-23-1139-42902f6",
+            "sha256": "6b72406a09c3769d1b63c4ff1e1e8cd421582a620dcc8796e6e3cde55d8959cc"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1018-a07561a/mods.zip",
+            "version": "2026-11-23-1018-a07561a",
+            "sha256": "974acde85f5f52b5d2d39b1ef6a93e16d5ce10ddbafe5a2c558d6b7b9d8b3d52"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2328-c8d5f1c/mods.zip",
+            "version": "2026-11-19-2328-c8d5f1c",
+            "sha256": "9f1fb14bf721b156fc26ace4440f2c422b6205b4972ab9b017a4912e2cc6e6ba"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -83,10 +274,10 @@
       "tags": [
         "saves"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/autosave.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/autosave.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/autosave.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/autosave-more.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/autosave.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/autosave-more.jpg"
       ],
       "changelog": "mods/autosave/changelog/history.md",
       "requires": [
@@ -94,6 +285,64 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "1.2.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1912-7b48fea/mods.zip",
+            "version": "2026-11-28-1912-7b48fea",
+            "sha256": "4c8e81db23f115226de87c9b0843d005de165e7b5d6e2ead2addff8e932417b3"
+          }
+        },
+        {
+          "version": "1.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "1.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "1.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "1.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "1.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "1.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -103,13 +352,31 @@
       "version": "0.2.0",
       "author": "kirides",
       "description": "Edit the game's balance.bin from inside the game: difficulty multipliers and levels, creature health, skill curves, loot chances, item prices, movement speed and more, with the game's own value next to yours. Your changes live in this mod only, as an overlay the game reads instead of its file (switch the mod off or delete it and the game is as before); the game's own balance.bin is never touched. Changes apply the next time the game starts. Balance patches can be exported and imported as plain data files.",
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/balance-editor.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/balance-editor.jpg",
       "changelog": "mods/balance-editor/changelog/history.md",
       "requires": [
         "sacred-gear>=0.14.0"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.1.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-1539-02785a5/mods.zip",
+            "version": "2026-11-25-1539-02785a5",
+            "sha256": "5279affca665cf35fb78f42b071662173f12f18d41db2d64a093c554c1430903"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        }
       ]
     },
     {
@@ -119,15 +386,49 @@
       "version": "0.5.0",
       "author": "Sacred Gear",
       "description": "Animals that travel with your hero: wolves, bears, boars, deer, horses, spiders, scorpions, crabs, lizards, birds ... every animal of the game. Allies fight for you, have the level of the hero you play (so their damage grows with you) and grow bigger every 18 levels up to level 216. Pets are drawn larger, follow you around, cannot be targeted or hurt and do nothing else. Each species has its own base size (big monsters like spiders are drawn smaller). Pick them in the Beastmaster window (Ctrl+B, or the controller's mod menu), where each animal also gets orders (aggressive, defensive, passive, wait here). Also in network games (LAN, open net): your animals are made on every computer, so every player needs the mod to see them as they are.",
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/beastmaster.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/beastmaster.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/beastmaster.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/beastmaster-pets.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/beastmaster.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/beastmaster-pets.jpg"
       ],
       "changelog": "mods/beastmaster/changelog/history.md",
       "requires": [
         "sacred-theme",
         "sacred-gear>=0.14.0"
+      ],
+      "versions": [
+        {
+          "version": "0.4.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1912-7b48fea/mods.zip",
+            "version": "2026-11-28-1912-7b48fea",
+            "sha256": "4c8e81db23f115226de87c9b0843d005de165e7b5d6e2ead2addff8e932417b3"
+          }
+        },
+        {
+          "version": "0.4.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-2237-0d803f8/mods.zip",
+            "version": "2026-11-25-2237-0d803f8",
+            "sha256": "2cfccf359a780db2dcbcbeff038d00ebfa8bd5d161fc2216fac66d1763d14a1a"
+          }
+        },
+        {
+          "version": "0.3.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-1539-02785a5/mods.zip",
+            "version": "2026-11-25-1539-02785a5",
+            "sha256": "5279affca665cf35fb78f42b071662173f12f18d41db2d64a093c554c1430903"
+          }
+        },
+        {
+          "version": "0.3.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        }
       ]
     },
     {
@@ -141,13 +442,103 @@
         "saves",
         "ui"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/better-saveload.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/better-saveload.jpg",
       "changelog": "mods/better-saveload/changelog/history.md",
       "requires": [
         "sacred-gear>=0.14.0"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "1.4.8",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-1539-02785a5/mods.zip",
+            "version": "2026-11-25-1539-02785a5",
+            "sha256": "5279affca665cf35fb78f42b071662173f12f18d41db2d64a093c554c1430903"
+          }
+        },
+        {
+          "version": "1.4.7",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "1.4.6",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "1.4.5",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1157-32a8eda/mods.zip",
+            "version": "2026-11-23-1157-32a8eda",
+            "sha256": "83f5471a9b30215d3f667f93d99516dff386e03ca7b819cba06375ee333a98e2"
+          }
+        },
+        {
+          "version": "1.4.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1139-42902f6/mods.zip",
+            "version": "2026-11-23-1139-42902f6",
+            "sha256": "6b72406a09c3769d1b63c4ff1e1e8cd421582a620dcc8796e6e3cde55d8959cc"
+          }
+        },
+        {
+          "version": "1.4.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "1.4.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1358-439ed86/mods.zip",
+            "version": "2026-11-21-1358-439ed86",
+            "sha256": "81d3ad0fcc4548c049978ed69843dcd8a29a733a6715273387a2f573b7527392"
+          }
+        },
+        {
+          "version": "1.4.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1355-d4299e5/mods.zip",
+            "version": "2026-11-21-1355-d4299e5",
+            "sha256": "c76020536989ebc1633260dd2fd2dc4655c62ed6e4672ca8dc5d5ff8c78e64c7"
+          }
+        },
+        {
+          "version": "1.4.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "1.3.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "1.3.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -160,11 +551,11 @@
       "tags": [
         "quests"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/bounty.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/bounty.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/bounty.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/bounty-editor.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/quests.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/bounty.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/bounty-editor.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/quests.jpg"
       ],
       "changelog": "mods/bounty/changelog/history.md",
       "requires": [
@@ -172,6 +563,72 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.5.5",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1912-7b48fea/mods.zip",
+            "version": "2026-11-28-1912-7b48fea",
+            "sha256": "4c8e81db23f115226de87c9b0843d005de165e7b5d6e2ead2addff8e932417b3"
+          }
+        },
+        {
+          "version": "0.5.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.5.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.5.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1139-42902f6/mods.zip",
+            "version": "2026-11-23-1139-42902f6",
+            "sha256": "6b72406a09c3769d1b63c4ff1e1e8cd421582a620dcc8796e6e3cde55d8959cc"
+          }
+        },
+        {
+          "version": "0.5.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.5.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.4.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.4.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -185,13 +642,79 @@
         "multiplayer",
         "server"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/buildsharer.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/buildsharer.jpg",
       "changelog": "mods/buildsharer/changelog/history.md",
       "requires": [
         "sacred-gear>=0.4.1"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.5",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1452-da3c77b/mods.zip",
+            "version": "2026-11-23-1452-da3c77b",
+            "sha256": "f32bf0578105ac8b260a8a2a7e1c5b3649434319d3d078436e5e8a9b172cbcd4"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1139-42902f6/mods.zip",
+            "version": "2026-11-23-1139-42902f6",
+            "sha256": "6b72406a09c3769d1b63c4ff1e1e8cd421582a620dcc8796e6e3cde55d8959cc"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -204,11 +727,11 @@
       "tags": [
         "companions"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/companions.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/companions.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/companions.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/companions-party.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/companions-portraits.png"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/companions.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/companions-party.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/companions-portraits.png"
       ],
       "changelog": "mods/companions/changelog/history.md",
       "requires": [
@@ -216,6 +739,128 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.6.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-12-01-1838-49705a0/mods.zip",
+            "version": "2026-12-01-1838-49705a0",
+            "sha256": "492ca382f6242d4595027a6c0fe55b08c014ae6ad87939cc8d84a5a10a45ffce"
+          }
+        },
+        {
+          "version": "0.5.5",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1045-8966a11/mods.zip",
+            "version": "2026-11-28-1045-8966a11",
+            "sha256": "161e213c6c8247721f15a22dfe1972cabb89f77cf61140eb159cce4130a22439"
+          }
+        },
+        {
+          "version": "0.5.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-1130-55d8277/mods.zip",
+            "version": "2026-11-25-1130-55d8277",
+            "sha256": "3b3b6973b3c3ef1bed7b562067119f78e9fb0b7a4117b29c7dfb5ed75374b388"
+          }
+        },
+        {
+          "version": "0.5.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.5.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0704-ece471c/mods.zip",
+            "version": "2026-11-25-0704-ece471c",
+            "sha256": "83d9badf4da82bd6171b8a9ee5fb88feb9237fb3d12f209047d5fec53eb2fec2"
+          }
+        },
+        {
+          "version": "0.5.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-2200-6161918/mods.zip",
+            "version": "2026-11-24-2200-6161918",
+            "sha256": "3d9ccb64452863f9a59a88c1a2d1c9a693ce3ec6d479705109ae52cf6beefca9"
+          }
+        },
+        {
+          "version": "0.5.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.4.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1837-b789636/mods.zip",
+            "version": "2026-11-24-1837-b789636",
+            "sha256": "8e2d8af15062bc3401293fcab79ee65738a51b296128cb4a77eaaf0352f174d6"
+          }
+        },
+        {
+          "version": "0.3.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1452-da3c77b/mods.zip",
+            "version": "2026-11-23-1452-da3c77b",
+            "sha256": "f32bf0578105ac8b260a8a2a7e1c5b3649434319d3d078436e5e8a9b172cbcd4"
+          }
+        },
+        {
+          "version": "0.3.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1139-42902f6/mods.zip",
+            "version": "2026-11-23-1139-42902f6",
+            "sha256": "6b72406a09c3769d1b63c4ff1e1e8cd421582a620dcc8796e6e3cde55d8959cc"
+          }
+        },
+        {
+          "version": "0.3.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-0632-9ea7578/mods.zip",
+            "version": "2026-11-23-0632-9ea7578",
+            "sha256": "c29da65effc99b56f0681805d2bed34c3f64ab7ab4c543cc4b431553d5f80e13"
+          }
+        },
+        {
+          "version": "0.3.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.3.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -228,15 +873,15 @@
       "tags": [
         "classes"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/custom-classes.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/custom-classes.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/custom-classes.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/custom-classes-caster.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/custom-classes-chain.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/custom-classes-copy.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/custom-classes-master-exchange.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/custom-classes-master.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/custom-classes-spell.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/custom-classes.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/custom-classes-caster.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/custom-classes-chain.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/custom-classes-copy.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/custom-classes-master-exchange.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/custom-classes-master.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/custom-classes-spell.jpg"
       ],
       "changelog": "mods/custom-classes/changelog/history.md",
       "requires": [
@@ -244,6 +889,88 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.5.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1912-7b48fea/mods.zip",
+            "version": "2026-11-28-1912-7b48fea",
+            "sha256": "4c8e81db23f115226de87c9b0843d005de165e7b5d6e2ead2addff8e932417b3"
+          }
+        },
+        {
+          "version": "0.4.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1912-48af37d/mods.zip",
+            "version": "2026-11-28-1912-48af37d",
+            "sha256": "89b044b9f093cc041b9a4acbdaf9891b2f4e71e3748210a504a06ba4f0f4e4f3"
+          }
+        },
+        {
+          "version": "0.3.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1045-8966a11/mods.zip",
+            "version": "2026-11-28-1045-8966a11",
+            "sha256": "161e213c6c8247721f15a22dfe1972cabb89f77cf61140eb159cce4130a22439"
+          }
+        },
+        {
+          "version": "0.3.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.3.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0704-ece471c/mods.zip",
+            "version": "2026-11-25-0704-ece471c",
+            "sha256": "83d9badf4da82bd6171b8a9ee5fb88feb9237fb3d12f209047d5fec53eb2fec2"
+          }
+        },
+        {
+          "version": "0.3.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -257,13 +984,63 @@
         "ui",
         "tools"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/damagemeter.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/damagemeter.jpg",
       "changelog": "mods/damagemeter/changelog/history.md",
       "requires": [
         "sacred-gear>=0.4.1"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -276,14 +1053,32 @@
       "tags": [
         "loot"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/drop-tuning.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/drop-tuning.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/drop-tuning.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/drop-tuning-more.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/drop-tuning.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/drop-tuning-more.jpg"
       ],
       "changelog": "mods/drop-tuning/changelog/history.md",
       "requires": [
         "sacred-gear>=0.15.4"
+      ],
+      "versions": [
+        {
+          "version": "1.3.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1912-7b48fea/mods.zip",
+            "version": "2026-11-28-1912-7b48fea",
+            "sha256": "4c8e81db23f115226de87c9b0843d005de165e7b5d6e2ead2addff8e932417b3"
+          }
+        },
+        {
+          "version": "1.3.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -297,10 +1092,10 @@
         "chat",
         "ui"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/enhanced-chat.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/enhanced-chat.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/enhanced-chat.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/enhanced-chat-codes.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/enhanced-chat.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/enhanced-chat-codes.jpg"
       ],
       "changelog": "mods/enhanced-chat/changelog/history.md",
       "requires": [
@@ -308,6 +1103,72 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "1.1.5",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "1.1.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "1.1.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1321-59eba00/mods.zip",
+            "version": "2026-11-23-1321-59eba00",
+            "sha256": "22ecda4e7f225cb49a35a2396fa08332587ceda85d8ef87de9cc7aded864aa06"
+          }
+        },
+        {
+          "version": "1.1.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1139-42902f6/mods.zip",
+            "version": "2026-11-23-1139-42902f6",
+            "sha256": "6b72406a09c3769d1b63c4ff1e1e8cd421582a620dcc8796e6e3cde55d8959cc"
+          }
+        },
+        {
+          "version": "1.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "1.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "1.0.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "1.0.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -317,7 +1178,7 @@
       "version": "0.1.1",
       "author": "kirides",
       "description": "Merchants that sell gear sometimes stock a few better pieces, picked for your hero's level: magic and rare items you would otherwise only find as drops. The extras come when the game fills a shop, and the shop keeps them until the game itself resets its stock, so reopening it shows the same wares.",
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/improved-shops.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/improved-shops.jpg",
       "changelog": "mods/improved-shops/changelog/history.md",
       "requires": [
         "sacred-gear>=0.13.0"
@@ -334,13 +1195,55 @@
         "ui",
         "loot"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/item-compare.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/item-compare.jpg",
       "changelog": "mods/item-compare/changelog/history.md",
       "requires": [
         "sacred-gear>=0.4.1"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -354,10 +1257,20 @@
         "ui",
         "tools"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/key-bindings.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/key-bindings.jpg",
       "changelog": "mods/key-bindings/changelog/history.md",
       "requires": [
         "sacred-gear>=0.15.4"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -370,10 +1283,36 @@
       "tags": [
         "ui"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/layout.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/layout.jpg",
       "changelog": "mods/layout/changelog/history.md",
       "requires": [
         "sacred-gear>=0.15.4"
+      ],
+      "versions": [
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1837-b789636/mods.zip",
+            "version": "2026-11-24-1837-b789636",
+            "sha256": "8e2d8af15062bc3401293fcab79ee65738a51b296128cb4a77eaaf0352f174d6"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1157-32a8eda/mods.zip",
+            "version": "2026-11-23-1157-32a8eda",
+            "sha256": "83f5471a9b30215d3f667f93d99516dff386e03ca7b819cba06375ee333a98e2"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -386,13 +1325,79 @@
       "tags": [
         "loot"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/lootfilter.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/lootfilter.jpg",
       "changelog": "mods/lootfilter/changelog/history.md",
       "requires": [
         "sacred-gear>=0.4.1"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.3.5",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.3.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.3.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1139-42902f6/mods.zip",
+            "version": "2026-11-23-1139-42902f6",
+            "sha256": "6b72406a09c3769d1b63c4ff1e1e8cd421582a620dcc8796e6e3cde55d8959cc"
+          }
+        },
+        {
+          "version": "0.3.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1018-a07561a/mods.zip",
+            "version": "2026-11-23-1018-a07561a",
+            "sha256": "974acde85f5f52b5d2d39b1ef6a93e16d5ce10ddbafe5a2c558d6b7b9d8b3d52"
+          }
+        },
+        {
+          "version": "0.3.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.3.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -406,13 +1411,87 @@
         "loot",
         "tools"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/lootlog.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/lootlog.jpg",
       "changelog": "mods/lootlog/changelog/history.md",
       "requires": [
         "sacred-gear>=0.4.1"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.6",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.5",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.2.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1452-da3c77b/mods.zip",
+            "version": "2026-11-23-1452-da3c77b",
+            "sha256": "f32bf0578105ac8b260a8a2a7e1c5b3649434319d3d078436e5e8a9b172cbcd4"
+          }
+        },
+        {
+          "version": "0.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1139-42902f6/mods.zip",
+            "version": "2026-11-23-1139-42902f6",
+            "sha256": "6b72406a09c3769d1b63c4ff1e1e8cd421582a620dcc8796e6e3cde55d8959cc"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1018-a07561a/mods.zip",
+            "version": "2026-11-23-1018-a07561a",
+            "sha256": "974acde85f5f52b5d2d39b1ef6a93e16d5ce10ddbafe5a2c558d6b7b9d8b3d52"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -422,13 +1501,55 @@
       "version": "0.2.2",
       "author": "Sacred Gear",
       "description": "The game's own world map as a small overlay that follows the hero: a clipped square or circle with a gold frame and compass, several zoom levels, the trader symbols of the map. Move it in the layout editor (ALT).",
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/minimap.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/minimap.jpg",
       "changelog": "mods/minimap/changelog/history.md",
       "requires": [
         "sacred-gear>=0.15.4"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-1941-42e77e3/mods.zip",
+            "version": "2026-11-25-1941-42e77e3",
+            "sha256": "ef8e1ec8ab7597e3a4d9e95f1cb2689064bb87043a040d1291a99278187c8517"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-1843-0c157c1/mods.zip",
+            "version": "2026-11-25-1843-0c157c1",
+            "sha256": "6425c9a6679adb4add9e14dd5e1100eb03ddf779c35c47f0038ad8e4002ab369"
+          }
+        },
+        {
+          "version": "0.1.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0942-1e18170/mods.zip",
+            "version": "2026-11-25-0942-1e18170",
+            "sha256": "7c82cb3e773ef38a56e017dba6e00559b2bdeb0955521dceb081e80bb94fe0f5"
+          }
+        },
+        {
+          "version": "0.1.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-e0cf0b4/mods.zip",
+            "version": "2026-11-25-0839-e0cf0b4",
+            "sha256": "6c6b5d50c75ffb0c685a699c750a12186c133dcbc17fd018e624ae692cd8d8d6"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        }
       ]
     },
     {
@@ -438,12 +1559,12 @@
       "version": "0.1.3",
       "author": "Sacred Gear",
       "description": "Build character names with the game's colors and little pictures: type, pick colors and icons, or color a name with a gradient, and copy the raw text (\\cffRRGGBB colors, \\gffffffff00000XXX icons) that Sacred stores. Pasted raw names are read back. The same editor also runs as a web page (docs/name-editor).",
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/name-editor.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/name-editor.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/name-editor.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/name-editor-gradient.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/name-editor-icons.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/name-editor-web.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/name-editor.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/name-editor-gradient.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/name-editor-icons.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/name-editor-web.jpg"
       ],
       "changelog": "mods/name-editor/changelog/history.md",
       "requires": [
@@ -451,6 +1572,24 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.1.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        }
       ]
     },
     {
@@ -466,6 +1605,16 @@
       ],
       "incompatible": [
         "reborn"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-30-2217-0ea8242/mods.zip",
+            "version": "2026-11-30-2217-0ea8242",
+            "sha256": "87939d7c9ecb32ab033419262a92633a26477a0bf7db16d250a314ac9257f877"
+          }
+        }
       ]
     },
     {
@@ -475,10 +1624,20 @@
       "version": "0.1.1",
       "author": "Sacred Gear",
       "description": "An example of gear.npc, Sacred Gear's custom NPCs: Nirael the Collector stands near your hero, uses a model of the game, has a name of her own, talks in dialog pages, opens a window of the mod from her buttons and walks between two places by the game's clock. Copy it as the start of an NPC mod of your own.",
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/npc-example.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/npc-example.jpg",
       "changelog": "mods/npc-example/changelog/history.md",
       "requires": [
         "sacred-gear>=0.14.0"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1912-7b48fea/mods.zip",
+            "version": "2026-11-28-1912-7b48fea",
+            "sha256": "4c8e81db23f115226de87c9b0843d005de165e7b5d6e2ead2addff8e932417b3"
+          }
+        }
       ]
     },
     {
@@ -492,13 +1651,63 @@
         "quests",
         "server"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/questhelper.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/questhelper.jpg",
       "changelog": "mods/questhelper/changelog/history.md",
       "requires": [
         "sacred-gear>=0.4.1"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -512,10 +1721,10 @@
         "multiplayer",
         "tools"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/realms.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/realms.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/realms.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/realm-more.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/realms.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/realm-more.jpg"
       ],
       "changelog": "mods/realms/changelog/history.md",
       "requires": [
@@ -523,6 +1732,64 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1139-42902f6/mods.zip",
+            "version": "2026-11-23-1139-42902f6",
+            "sha256": "6b72406a09c3769d1b63c4ff1e1e8cd421582a620dcc8796e6e3cde55d8959cc"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -535,10 +1802,20 @@
       "tags": [
         "tools"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/region-counter.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/region-counter.jpg",
       "changelog": "mods/region-counter/changelog/history.md",
       "requires": [
         "sacred-gear>=0.15.4"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -554,6 +1831,80 @@
       "changelog": "mods/sacred-theme/changelog/history.md",
       "requires": [
         "sacred-gear>=0.4.1"
+      ],
+      "versions": [
+        {
+          "version": "0.4.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-26-1826-66d4cd6/mods.zip",
+            "version": "2026-11-26-1826-66d4cd6",
+            "sha256": "9571ad4a549c3bb81cb3e320dbefae05186a53a55e002c63160973fb5c7d935e"
+          }
+        },
+        {
+          "version": "0.3.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-1539-02785a5/mods.zip",
+            "version": "2026-11-25-1539-02785a5",
+            "sha256": "5279affca665cf35fb78f42b071662173f12f18d41db2d64a093c554c1430903"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-2200-6161918/mods.zip",
+            "version": "2026-11-24-2200-6161918",
+            "sha256": "3d9ccb64452863f9a59a88c1a2d1c9a693ce3ec6d479705109ae52cf6beefca9"
+          }
+        },
+        {
+          "version": "0.1.6",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.1.5",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1827-cc9d103/mods.zip",
+            "version": "2026-11-24-1827-cc9d103",
+            "sha256": "683c1f21b54956bd62f75fb3578aea1bd765949f298b6f6c12af4908e6dea597"
+          }
+        },
+        {
+          "version": "0.1.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-0655-ba2dcd6/mods.zip",
+            "version": "2026-11-23-0655-ba2dcd6",
+            "sha256": "8ad7c0a15a5e8a6430f6a017222e40af1e26cc53e36887a4cee3d53065a1d1d8"
+          }
+        },
+        {
+          "version": "0.1.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.1.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1417-267d75c/mods.zip",
+            "version": "2026-11-21-1417-267d75c",
+            "sha256": "0c0cd33e0ecbdec63aa3d4f2e9620cc5978dc11c0f6a27e9bd6cf79d04059fd5"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1358-439ed86/mods.zip",
+            "version": "2026-11-21-1358-439ed86",
+            "sha256": "81d3ad0fcc4548c049978ed69843dcd8a29a733a6715273387a2f573b7527392"
+          }
+        }
       ]
     },
     {
@@ -567,10 +1918,20 @@
         "multiplayer",
         "server"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/serverfeed.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/serverfeed.jpg",
       "changelog": "mods/serverfeed/changelog/history.md",
       "requires": [
         "sacred-gear>=0.15.4"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -584,13 +1945,63 @@
         "tools",
         "ui"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/sessiontracker.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/sessiontracker.jpg",
       "changelog": "mods/sessiontracker/changelog/history.md",
       "requires": [
         "sacred-gear>=0.4.1"
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -604,10 +2015,10 @@
         "loot",
         "multiplayer"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/shared-stash.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/shared-stash.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/shared-stash.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/shared-stash-tooltip.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/shared-stash.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/shared-stash-tooltip.jpg"
       ],
       "changelog": "mods/shared-stash/changelog/history.md",
       "requires": [
@@ -615,6 +2026,56 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.3.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.3.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        },
+        {
+          "version": "0.3.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.3.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -624,10 +2085,60 @@
       "version": "1.1.0",
       "author": "kirides",
       "description": "Multiplies the creatures the game spawns, from 1x (the game as it is) up to 100x. Every hostile creature around you, those the world creates and those already there, brings extra ones of its kind with it. Also in network games (LAN, open net), when every player has the mod: each computer multiplies the creatures it simulates. Safeguards keep the frame rate up.",
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/spawn-rate.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/spawn-rate.jpg",
       "changelog": "mods/spawn-rate/changelog/history.md",
       "requires": [
         "sacred-gear>=0.9.0"
+      ],
+      "versions": [
+        {
+          "version": "1.0.6",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1912-7b48fea/mods.zip",
+            "version": "2026-11-28-1912-7b48fea",
+            "sha256": "4c8e81db23f115226de87c9b0843d005de165e7b5d6e2ead2addff8e932417b3"
+          }
+        },
+        {
+          "version": "1.0.5",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-2237-0d803f8/mods.zip",
+            "version": "2026-11-25-2237-0d803f8",
+            "sha256": "2cfccf359a780db2dcbcbeff038d00ebfa8bd5d161fc2216fac66d1763d14a1a"
+          }
+        },
+        {
+          "version": "1.0.4",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-23-1452-da3c77b/mods.zip",
+            "version": "2026-11-23-1452-da3c77b",
+            "sha256": "f32bf0578105ac8b260a8a2a7e1c5b3649434319d3d078436e5e8a9b172cbcd4"
+          }
+        },
+        {
+          "version": "1.0.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "1.0.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2328-c8d5f1c/mods.zip",
+            "version": "2026-11-19-2328-c8d5f1c",
+            "sha256": "9f1fb14bf721b156fc26ace4440f2c422b6205b4972ab9b017a4912e2cc6e6ba"
+          }
+        },
+        {
+          "version": "1.0.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2237-8dd1c50/mods.zip",
+            "version": "2026-11-19-2237-8dd1c50",
+            "sha256": "55ffec31beff22f16386fc83b5b08366cb2cbe34e7f45b7ca752b985badaa9a6"
+          }
+        }
       ]
     },
     {
@@ -637,10 +2148,20 @@
       "version": "0.1.1",
       "author": "kirides",
       "description": "Changes what spells do, by who casts them: the hero you play, companions, enemies, neutral creatures or traps. Shorten (or lengthen) root, stun and fear, weaken (or strengthen) the changes of attack, defence and speed, and the damage. Single player only.",
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/spell-tuning.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/spell-tuning.jpg",
       "changelog": "mods/spell-tuning/changelog/history.md",
       "requires": [
         "sacred-gear>=0.15.4"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        }
       ]
     },
     {
@@ -650,10 +2171,10 @@
       "version": "0.1.3",
       "author": "Sacred Gear",
       "description": "Every UI image of the game in a grid with its number, in the mod's page of the Mods screen. The numbers are the N of the .sprite-N classes of the Sacred theme and of gear:image/N: a quick lookup for modders. Click a picture to copy its class.",
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/sprite-browser.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/sprite-browser.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/sprite-browser.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/sprite-browser-preview.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/sprite-browser.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/sprite-browser-preview.jpg"
       ],
       "changelog": "mods/sprite-browser/changelog/history.md",
       "requires": [
@@ -661,6 +2182,24 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.1.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-24-1957-412d529/mods.zip",
+            "version": "2026-11-24-1957-412d529",
+            "sha256": "24a29a135869d14259b80b5df87183482623cc2e25d0ad7f8bf437852a3fc1b7"
+          }
+        }
       ]
     },
     {
@@ -670,17 +2209,43 @@
       "version": "0.4.0",
       "author": "Sacred Gear",
       "description": "The Town Portal Scroll: reading it saves where you stand and opens the list of the game's teleport portals (the ones you have found), made again as a window you can use with the mouse, the keys or the controller. You arrive at the portal you pick, a portal of the mod opens there for you, and stepping through it takes you back to the spot you left and closes it. The scroll is sold by merchants. You can add points of your own (the window, or a custom_teleports.lua). The portal and the spot are kept with the savegame. Works in network games too (LAN, open net): the portal is yours, the other players see its creature.",
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/town-portal.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/town-portal.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/town-portal.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/town-portal-arrived.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/town-portal-dialog.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/town-portal-item.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/town-portal.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/town-portal-arrived.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/town-portal-dialog.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/town-portal-item.jpg"
       ],
       "changelog": "mods/town-portal/changelog/history.md",
       "requires": [
         "sacred-theme",
         "sacred-gear>=0.16.0"
+      ],
+      "versions": [
+        {
+          "version": "0.3.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1912-7b48fea/mods.zip",
+            "version": "2026-11-28-1912-7b48fea",
+            "sha256": "4c8e81db23f115226de87c9b0843d005de165e7b5d6e2ead2addff8e932417b3"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-0830-8fb529d/mods.zip",
+            "version": "2026-11-28-0830-8fb529d",
+            "sha256": "7509b799d3433a2abf34ed01aaed5e8e77b57ed968b8820d431f2cf908e13092"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-27-2306-61a3508/mods.zip",
+            "version": "2026-11-27-2306-61a3508",
+            "sha256": "7d50630efd8b2af12fc7404fa42fda934ad7edc383fcff5660048709aaf0fe46"
+          }
+        }
       ]
     },
     {
@@ -693,11 +2258,21 @@
       "tags": [
         "twitch"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/twi_sacred.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/twi_sacred.jpg",
       "changelog": "mods/twi_sacred/changelog/history.md",
       "requires": [
         "twitch_integration",
         "sacred-gear>=0.15.4"
+      ],
+      "versions": [
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -708,10 +2283,20 @@
       "tags": [
         "twitch"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/twitch_integration.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/twitch_integration.jpg",
       "changelog": "mods/twitch_integration/changelog/history.md",
       "requires": [
         "sacred-gear>=0.15.4"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     },
     {
@@ -725,10 +2310,10 @@
         "multiplayer",
         "server"
       ],
-      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/world-events.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/world-events.jpg",
       "images": [
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/world-events.jpg",
-        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/main/docs/images/world-events-boss.jpg"
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/world-events.jpg",
+        "https://raw.githubusercontent.com/kirides/sacred-gear-mods/d3c5ba0085bda8e7d8b8a9eb87452e53d5dcd430/docs/images/world-events-boss.jpg"
       ],
       "changelog": "mods/world-events/changelog/history.md",
       "requires": [
@@ -736,6 +2321,64 @@
       ],
       "recommended": [
         "sacred-theme"
+      ],
+      "versions": [
+        {
+          "version": "0.3.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-28-1912-7b48fea/mods.zip",
+            "version": "2026-11-28-1912-7b48fea",
+            "sha256": "4c8e81db23f115226de87c9b0843d005de165e7b5d6e2ead2addff8e932417b3"
+          }
+        },
+        {
+          "version": "0.2.3",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-27-2306-61a3508/mods.zip",
+            "version": "2026-11-27-2306-61a3508",
+            "sha256": "7d50630efd8b2af12fc7404fa42fda934ad7edc383fcff5660048709aaf0fe46"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-25-0839-64ba634/mods.zip",
+            "version": "2026-11-25-0839-64ba634",
+            "sha256": "98797090a9579890eab72cce26a3dd5e80ccfe0dcffe928bdcf84388045185a0"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-1423-b8824a7/mods.zip",
+            "version": "2026-11-21-1423-b8824a7",
+            "sha256": "f9fe06ba2b35bb6856461e81c15666bf133237598dd8df143fe81e2aab1e6eaf"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-21-0817-ccdfd79/mods.zip",
+            "version": "2026-11-21-0817-ccdfd79",
+            "sha256": "a6cbc14d2565b9bed9a0e3560ac2942e102496c8c945dcbf66cce96bb9fa36cb"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-20-0620-7b7f539/mods.zip",
+            "version": "2026-11-20-0620-7b7f539",
+            "sha256": "28747a2a9c95b7196c67d04ead6f93f3122f1b0daba9596c8519735bdf699f9c"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "download": {
+            "url": "https://github.com/kirides/sacred-gear-mods/releases/download/2026-11-19-2146-2022db9/mods.zip",
+            "version": "2026-11-19-2146-2022db9",
+            "sha256": "4a08372c767b17a31b8f7b5f5947da52f53ea87ebbf23996abaab601ef35b6ce"
+          }
+        }
       ]
     }
   ]
