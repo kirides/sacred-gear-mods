@@ -29,12 +29,15 @@ local NEVER = {
     [4] = true,     -- Wasserform
     [10] = true,    -- Morph
     [36] = true,    -- Verwandlung
-    [46] = true, [57] = true,   -- Eingraben
+    [46] = true,                -- Eingraben (the game's unused prototype spell)
     [1021] = true,  -- Flic-Flac
     [1023] = true,  -- Ritterform
     [1028] = true, [1029] = true,   -- Zeitbeherrschung
     [1034] = true,  -- Erweckung (needs a corpse)
 }
+-- The Dwarf's Entrench (Eingraben): more defense and resistances, but he cannot move while it lasts. A self buff,
+-- used only with an enemy this close.
+local ENTRENCH, ENTRENCH_RANGE = 57, 3 * (gear.world.TILE or 64)
 -- Healing: used when a party hero is below half health.
 local HEALING = {[7] = true, [42] = true}
 
@@ -146,6 +149,7 @@ local function pick_ability(c, s, now, target, heroes, tactics, opts)
                 -- an aura or buff: in a fight (or always, setting) once and then again when it ran out (its regeneration
                 -- time, at least 20 s)
                 ok = (target ~= nil or opts.buffs == 'always') and now - (s.self_at[a.id] or -1000) >= math.max(20, a.regen_max)
+                if a.id == ENTRENCH then ok = ok and M.enemy_near(c, ENTRENCH_RANGE) end
             else
                 ok = target ~= nil
             end
