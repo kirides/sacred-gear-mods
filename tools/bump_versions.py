@@ -11,7 +11,7 @@ file whose name ends with "test"/"tests", and files called test_*. Scopes are co
 `feat(a, b)` counts for both mods. Mod folders whose name ends with "test" and sector-tools are skipped like in the release.
 
     python tools/bump_versions.py              # show what would change
-    python tools/bump_versions.py --write      # edit the mod.lua files (and refresh mod-index.json)
+    python tools/bump_versions.py --write      # edit the mod.lua files (mod-index.json is left to the release workflow)
     python tools/bump_versions.py --commit     # --write, one commit per mod ("chore(mod): bump version a -> b"), then the index
     python tools/bump_versions.py --check      # CI: exit 1 when a bump is pending
 """
@@ -117,9 +117,9 @@ def main(argv=None):
     a.add_argument('--only', action='append', help='only this mod folder (repeatable)')
     a.add_argument('--exclude', action='append', help='folder glob to skip (repeatable); default: names ending with "test", and sector-tools')
     a.add_argument('--write', action='store_true', help='edit the mod.lua files')
-    a.add_argument('--commit', action='store_true', help='--write and one commit per mod, then refresh mod-index.json')
+    a.add_argument('--commit', action='store_true', help='--write and one commit per mod')
     a.add_argument('--check', action='store_true', help='exit 1 when a bump is pending')
-    a.add_argument('--no-index', action='store_true', help='do not refresh mod-index.json')
+    a.add_argument('--no-index', action='store_true', help='ignored (the release workflow writes mod-index.json)')
     o = a.parse_args(argv)
     repo = os.path.abspath(git(o.repo, 'rev-parse', '--show-toplevel').strip())
     excl = o.exclude or ['*test', 'sector-tools']
@@ -164,12 +164,6 @@ def main(argv=None):
         if o.commit:
             git(repo, 'add', '--', r['lua'])
             git(repo, 'commit', '-m', 'chore(%s): bump version %s -> %s (%s)' % (r['folder'], r['version'], r['new'], r['level']), '--', r['lua'])
-    index = os.path.join(repo, 'mod-index.json')
-    tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_mod_index.py')
-    if not o.no_index and os.path.isfile(index) and os.path.isfile(tool):
-        subprocess.run([sys.executable, tool, '--out', index, '--src', o.src], cwd=repo, check=False)
-        if o.commit and git(repo, 'status', '--porcelain', '--', 'mod-index.json').strip():
-            git(repo, 'commit', '-m', 'chore: refresh mod-index.json after version bumps', '--', 'mod-index.json')
     print('%d mod(s) %s' % (len(pending), 'bumped and committed' if o.commit else 'bumped (not committed)'))
     return 0
 

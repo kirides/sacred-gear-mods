@@ -3,6 +3,7 @@ name: Build and release mods
 # A push to main that changes something under src/ builds mods.zip and publishes it as a GitHub release named
 # "YYYY-MM-DD HHmm GIT_SHA" (UTC). Git tags cannot contain spaces, so the tag is "YYYY-MM-DD-HHmm-GIT_SHA".
 # The zip holds a ready-to-use `mods` folder: extract it into the game folder (next to Sacred.exe).
+# After the release is published, mod-index.json on main is rewritten to point at exactly that release's asset; nothing else writes it.
 # A manual run (workflow_dispatch) on main publishes the same way; pull requests and manual runs of other branches build the zip as a workflow artifact only.
 
 on:
@@ -17,6 +18,9 @@ on:
 
 jobs:
   package:
+    # one publish-and-index at a time per branch
+    concurrency:
+      group: release-${{ github.ref }}
     permissions:
       contents: write   # only used to publish the release on main
     runs-on: ubuntu-latest
@@ -37,20 +41,24 @@ jobs:
             [ -f "${d}main.lua" ] || { echo "::error::${d} has no main.lua"; exit 1; }
           done
 
+      # The committed index describes the last release; check what the next one would write.
       - name: Check mod-index.json
         shell: bash
         run: |
           set -e
+          index="$RUNNER_TEMP/mod-index.json"
+          cp mod-index.json "$index"
+          python3 tools/make_mod_index.py --out "$index"
           fail() { echo "::error::mod-index.json: $1"; exit 1; }
-          jq empty mod-index.json || fail "not valid JSON"
-          [ "$(jq -r '.schema' mod-index.json)" = "1" ] || fail "schema must be 1"
+          jq empty "$index" || fail "not valid JSON"
+          [ "$(jq -r '.schema' "$index")" = "1" ] || fail "schema must be 1"
           # every shipped mod folder (same rule as the assembly step) must be listed
           for d in src/*/; do
             name=$(basename "$d")
             lname=$(echo "$name" | tr '[:upper:]' '[:lower:]')
             case "$lname" in *test|sector-tools|item-effects|weapon-veils) continue;; esac
             [ -f "${d}mod.lua" ] || continue
-            n=$(jq --arg p "mods/$name" '[(.mods // [])[] | select(.path == $p)] | length' mod-index.json)
+            n=$(jq --arg p "mods/$name" '[(.mods // [])[] | select(.path == $p)] | length' "$index")
             [ "$n" = "1" ] || fail "src/$name is shipped but listed $n times in the index"
           done
           # every mod entry must point at a real mod whose mod.lua id matches (plugins and tools have no mod.lua here)
@@ -61,12 +69,8 @@ jobs:
             [ -f "src/$name/mod.lua" ] || fail "src/$name has no mod.lua"
             lua_id=$(grep -m1 -oE "^[[:space:]]*id[[:space:]]*=[[:space:]]*'[^']+'" "src/$name/mod.lua" | sed -E "s/.*'([^']+)'/\1/")
             [ "$lua_id" = "$id" ] || fail "entry id '$id' differs from the mod.lua id '$lua_id' of src/$name"
-          done < <(jq -r '(.mods // [])[] | select((.kind // "mod") == "mod") | "\(.id) \(.path)"' mod-index.json | tr -d '\r')
-          echo "mod-index.json ok: $(jq '(.mods // []) | length' mod-index.json) mods"
-
-      - name: Check mod-index.json is up to date
-        shell: bash
-        run: python3 tools/make_mod_index.py --check
+          done < <(jq -r '(.mods // [])[] | select((.kind // "mod") == "mod") | "\(.id) \(.path)"' "$index" | tr -d '\r')
+          echo "mod-index.json ok: $(jq '(.mods // []) | length' "$index") mods"
 
       - name: Check the changelog histories are up to date
         shell: bash
@@ -142,3 +146,26 @@ jobs:
           body_path: release-notes.md
           generate_release_notes: true
           make_latest: true
+
+      # Only now that mods.zip can be downloaded: the index on main, which the mod manager reads, moves to this release.
+      - name: Point mod-index.json at the release
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -e
+          cp mods.zip "$RUNNER_TEMP/mods.zip"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for try in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -q -f --detach origin/main
+            if ! git diff --quiet "$GITHUB_SHA" HEAD -- src; then
+              echo "main has newer mods; their release writes the index."
+              exit 0
+            fi
+            python3 tools/make_mod_index.py --release-tag "$RELEASE_TAG" --release-sha "$(git rev-parse HEAD)" --zip "$RUNNER_TEMP/mods.zip"
+            git commit -m "chore: mod-index.json -> $RELEASE_TAG [skip ci]" -- mod-index.json
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          echo "::error::could not push mod-index.json"
+          exit 1
