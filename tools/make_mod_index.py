@@ -167,6 +167,18 @@ def pin_raw(url, remote, sha):
     return re.sub('^' + re.escape(base) + r'(?:main|[0-9a-f]{40})/', lambda _: base + sha + '/', url)
 
 
+def keep_release(old, new, download):
+    """The earlier releases of an entry: when its version changes, the one it replaces is added (only an exact release address stays installable)."""
+    history = list((old or {}).get('versions') or [])
+    if old and old.get('version') != new.get('version') and '/releases/download/' in (download or {}).get('url', ''):
+        record = {'version': old.get('version'), 'download': download}
+        for k in ('path', 'requires'):
+            if k in old:
+                record[k] = old[k]
+        history.insert(0, record)
+    return [r for r in history if r.get('version') != new.get('version')][:20]
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     for f in ('src', 'prefix', 'out', 'name', 'author', 'description', 'homepage', 'download-url', 'version', 'thumb-base', 'asset', 'release-tag', 'release-sha', 'zip'):
@@ -276,6 +288,10 @@ def main():
     mods.sort(key=lambda m: m['id'])
     if o.release_tag:
         for m in mods:
+            was = old_mods.get(m['id'])
+            history = keep_release(was, m, (was or {}).get('download') or old.get('download'))
+            if history:
+                m['versions'] = history
             if m.get('thumbnail'):
                 m['thumbnail'] = pin_raw(m['thumbnail'], remote, o.release_sha)
             if m.get('images'):
