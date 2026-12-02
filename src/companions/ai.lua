@@ -38,31 +38,44 @@ local NEVER = {
 -- The Dwarf's Entrench (Eingraben): more defense and resistances, but he cannot move while it lasts. A self buff,
 -- used only with an enemy this close.
 local ENTRENCH, ENTRENCH_RANGE = 57, 3 * (gear.world.TILE or 64)
--- The Daemon's Soaring Daemon takes off; Descent, which the game adds with it, dives onto an enemy and ends the
--- flight. The game's own skill slot offers Descent only in flight and never charges the regeneration of either for an
--- order, so the AI checks both itself. It stays up for SOAR_MIN seconds before it dives.
+-- The Daemon's forms. Soaring Daemon (flight) and the Battle, Fire, Poison and Energy Daemon replace each other: a
+-- form cast in flight grounds her, so none is ordered while she flies. Each of Descent (a dive that ends the flight),
+-- Poison Ring, Wall of Flames and Charged Bolts belongs to one form. The game's own skill slot offers them only in that
+-- form and takes care of their regeneration; an order gets neither, so the AI checks both. Before a Descent she stays
+-- up for SOAR_MIN seconds.
 local SOAR, DESCENT = 1094, 1091
+local GROUNDING = {[1097] = true, [1098] = true, [1099] = true, [1100] = true}
+local NEEDS_FORM = {[DESCENT] = SOAR, [1101] = 1099, [1102] = 1098, [1103] = 1100}
 M.SOAR_MIN = 15
 
--- Whether the creature flies (Soaring Daemon leaves its entries in the effect list while it lasts).
-function M.flying(c)
+-- Whether the creature is in the form of art `form`: its entries in the effect list stay while the form lasts.
+function M.in_form(c, form)
     for _, e in ipairs(c.effects and c:effects() or {}) do
-        if e.source == SOAR then return true end
+        if e.source == form then return true end
     end
     return false
 end
 
--- Whether a Descent may be ordered now: switched on, airborne long enough, and its regeneration time since the last one.
-local function may_descend(s, now, tactics, regen_max)
-    return tactics.abilities[DESCENT] ~= false and s.flying_since ~= nil and now - s.flying_since >= M.SOAR_MIN
-        and now - (s.descent_at or -1000) >= (regen_max or 0)
+-- Whether a form's art may be ordered now: in its form and its regeneration time since the last order; a Descent also
+-- needs the time in the air.
+local function form_art_ready(c, s, now, id, regen_max)
+    local form = NEEDS_FORM[id]
+    if not form then return true end
+    if id == DESCENT then
+        if not s.flying_since or now - s.flying_since < M.SOAR_MIN then return false end
+    elseif not M.in_form(c, form) then
+        return false
+    end
+    return now - ((s.cast_at or {})[id] or -1000) >= (regen_max or 0)
 end
 
-local function has_art(combo, id)
-    for _, a in ipairs(combo.arts or {}) do
-        if a == id then return true end
+-- A combo is used only when each of its arts could be: switched on if it belongs to a form, and no form in flight.
+local function combo_allowed(c, s, now, tactics, combo)
+    for _, id in ipairs(combo.arts or {}) do
+        if NEEDS_FORM[id] and (tactics.abilities[id] == false or not form_art_ready(c, s, now, id)) then return false end
+        if s.flying_since and GROUNDING[id] then return false end
     end
-    return false
+    return true
 end
 
 -- Healing: used when a party hero is below half health.
@@ -177,10 +190,10 @@ local function pick_ability(c, s, now, target, heroes, tactics, opts)
                 -- time, at least 20 s)
                 ok = (target ~= nil or opts.buffs == 'always') and now - (s.self_at[a.id] or -1000) >= math.max(20, a.regen_max)
                 if a.id == ENTRENCH then ok = ok and M.enemy_near(c, ENTRENCH_RANGE) end
-                if a.id == SOAR then ok = ok and not s.flying_since end
+                if a.id == SOAR or GROUNDING[a.id] then ok = ok and not s.flying_since end
             else
                 ok = target ~= nil
-                if a.id == DESCENT then ok = ok and may_descend(s, now, tactics, a.regen_max) end
+                ok = ok and form_art_ready(c, s, now, a.id, a.regen_max)
             end
             if ok then
                 local score = (a.level + a.bonus) + (use == 'self' and 500 or 0)
@@ -192,7 +205,7 @@ local function pick_ability(c, s, now, target, heroes, tactics, opts)
     -- A combo (the combo master's arts in a row) beats a single art on the target.
     if target then
         for _, k in ipairs(c:combos() or {}) do
-            if k.ready and tactics.abilities[k.id] ~= false and (not has_art(k, DESCENT) or may_descend(s, now, tactics)) then
+            if k.ready and tactics.abilities[k.id] ~= false and combo_allowed(c, s, now, tactics, k) then
                 local score = 800
                 for _, l in ipairs(k.levels) do score = score + l end
                 if tactics.priority then score = M.priority_score(tactics, k.id) end
@@ -682,7 +695,14 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
         s.potion_at = c:drink_potion() and now or now + 10   -- none: ask again in 15 s
     end
     local action = c:action() or 'idle'
-    if M.flying(c) then s.flying_since = s.flying_since or now else s.flying_since = nil end
+    if M.in_form(c, SOAR) then s.flying_since = s.flying_since or now else s.flying_since = nil end
+    -- A takeoff ordered a moment ago: the game may not report the cast yet, and another order would cut it off.
+    -- A shot in progress can still drop the cast: then it is ordered again at once.
+    if s.takeoff and (s.flying_since or now - s.takeoff > 2) then
+        if not s.flying_since then s.self_at[SOAR] = nil end
+        s.takeoff = nil
+    end
+    if s.takeoff then return end
     finish_heal(c, s, now)
     share_step(c, s, now, heroes, opts)
     if action ~= 'ability' and heal_step(c, s, now, leader, heroes, opts, tactics) then return end
@@ -736,7 +756,10 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
                 if ok then
                     s.ability_at, s.ordered = now, now
                     if use ~= 'target' then s.self_at[a.id] = now end
-                    if a.id == DESCENT or (M.is_combo(a.id) and has_art(a, DESCENT)) then s.descent_at = now end
+                    if a.id == SOAR then s.takeoff = now end
+                    for _, id in ipairs(M.is_combo(a.id) and a.arts or {a.id}) do
+                        if NEEDS_FORM[id] then s.cast_at = s.cast_at or {}; s.cast_at[id] = now end
+                    end
                     s.target = target.id
                     return
                 end
@@ -778,6 +801,7 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
         if a and use == 'self' and c:order_ability(a.id, c) then
             s.ability_at, s.ordered = now, now
             s.self_at[a.id] = now
+            if a.id == SOAR then s.takeoff = now end
             return
         end
     end
