@@ -472,6 +472,13 @@ local function forget_fallen()
     end
 end
 
+-- The strength each shared buff reaches the others with (settings buff_<id>), by ability id.
+local function buff_strengths()
+    local out = {}
+    for id in pairs(ai.ALLY_BUFFS) do out[id] = setting('buff_' .. id, 50) / 100 end
+    return out
+end
+
 local function ai_opts()
     return {
         engage = setting('engage', 12) * TILE,
@@ -491,8 +498,7 @@ local function ai_opts()
         keep = setting('keep_distance', 4) * TILE,
         heal_below = setting('heal_below', 60) / 100,
         buffs = setting('buffs', 'combat'),
-        buff_strength = {[2] = setting('buff_2', 50) / 100, [21] = setting('buff_21', 50) / 100,
-            [27] = setting('buff_27', 50) / 100, [32] = setting('buff_32', 50) / 100, [37] = setting('buff_37', 50) / 100},
+        buff_strength = buff_strengths(),
     }
 end
 

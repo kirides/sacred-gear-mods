@@ -69,6 +69,8 @@ return {
             tooltip = 'When a companion casts it, the heroes near them get this much of it, for as long as the caster has it (0: off)'},
         {id = 'buff_27', type = 'number', label = '{ability:27} for others (%)', min = 0, max = 100, step = 5, default = 50, section = 'Buffs',
             tooltip = 'When a companion casts it, the heroes near them get this much of it, for as long as the caster has it (0: off)'},
+        {id = 'buff_31', type = 'number', label = '{ability:31} for others (%)', min = 0, max = 100, step = 5, default = 50, section = 'Buffs',
+            tooltip = 'When a companion casts it, the heroes near them get this much of it, for as long as the caster has it (0: off)'},
         {id = 'buff_32', type = 'number', label = '{ability:32} for others (%)', min = 0, max = 100, step = 5, default = 50, section = 'Buffs',
             tooltip = 'When a companion casts it, the heroes near them get this much of it, for as long as the caster has it (0: off)'},
         {id = 'war_cry', type = 'bool', label = 'War Cry reaches the whole party', default = true, section = 'Buffs',

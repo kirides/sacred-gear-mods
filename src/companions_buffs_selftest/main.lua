@@ -29,6 +29,22 @@ gear.task(function()
     local gone = gear.wait_until(function() return #h:buffs() == 0 end, 90)
     check('ends with the mage\'s own', gone)
   end
+  -- Aue des Geistes: the regeneration factors reach the hero too
+  m:forget(2)
+  m:learn(31, 10)
+  local f2 = B.fields(h)
+  local aue = gear.wait_until(function()
+    for _, b in ipairs(h:buffs()) do if b.ability == 31 then return true end end
+    return false
+  end, 90)
+  check('the hero gets the mage\'s Aue des Geistes', aue)
+  if aue then
+    local f3 = B.fields(h)
+    local o = B.FACTORS.art_regen_factor
+    local p = B.FACTORS.regen_factor
+    print('regen', f2[p], f3[p], f2[o], f3[o])
+    check('regeneration factor changed', math.abs(f3[o] - f2[o]) > 1e-3 or math.abs(f3[p] - f2[p]) > 1e-3)
+  end
   A.write('share.json', gear.json.encode(res))
   print(('%d passed, %d failed'):format(res.passed, res.failed))
   A.quit(res.failed == 0 and 0 or 1)
