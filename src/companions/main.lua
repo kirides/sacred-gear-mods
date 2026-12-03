@@ -487,6 +487,8 @@ local function ai_opts()
         spread = setting('spread', 1) * TILE,
         formation = setting('formation', 'none'),
         protect_range = 5 * TILE,
+        avoid = setting('avoid_ground', true),
+        keep = setting('keep_distance', 4) * TILE,
         heal_below = setting('heal_below', 60) / 100,
         buffs = setting('buffs', 'combat'),
         buff_strength = {[2] = setting('buff_2', 50) / 100, [21] = setting('buff_21', 50) / 100,
@@ -642,6 +644,7 @@ gear.on('frame', guard('frame', function(dt)
     -- the formation's roles (combat styles) and its front, once per round
     opts.styles = {}
     for i = 2, #heroes do opts.styles[heroes[i].id] = tactics(heroes[i].id).style or 'balanced' end
+    ai.hazards.update(clock)
     ai.begin_round(leader, opts)
     local step = cfg.think or 0.25
     for i = 2, #heroes do
@@ -652,6 +655,17 @@ gear.on('frame', guard('frame', function(dt)
             ai.think(c, leader, i - 1, #heroes - 1, clock, heroes, opts, tactics(c.id))
         end
     end
+end))
+
+-- Damaging areas, as the game makes them (hazards.lua). Neither handler changes anything.
+gear.on('pfx.select', guard('hazard', function(ctx)
+    if not ai.hazards.TYPES[ctx.fx] or not setting('avoid_ground', true) or not party.available() then return end
+    ai.hazards.effect(ctx, party.leader(), clock)
+end))
+gear.on('damage', guard('hazard hit', function(hit)
+    if hit.victim == 0 or not setting('avoid_ground', true) then return end
+    local v = gear.world.object(hit.victim)
+    if v then ai.hazards.hit(v) end
 end))
 
 gear.on('session.start', guard('session', function()

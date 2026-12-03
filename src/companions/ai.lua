@@ -20,6 +20,12 @@ M.HOLD_RETURN = 200     -- and walks back when a fight took it farther than this
 
 local W = gear.world
 
+local hazards = require('hazards')
+M.hazards = hazards
+M.FORCE_AFTER = 3        -- a melee fighter waits this long for an area around the target to end, then goes in
+M.FORCE_SECONDS = 5      -- and stays in this long (while above FORCE_HEALTH)
+M.FORCE_HEALTH = 0.4
+
 -- Combos are the combo master's slots: ids 0x200 + slot (creature:combos()).
 function M.is_combo(id) return id >= 0x200 and id < 0x204 end
 
@@ -122,7 +128,7 @@ end
 
 -- Per companion state (by id): the target, when it last got an order, when it last used a self ability.
 local state = {}
-function M.reset() state = {} end
+function M.reset() state = {}; hazards.reset() end
 
 local function st(id)
     local s = state[id]
@@ -650,6 +656,110 @@ local function reposition_step(c, s, now, target, action, tactics, lx, ly, opts)
     return false
 end
 
+-- Damaging areas on the ground (hazards.lua). Companions step out of them and stay out while they last, but not at any
+-- price: a melee fighter whose enemy can only be reached through one waits a moment and then goes in.
+local function committed(c, s, now)
+    return s.commit ~= nil and now < s.commit and hp_frac(c) > M.FORCE_HEALTH * 0.75
+end
+
+-- Walks to (x, y), or to the nearest safe spot when that lies in an area. True when the order went out.
+local function move(c, x, y, opts)
+    if opts.avoid and hazards.any() then
+        local _, _, l = c:position()
+        if not hazards.safe(x, y, l) then
+            local sx, sy = hazards.safe_spot(x, y, l)
+            if not sx then return false end
+            x, y = sx, sy
+        end
+    end
+    return c:order_move(x, y)
+end
+
+-- Out of an area, whatever they are doing. True while on the way.
+local function dodge_step(c, s, now, lx, ly, opts, ranged)
+    if not opts.avoid or not hazards.any() or committed(c, s, now) then s.dodge = nil return false end
+    local cx, cy, cl = c:position()
+    local g = s.dodge
+    if g then
+        if now - g.since < 2 and hazards.safe(g.x, g.y, cl) and dist(cx, cy, g.x, g.y) > 30 then
+            if c:action() ~= 'walking' and now - s.ordered > 0.5 then
+                c:order_stop()
+                if c:order_move(g.x, g.y) then s.ordered = now end
+            end
+            return true
+        end
+        s.dodge = nil
+    end
+    if hazards.safe(cx, cy, cl) then return false end
+    -- the way there counts most; then staying by the target (melee close, ranged at their distance) or the hero
+    local t = s.target and W.object(s.target)
+    local ax, ay, want = lx, ly, 0
+    if t and not t:is_dead() then
+        local tx, ty = t:position()
+        if tx then ax, ay, want = tx, ty, ranged and math.max(opts.keep, 4 * (W.TILE or 54)) or 60 end
+    end
+    local x, y = hazards.safe_spot(cx, cy, cl, function(px, py)
+        return dist(cx, cy, px, py) + 0.4 * math.abs(dist(px, py, ax, ay) - want) + 2 * hazards.depth((cx + px) / 2, (cy + py) / 2, cl)
+    end)
+    if not x then return false end
+    if c:action() ~= 'idle' then c:order_stop() end    -- a swing or a cast in progress would swallow the move
+    if c:order_move(x, y) then
+        if M.debug then print('dodge', c.id, math.floor(cx), math.floor(cy), '->', math.floor(x), math.floor(y), 'depth', math.floor(hazards.depth(cx, cy, cl))) end
+        s.dodge = {x = x, y = y, since = now}
+        s.ordered, s.rep, s.repos = now, nil, nil
+        return true
+    end
+    return false
+end
+
+-- Melee: whether to hold back because the way to the target leads into an area. After FORCE_AFTER seconds of that the
+-- companion goes in anyway (an enemy standing in lava or poison has to be fought there), if healthy enough.
+local function hold_back(c, s, now, target, opts)
+    if not opts.avoid or not hazards.any() or committed(c, s, now) then s.blocked = nil return false end
+    local cx, cy, cl = c:position()
+    local tx, ty = target:position()
+    if not tx then return false end
+    local x, y = tx, ty
+    if not hazards.safe(tx, ty, cl) then
+        x, y = hazards.safe_spot(tx, ty, cl, function(px, py) return dist(cx, cy, px, py) end, {70})
+    end
+    if x and hazards.clear_way(cx, cy, x, y, cl) then s.blocked = nil return false end
+    s.blocked = s.blocked or now
+    if M.debug then print('hold', c.id, 'spot', x and math.floor(x), now - s.blocked) end
+    if now - s.blocked >= M.FORCE_AFTER and hp_frac(c) > M.FORCE_HEALTH then
+        s.commit, s.blocked, s.target = now + M.FORCE_SECONDS, nil, nil
+        return false
+    end
+    return true
+end
+
+-- Ranged weapons and combat arts: away from an enemy that comes closer than the kept distance. A move at most every
+-- 2.5 s, so that a cornered companion still fights.
+local function keep_away(c, s, now, lx, ly, opts)
+    if opts.keep <= 0 or now - (s.kited or -100) < 2.5 then
+        return s.kiting ~= nil and now - s.kited < 1 and c:action() == 'walking'
+    end
+    s.kiting = nil
+    local cx, cy, cl = c:position()
+    local near, nd
+    for _, e in ipairs(W.creatures_near(cx, cy, opts.keep, {layer = cl, limit = 24})) do
+        if not e:is_hero() and not e:is_dead() and c:is_enemy(e) then
+            local ex, ey = e:position()
+            local de = ex and dist(ex, ey, cx, cy)
+            if de and (not nd or de < nd) then near, nd = {ex, ey}, de end
+        end
+    end
+    if not near then return false end
+    local want = opts.keep + (W.TILE or 54)
+    local x, y = hazards.safe_spot(near[1], near[2], cl, function(px, py)
+        return dist(cx, cy, px, py) + math.max(0, dist(px, py, lx, ly) - opts.leash * 0.6) * 3
+    end, {want})
+    if not x or dist(x, y, lx, ly) > opts.leash or not c:order_move(x, y) then return false end
+    if M.debug then print('kite', c.id, math.floor(nd), math.floor(dist(cx, cy, x, y))) end
+    s.kited, s.kiting, s.ordered, s.target = now, true, now, nil
+    return true
+end
+
 -- One think of companion `c`. opts: engage, leash, follow, teleport, behaviour ('aggressive', 'defensive',
 -- 'passive'), use_abilities; tactics: {abilities = {[id] = false}}.
 function M.think(c, leader, slot, count, now, heroes, opts, tactics)
@@ -705,6 +815,8 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
     if s.takeoff then return end
     finish_heal(c, s, now)
     share_step(c, s, now, heroes, opts)
+    local ranged = tactics.style == 'ranged' or tactics.style == 'arts' or ranged_now(c, tactics)
+    if dodge_step(c, s, now, lx, ly, opts, ranged) then return end
     if action ~= 'ability' and heal_step(c, s, now, leader, heroes, opts, tactics) then return end
     if flee_step(c, s, now, lx, ly, opts, tactics, holding and s.hold or nil) then return end
     local target
@@ -738,8 +850,15 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
         if action == 'ability' then return end
         s.fight_end = nil
         local style = tactics.style or 'balanced'
-        if reposition_step(c, s, now, target, action, tactics, lx, ly, opts) then return end   -- walking to another spot
         if style == 'ranged' then take_ranged(c, s, now) end
+        if ranged then
+            if not holding and keep_away(c, s, now, lx, ly, opts) then s.target = target.id return end
+        elseif hold_back(c, s, now, target, opts) then
+            if action == 'attacking' or action == 'walking' then c:order_stop() end
+            s.target = nil
+            return
+        end
+        if reposition_step(c, s, now, target, action, tactics, lx, ly, opts) then return end   -- walking to another spot
         -- weapon first: combat arts and spells only every 8 s
         local gap = style == 'weapon' and 8 or 2
         if opts.use_abilities and now - s.ability_at > gap then
@@ -771,7 +890,7 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
             s.target = target.id
             if not holding and d > opts.follow and now - s.ordered > 0.5 then
                 local fx, fy = place(c, lx, ly, heroes, opts, slot, count)
-                if c:order_move(fx, fy) then s.ordered = now end
+                if move(c, fx, fy, opts) then s.ordered = now end
             end
             return
         end
@@ -813,7 +932,7 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
     if holding then
         local h = s.hold
         if h and dist(cx, cy, h.x, h.y) > M.HOLD_RETURN and now - s.ordered > 1 and action == 'idle' then
-            if c:order_move(h.x, h.y) then s.ordered = now end
+            if move(c, h.x, h.y, opts) then s.ordered = now end
         end
         return
     end
@@ -821,11 +940,11 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
         -- a formation: each to their own spot, also near the leader (the loose way only moves when left behind)
         local fx, fy = place(c, lx, ly, heroes, opts, slot, count)
         if dist(cx, cy, fx, fy) > (W.TILE or 54) * 1.2 and now - s.ordered > 0.7 then
-            if c:order_move(fx, fy) then s.ordered = now end
+            if move(c, fx, fy, opts) then s.ordered = now end
         end
     elseif d > opts.follow and now - s.ordered > 0.5 then
         local fx, fy = place(c, lx, ly, heroes, opts, slot, count)
-        if c:order_move(fx, fy) then s.ordered = now end
+        if move(c, fx, fy, opts) then s.ordered = now end
     end
 end
 
