@@ -1,3 +1,7 @@
+## v0.7.1 (2026-12-03)
+
+- Improved: Ghost Meadow (Aue des Geistes) cast by a companion now also reaches the heroes near them, at the strength set by its new setting (50% by default, 0 switches it off).
+
 ## v0.7.0 (2026-12-03)
 
 - New: companions step out of dragon fire and stay out while it burns. The same applies to meteors, poison clouds and walls of fire, which are not yet tested in game. Needs Sacred Gear 0.24.0; with an older one they do not dodge.
