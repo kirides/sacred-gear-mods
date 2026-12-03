@@ -1,3 +1,10 @@
+## v0.7.0 (2026-12-03)
+
+- New: companions step out of dragon fire and stay out while it burns. The same applies to meteors, poison clouds and walls of fire, which are not yet tested in game. Needs Sacred Gear 0.24.0; with an older one they do not dodge.
+- New: a melee companion who can only reach the enemy through such an area goes in after a few seconds, if healthy enough.
+- New: companions with a ranged weapon or the combat arts style step back from enemies that come too close (4 tiles by default).
+- New: settings "Dodge damaging areas" and "Ranged companions keep away".
+
 ## v0.6.2 (2026-12-03)
 
 - Fixed: a companion Daemon with Soaring Daemon now stays airborne for the flight; she no longer casts another Daemon form while flying, and orders the takeoff again if a shot cancelled it.
