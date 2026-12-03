@@ -1,3 +1,8 @@
+## v0.6.2 (2026-12-03)
+
+- Fixed: a companion Daemon with Soaring Daemon now stays airborne for the flight; she no longer casts another Daemon form while flying, and orders the takeoff again if a shot cancelled it.
+- Fixed: companion Daemons use Descent only in flight (after at least 15 s in the air), and Poison Ring, Wall of Flames and Charged Bolts only in their matching form, each respecting its cooldown.
+
 ## v0.6.1 (2026-12-02)
 
 - Fixed: companion Dwarfs now use Entrench (Eingraben) when an enemy is close, within 3 tiles.
