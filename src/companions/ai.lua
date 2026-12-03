@@ -308,10 +308,11 @@ local function finish_heal(c, s, now)
 end
 
 -- Buffs the game meant for others too ("or a chosen companion": Steinhaut, Glaubensstaerke, Katarakt der Wendigkeit,
--- Reiki; and Wieselflink, the Wood Elf's speed) but casts only on the caster: Gear's buffs (gear.buffs) pass them on to the other heroes near the caster, at
+-- Reiki; and Aue des Geistes, the faster spell regeneration, and Wieselflink, the Wood Elf's speed, whose texts
+-- do not mention companions; the ability records have no flag for it, so this is a list) but casts only on the caster: Gear's buffs (gear.buffs) pass them on to the other heroes near the caster, at
 -- the setting's strength, for as long as the caster's own lasts. What a cast gave the caster (its values before and
 -- after) is what the others get.
-M.ALLY_BUFFS = {[2] = true, [21] = true, [27] = true, [32] = true, [37] = true}
+M.ALLY_BUFFS = {[2] = true, [21] = true, [27] = true, [31] = true, [32] = true, [37] = true}
 
 local function share_end(s)
     local sh = s.share
