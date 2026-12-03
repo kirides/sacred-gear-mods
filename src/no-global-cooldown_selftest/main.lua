@@ -39,23 +39,41 @@ gear.task(function()
         return finish()
     end
     gear.wait(3)
-    local hero = W.hero()
+    -- a battle mage companion: many spells that need no target, whatever hero the savegame has
+    local hero = gear.party.recruit('battlemage', {experience = 2000000})
+    if not hero then
+        check('a battle mage joins the party', false)
+        return finish()
+    end
+    gear.wait(2)
     local x, y, layer = hero:position()
-    -- the hero of the save knows one art: teach him some that need no target
+    -- teach it some spells that need no target
     local taught = 0
-    for id = 1000, 1130 do
+    for id = 1, 60 do
         local d = gear.data.abilities[id]
         if d and (d.target_mode == 0 or d.target_mode == 2 or d.target_mode == 3 or d.target_mode == 5) and (d.regen_base or 0) >= 4 and taught < 10 then
-            if hero:learn(id, 1) then taught = taught + 1 end
+            -- read a rune, as a player does (`hero:learn` files the art in the other group); a rune of another class stays unread
+            local rune = not hero:ability(id) and gear.classes.runes()[id]
+            local item = rune and W.spawn(rune[1], x, y)
+            if item then
+                hero:pickup(item.id)
+                hero:use_item(item.id)
+                gear.wait(0.2)
+                if hero:ability(id) then taught = taught + 1 end
+            end
         end
     end
     note('taught', taught)
-    gear.wait(1)
+    -- new spells start out regenerating: wait until all are ready
+    for _ = 1, 100 do
+        gear.wait(1)
+        if #cooling(hero) == 0 then break end
+    end
     local abilities = hero:abilities() or {}
     local arts = {}
     for _, a in ipairs(abilities) do
         local d = gear.data.abilities[a.id]
-        if a.art and a.ready and (a.regen_max or 0) > 3 and d and (d.target_mode == 0 or d.target_mode == 3) then arts[#arts + 1] = a.id end
+        if a.ready and (a.regen_max or 0) > 3 and d and (d.target_mode == 0 or d.target_mode == 3) then arts[#arts + 1] = a.id end
     end
     do local l = {} for _, a in ipairs(abilities) do local d = gear.data.abilities[a.id]; l[#l+1] = {a.id, a.art, a.ready, a.regen_max, d and d.target_mode} end note('abilities', l) end
     note('arts', arts)
@@ -91,7 +109,7 @@ gear.task(function()
             local candidates = {}
             for _, a in ipairs(hero:abilities() or {}) do
                 local d = gear.data.abilities[a.id]
-                if a.ready and a.art and d and d.target_mode == 2 and (a.regen_max or 0) > 3 then candidates[#candidates + 1] = a.id end
+                if a.ready and d and d.target_mode == 2 and (a.regen_max or 0) > 3 then candidates[#candidates + 1] = a.id end
             end
             note('buffs', candidates)
             check('the hero has buffs that are still ready after the attack', #candidates > 0)
@@ -120,6 +138,9 @@ gear.task(function()
             note('buff that showed a cooldown', cast)
         elseif cfg.expect_separate then
             check('only the art in use regenerates', others == 0, #now .. ' cooling, others ' .. others)
+            local own = hero:ability(used)
+            check('the art in use has its own full cooldown, and no more', own.regen <= own.regen_max + 0.05 and own.regen > own.regen_max - 3,
+                ('%.1f of %.1f'):format(own.regen, own.regen_max))
             -- a second art of the arts list can be used at once
             local second
             for _, id in ipairs(arts) do if id ~= used then second = id; break end end
