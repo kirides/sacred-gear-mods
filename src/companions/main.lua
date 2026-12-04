@@ -604,6 +604,10 @@ gear.on('frame', guard('frame', function(dt)
         next_think.fallen_check = clock + 1
         forget_fallen()
     end
+    if clock >= (next_think.sun or 0) then
+        next_think.sun = clock + 1
+        ai.remove_sun_copies(heroes)
+    end
     if #heroes < 2 and #ai.mercenaries() == 0 then return end
     if clock >= next_names then
         next_names = clock + 2

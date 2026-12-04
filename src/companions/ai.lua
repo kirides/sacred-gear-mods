@@ -54,10 +54,40 @@ local GROUNDING = {[1097] = true, [1098] = true, [1099] = true, [1100] = true}
 local NEEDS_FORM = {[DESCENT] = SOAR, [1101] = 1099, [1102] = 1098, [1103] = 1100}
 M.SOAR_MIN = 15
 
+-- The Vampiress's daylight timer, an entry of the effect list: its `scale` is the time left before the sun burns her
+-- (damage once it ran out), and its `source` is not an ability but a tick counter that runs through all small numbers.
+-- So an entry of this effect never belongs to an ability, and is never copied to another hero (issue 18: a copy stays
+-- for good and burns them).
+local SUN_EFFECT = 22
+local FORMS_VAMPIRE_TYPE = 7
+-- Whether the entry of a creature's effect list was left there by ability `id`.
+local function is_from(e, id) return e.source == id and e.effect ~= SUN_EFFECT end
+
+-- Takes copies of the daylight timer off the heroes who are no Vampiress in her vampire form (savegames written with
+-- them, issue 18). A Vampiress changing into the form has a running timer before her type changes: left alone.
+-- Needs Sacred Gear 0.25.0.
+function M.remove_sun_copies(heroes)
+    for _, h in ipairs(heroes) do
+        if h.remove_effect and h:type() ~= FORMS_VAMPIRE_TYPE and not h:is_dead() then
+            local found, running = false, false
+            for _, e in ipairs(h:effects() or {}) do
+                if e.effect == SUN_EFFECT then
+                    found = true
+                    running = running or e.scale > 0
+                end
+            end
+            if found and not (running and h:class() == 'vampiress') then
+                local n = h:remove_effect(SUN_EFFECT)
+                if n and n > 0 then print(('[companions] removed %d stuck daylight damage entries from hero %d'):format(n, h.id)) end
+            end
+        end
+    end
+end
+
 -- Whether the creature is in the form of art `form`: its entries in the effect list stay while the form lasts.
 function M.in_form(c, form)
     for _, e in ipairs(c.effects and c:effects() or {}) do
-        if e.source == form then return true end
+        if is_from(e, form) then return true end
     end
     return false
 end
@@ -324,7 +354,7 @@ local MARK_EFFECT = 34      -- the entry every cast has; it comes first, before 
 local function entries_of(c, ability)
     local by, left = {}, 0
     for _, e in ipairs(c:effects() or {}) do
-        if e.source == ability then
+        if is_from(e, ability) then
             if not by[e.effect] or e.scale > by[e.effect].scale then by[e.effect] = e end
             if e.scale > left then left = e.scale end
         end
@@ -1023,7 +1053,7 @@ local war_seen = {}          -- hero id -> the longest remaining time of the eff
 local function war_entries(h)
     local list = {}
     for _, e in ipairs(h:effects() or {}) do
-        if e.source == WAR_CRY then list[#list + 1] = e end
+        if is_from(e, WAR_CRY) then list[#list + 1] = e end
     end
     return list
 end
