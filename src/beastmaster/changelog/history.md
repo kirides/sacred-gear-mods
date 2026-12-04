@@ -1,3 +1,7 @@
+## v0.5.1 (2026-12-04)
+
+- Fixed: your animals receive the buffs Companions 0.7.2 shares: allies get all of a buff, pets its speed bonus.
+
 ## v0.5.0 (2026-11-30)
 
 - New: works in network games (LAN, open net): your animals are made on every computer, so every player needs the mod to see them as they are.
