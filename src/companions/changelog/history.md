@@ -1,3 +1,8 @@
+## v0.7.2 (2026-12-04)
+
+- Fixed: heroes could end up losing health for good, like a Vampiress in daylight. Sharing War Cry (or a buff) now and then copied the Vampiress's daylight damage to the others.
+- Fixed: savegames already affected are repaired once loaded. The repair needs Sacred Gear 0.25.0.
+
 ## v0.7.1 (2026-12-03)
 
 - Improved: Ghost Meadow (Aue des Geistes) cast by a companion now also reaches the heroes near them, at the strength set by its new setting (50% by default, 0 switches it off).
