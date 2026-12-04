@@ -69,10 +69,11 @@ once a fight starts, healing spells when someone in the party is low on health (
 themselves (or the lowest, setting). The game casts these spells (Genesung, Spirituelle Heilkraft) only on the caster,
 its own AI too: for you, the companion casts the spell and you get the health it gives (what it healed the companion
 last time, until then a third of your health). Buffs and auras (Steinhaut, Wieselflink ...) are cast in fights and
-again when they run out, or whenever they are ready (setting). The ones the game meant for companions too (Steinhaut,
-Glaubensstärke, Katarakt der Wendigkeit, Reiki), Aue des Geistes and Wieselflink reach the other heroes near the caster through Gear's buffs: at half
-strength by default (a setting per buff, 0: off), with the game's look (Steinhaut's stone), for as long as the
-caster's own lasts. A Vampiress changes into her vampire form
+again when they run out, or whenever they are ready (setting). The ones meant for companions too (Steinhaut,
+Glaubensstärke, Lichtschild, Katarakt der Wendigkeit, Aue des Geistes, Reiki, Wieselflink) reach the
+other heroes near the caster: they get the game's own effect at half strength by default (a setting per buff, 0: off;
+Lichtschild is all or nothing), for as long as the caster's lasts. Flammenhaut, Wirbelwind, Schildwall, Zwergenpanzer,
+Zwergenstahl and Höllenkraft have the same setting, off by default. A Vampiress changes into her vampire form
 (Vampirform) when a fight starts and back after it, or when she is low on health (in daylight the form costs health).
 Other shape changes (Ritterform ...), teleports and tricks are left to you.
 
@@ -118,7 +119,7 @@ Open the Mods screen with **F11** and pick the mod.
 | Healing spells first for | The hero you play, then themselves (default); whoever has the least health; or themselves first. |
 | Heal a hero below (% health) | Default 60. |
 | Buffs and auras | In fights and again when they run out (default), or whenever they are ready. |
-| Steinhaut / Glaubensstärke / Katarakt der Wendigkeit / Aue des Geistes / Reiki / Wieselflink on the others (%) | How strong the other heroes get it (default 50, 0: off). |
+| <buff> for others (%) | How strong the other heroes get it (default 50, or 0 for the ones off by default). |
 | Follow distance / Fight enemies within | In tiles. |
 | Formation | Loose behind you (default), a line (melee in front, ranged and combat arts behind) or a square (combat arts in the middle); their combat style decides their place, facing your nearest enemy. |
 | Spread between companions (tiles) | How far apart they stand as they follow. |

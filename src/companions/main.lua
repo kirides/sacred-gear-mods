@@ -475,7 +475,7 @@ end
 -- The strength each shared buff reaches the others with (settings buff_<id>), by ability id.
 local function buff_strengths()
     local out = {}
-    for id in pairs(ai.ALLY_BUFFS) do out[id] = setting('buff_' .. id, 50) / 100 end
+    for id, default in pairs(ai.ALLY_BUFFS) do out[id] = setting('buff_' .. id, default) / 100 end
     return out
 end
 
