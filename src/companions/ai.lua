@@ -307,86 +307,107 @@ local function finish_heal(c, s, now)
     s.transfer = nil
 end
 
--- Buffs the game meant for others too ("or a chosen companion": Steinhaut, Glaubensstaerke, Katarakt der Wendigkeit,
--- Reiki; and Aue des Geistes, the faster spell regeneration, and Wieselflink, the Wood Elf's speed, whose texts
--- do not mention companions; the ability records have no flag for it, so this is a list) but casts only on the caster: Gear's buffs (gear.buffs) pass them on to the other heroes near the caster, at
--- the setting's strength, for as long as the caster's own lasts. What a cast gave the caster (its values before and
--- after) is what the others get.
-M.ALLY_BUFFS = {[2] = true, [21] = true, [27] = true, [31] = true, [32] = true, [37] = true}
+-- Buffs the others can get too: the game casts them only on the caster for a companion, so the heroes near the caster get
+-- a copy of the caster's own entries of the game's effect list (creature:effects / add_effect, as War Cry does for
+-- followers): the game applies, times and ends them as its own. The value is the setting's default strength in percent:
+-- 50 for the ones meant for companions (their text says so, or in the game they can be put on one), 0 for buffs whose
+-- text only speaks of the caster. The ability records have no flag that tells them apart, so this is a list.
+M.ALLY_BUFFS = {
+    [2] = 50, [21] = 50, [22] = 50, [27] = 50, [31] = 50, [32] = 50, [37] = 50,
+    [24] = 0, [28] = 0, [30] = 0, [58] = 0, [59] = 0, [63] = 0,
+}
+-- Effect entries whose value multiplies (the speeds): half of x1.4 is x1.2. All others add.
+local FACTOR_EFFECT = {[28] = true, [52] = true}
 
-local function share_end(s)
-    local sh = s.share
-    if sh and sh.targets then
-        for _, id in ipairs(sh.targets) do gear.buffs.remove(id, sh.key) end
+local MARK_EFFECT = 34      -- the entry every cast has; it comes first, before the ones that do something
+-- The creature's effect entries of an ability, one per effect type (the longest running), and the seconds left of them.
+local function entries_of(c, ability)
+    local by, left = {}, 0
+    for _, e in ipairs(c:effects() or {}) do
+        if e.source == ability then
+            if not by[e.effect] or e.scale > by[e.effect].scale then by[e.effect] = e end
+            if e.scale > left then left = e.scale end
+        end
     end
-    if sh and sh.key then gear.emit('companions.buff_end', sh.key) end   -- other mods (Beastmaster's allies and pets) end theirs too
-    s.share = nil
+    return by, left
+end
+
+-- A cast takes up to some seconds to take effect, the game shows the companion as idle before that, and another order in
+-- that time drops the cast (the next buff, an attack, a step). So a companion waits for one of these buffs to arrive.
+-- True while it waits; a cast that never arrived is tried again (twice at most, then after its regeneration time).
+local CAST_SECONDS = 8
+local function casting_buff(c, s, now)
+    local b = s.casting
+    if not b then return false end
+    local by, left = entries_of(c, b.id)
+    for effect in pairs(by) do
+        if effect ~= MARK_EFFECT and left > b.left + 0.5 then s.casting, s.tries[b.id] = nil, nil return false end
+    end
+    if now - b.at < CAST_SECONDS then return true end
+    s.casting = nil
+    s.tries[b.id] = (s.tries[b.id] or 0) + 1
+    if s.tries[b.id] <= 2 then s.self_at[b.id] = nil else s.tries[b.id] = nil end
+    return false
+end
+
+local function cast_started(c, s, id, now)
+    if not (c.effects and M.ALLY_BUFFS[id]) then return end
+    local _, left = entries_of(c, id)
+    s.tries = s.tries or {}
+    s.casting = {id = id, at = now, left = left}
 end
 
 local function share_start(c, s, a, now, opts)
-    if not (gear.buffs and M.ALLY_BUFFS[a.id] and (opts.buff_strength[a.id] or 0) > 0) then return end
-    share_end(s)
-    s.share = {ability = a.id, before = gear.buffs.fields(c), speeds = gear.buffs.speeds and gear.buffs.speeds(c), at = now}
+    if not (c.effects and c.add_effect and M.ALLY_BUFFS[a.id] and (opts.buff_strength[a.id] or 0) > 0) then return end
+    s.shared = s.shared or {}
+    local old = s.shared[a.id]
+    s.shared[a.id] = {at = now, left = old and old.left, overlay = old and old.overlay,
+        overlay_before = gear.buffs and gear.buffs.overlay(c)}
 end
 
--- After the cast: the others get it; once the caster's own has ended, theirs ends too.
+-- While the caster has a shared buff, every hero near them gets the entries of it they lack, for the time it has left
+-- (also after a recast, a revival, or walking up). An entry is never added twice: the game would add the values up.
 local function share_step(c, s, now, heroes, opts)
-    local sh = s.share
-    if not sh then return end
-    if not sh.targets then
-        if now - sh.at < 1.5 then return end
-        local after = gear.buffs.fields(c)
-        local stats, factors = gear.buffs.change(sh.before or {}, after or {})
-        -- the speeds (attack, cast, movement): the game works them out from the speed factor before Gear adds its buffs,
-        -- so a shared factor alone left the others as fast as before; they get what the cast added to the caster's speeds
-        local speeds
-        local now_speeds = sh.speeds and gear.buffs.speeds(c)
-        if now_speeds then
-            for name, v in pairs(now_speeds) do
-                local d = v - (sh.speeds[name] or v)
-                if d > 0 then speeds = speeds or {}; speeds[name] = d end
-            end
-        end
-        local probe = next(stats) or next(factors)
-        if not probe and not speeds then
-            if now - sh.at > 4 then s.share = nil end
-            return
-        end
-        local overlay, seconds = gear.buffs.overlay(c)
-        local def = {id = 'shared_' .. sh.ability, name = M.ability_info(sh.ability).name, stats = stats, factors = factors,
-            speeds = speeds, overlay = overlay or 0}
-        sh.key = 'companions:' .. c.id .. ':' .. sh.ability
-        if probe then
-            sh.probe, sh.was, sh.now = probe, sh.before[probe], after[probe]
+    for id, sh in pairs(s.shared or {}) do
+        local by, left = entries_of(c, id)
+        local strength = opts.buff_strength[id] or 0
+        local cast = false
+        for effect in pairs(by) do cast = cast or effect ~= MARK_EFFECT end
+        if strength <= 0 or c:is_dead() or left <= 1 or not cast then
+            -- not (yet) cast: give the cast some seconds
+            if strength <= 0 or sh.seen or now - sh.at > 12 then s.shared[id] = nil end
         else
-            local name = next(speeds)
-            sh.speed_probe, sh.was, sh.now = name, sh.speeds[name], now_speeds[name]
-        end
-        sh.targets = {}
-        local cx, cy = c:position()
-        for _, h in ipairs(heroes) do
-            local hx, hy = h:position()
-            if h ~= c and not h:is_dead() and hx and dist(cx, cy, hx, hy) <= HEAL_RANGE then
-                local ok = gear.buffs.apply(h, def, {key = sh.key, strength = opts.buff_strength[sh.ability] or 0.5,
-                    seconds = overlay and overlay > 0 and seconds or 0, source = c, ability = sh.ability})
-                if ok then sh.targets[#sh.targets + 1] = h.id end
-                if M.debug then print('share', c.id, '->', h.id, sh.ability, ok) end
+            sh.seen = true
+            local overlay = gear.buffs and gear.buffs.overlay(c)
+            if overlay and overlay > 0 and overlay ~= sh.overlay_before then sh.overlay = overlay end
+            local copies = {}
+            for effect, e in pairs(by) do
+                local v = e.value
+                if FACTOR_EFFECT[effect] then v = 1 + (v - 1) * strength else v = v * strength end
+                copies[#copies + 1] = {effect = effect, value = v, scale = e.scale}
             end
+            local cx, cy = c:position()
+            for _, h in ipairs(heroes) do
+                local hx, hy = h:position()
+                if h ~= c and not h:is_dead() and hx and dist(cx, cy, hx, hy) <= HEAL_RANGE then
+                    local has, added = entries_of(h, id), false
+                    for _, e in ipairs(copies) do
+                        if not has[e.effect] then added = h:add_effect(e.effect, e.value, e.scale, id) or added end
+                    end
+                    if added then
+                        if sh.overlay then gear.buffs.set_overlay(h, sh.overlay, left) end
+                        if M.debug then print('share', c.id, '->', h.id, id, left) end
+                    end
+                end
+            end
+            -- Once per cast, other mods share it too (Beastmaster: the animals that follow the hero).
+            if not sh.left or left > sh.left + 1 then
+                gear.emit('companions.buff', {key = 'companions:' .. c.id .. ':' .. id, ability = id, effects = copies,
+                    strength = strength, seconds = left, source = c.id})
+            end
+            sh.left = left
         end
-        -- Other mods share the buff too (Beastmaster: the animals that follow the hero): the definition, the strength, how long it lasts.
-        gear.emit('companions.buff', {key = sh.key, def = def, strength = opts.buff_strength[sh.ability] or 0.5,
-            seconds = overlay and overlay > 0 and seconds or 0, ability = sh.ability, source = c.id})
-        return
     end
-    local v
-    if sh.probe then
-        local f = gear.buffs.fields(c)
-        v = f and f[sh.probe]
-    else
-        local sp = gear.buffs.speeds(c)
-        v = sp and sp[sh.speed_probe]
-    end
-    if not v or c:is_dead() or math.abs(v - sh.now) > math.abs(v - sh.was) then share_end(s) end
 end
 
 -- Casts a heal when a hero near the caster is below the setting's health. True when it did.
@@ -861,6 +882,7 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
         end
         if reposition_step(c, s, now, target, action, tactics, lx, ly, opts) then return end   -- walking to another spot
         -- weapon first: combat arts and spells only every 8 s
+        if casting_buff(c, s, now) then s.target = nil return end
         local gap = style == 'weapon' and 8 or 2
         if opts.use_abilities and now - s.ability_at > gap then
             local form = pick_form(c, s, now, true, tactics)
@@ -876,6 +898,7 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
                 if ok then
                     s.ability_at, s.ordered = now, now
                     if use ~= 'target' then s.self_at[a.id] = now end
+                    if use == 'self' then cast_started(c, s, a.id, now) end
                     if a.id == SOAR then s.takeoff = now end
                     for _, id in ipairs(M.is_combo(a.id) and a.arts or {a.id}) do
                         if NEEDS_FORM[id] then s.cast_at = s.cast_at or {}; s.cast_at[id] = now end
@@ -915,12 +938,14 @@ function M.think(c, leader, slot, count, now, heroes, opts, tactics)
         end
     end
     -- Buffs whenever they are ready (setting), also outside fights.
+    if casting_buff(c, s, now) then return end
     if opts.use_abilities and opts.buffs == 'always' and action ~= 'ability' and now - s.ability_at > 2 then
         local a, use = pick_ability(c, s, now, nil, heroes, tactics, opts)
         if a and use == 'self' then share_start(c, s, a, now, opts) end
         if a and use == 'self' and c:order_ability(a.id, c) then
             s.ability_at, s.ordered = now, now
             s.self_at[a.id] = now
+            cast_started(c, s, a.id, now)
             if a.id == SOAR then s.takeoff = now end
             return
         end

@@ -92,7 +92,8 @@ end
 
 ---------------------------------------------------------------------------------------------------------------
 -- Party buffs. The companions mod tells (event 'companions.buff') which buff it shares with the heroes; the animals get it too: an ally all of
--- it (damage, attack speed, resistances ...), a pet the speed factor only. 'companions.buff_end' ends it. A buff that is running when an animal
+-- it (damage, attack speed, resistances ...), a pet the speed factor only. A buff of the game's effect
+-- entries runs out by itself, one of a definition (older companions) ends with 'companions.buff_end'. A buff that is running when an animal
 -- is taken along is given to it then.
 ---------------------------------------------------------------------------------------------------------------
 local active = {}       -- key -> {def, strength, seconds, since}
@@ -108,8 +109,30 @@ local function buff_for(role, def)
         speed_factors = factor and {move_speed = factor} or nil}
 end
 
+-- The game's effect entries of a shared buff (companions 0.7.2 on): added once, they run out by themselves. A pet
+-- gets the speed factors only.
+local function give_effects(c, role, b, pct)
+    if not (c.effects and c.add_effect) then return end
+    for _, e in ipairs(c:effects() or {}) do
+        if e.source == b.ability then return end
+    end
+    local passed = clock_now() - b.since
+    for _, e in ipairs(b.effects) do
+        local speed = e.effect == 28 or e.effect == 52
+        if (role == 'ally' or speed) and e.scale - passed > 1 then
+            local k = pct / 100
+            local v = speed and 1 + (e.value - 1) * k or e.value * k
+            c:add_effect(e.effect, v, e.scale - passed, b.ability)
+        end
+    end
+end
+
 local function give(c, role, key, b)
     local pct = tonumber(setting(role == 'ally' and 'buff_allies' or 'buff_pets', 100)) or 100
+    if b.effects then
+        if pct > 0 then give_effects(c, role, b, pct) end
+        return
+    end
     local def = buff_for(role, b.def)
     if not def or pct <= 0 then return end
     local left = b.seconds and b.seconds > 0 and math.max(1, b.seconds - (clock_now() - b.since)) or 0
@@ -384,8 +407,9 @@ gear.on('frame', guard('frame', function(dt)
 end))
 
 gear.on('companions.buff', guard('companions.buff', function(ev)
-    if not (gear.buffs and setting('party_buffs', true) and type(ev) == 'table' and ev.key and type(ev.def) == 'table') then return end
-    local b = {def = ev.def, strength = ev.strength or 1, seconds = ev.seconds or 0, since = clock_now()}
+    if not (setting('party_buffs', true) and type(ev) == 'table' and ev.key
+        and (type(ev.def) == 'table' or type(ev.effects) == 'table')) then return end
+    local b = {def = ev.def, effects = ev.effects, ability = ev.ability, strength = ev.strength or 1, seconds = ev.seconds or 0, since = clock_now()}
     active[ev.key] = b
     for _, e in ipairs(followers) do
         local c = object_of(e)
