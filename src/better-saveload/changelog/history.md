@@ -1,3 +1,8 @@
+## v1.5.1 (2026-12-07)
+
+- Fixed: in LAN and Internet games the mod replaced the savegame screens too and could start a single player load inside the network session, which can crash or break the game. Network games now keep the game's own screens.
+- Fixed: savegames from network games no longer show in the single player list, as on the game's own screen.
+
 ## v1.5.0 (2026-11-25)
 
 - New: the search and the save name use the shared on-screen keyboard; the keyboard button shows only while you play with the controller (A on the field opens it too).
