@@ -5,8 +5,10 @@
 -- its picture, the hero's name, class and level and when it was saved; filters by character and class; newest first
 -- or by file name, as the game lists them. Loading, saving and deleting go the game's own ways (gear.game.load,
 -- gear.game.save with `window = true`, gear.game.delete_save). If this mod is off or fails, the game's window shows.
--- Single player only: in a network game (its menus too) the game's own window stays, which saves and loads the network
--- way; a single player load from this screen broke the session.
+-- Network games (a Sacred Gear with gear.game.network_saves) work as the game does them: only network savegames are
+-- listed; in game the host of a campaign saves and deletes (no loading there), and the load window of the create game
+-- screen loads. With an older Sacred Gear the game's own windows stay: a single player load from this screen broke the
+-- session.
 
 local ui, game = gear.ui, gear.game
 local S = gear.settings
@@ -48,6 +50,8 @@ local SORTS = {
     {id = 'hero', label = 'By character'}, {id = 'level', label = 'Highest level first'},
     {id = 'number', label = 'By number'}, {id = 'file', label = 'By file name'},
 }
+
+local network = false       -- a network game or its menus (checked every frame)
 
 local view = {
     open = nil,         -- the replaced window that is open (WND_GAME / WND_MENUS), nil: closed
@@ -216,7 +220,7 @@ local function refresh()
     pic_cache = {}
     view.all = {}
     for _, s in ipairs(game.saves()) do
-        if not s.network then view.all[#view.all + 1] = s end       -- (the game hides network savegames here too)
+        if (s.network or false) == network then view.all[#view.all + 1] = s end     -- (as the game: one kind or the other)
     end
     local heroes, seen = {}, {}
     for _, s in ipairs(view.all) do
@@ -555,7 +559,7 @@ local function snapshot()
     pic_budget = PIC_BUDGET
     local m = {
         open = view.open ~= nil, title = view.open == WND_MENUS and 'Load game' or 'Savegames',
-        in_game = view.open == WND_GAME, load_on = view.mode == 'load', save_on = view.mode == 'save',
+        in_game = view.open == WND_GAME, tabs = view.open == WND_GAME and not network, load_on = view.mode == 'load', save_on = view.mode == 'save',
         dd = view.dd or '', dd_hero = {}, dd_class = {}, dd_sort = {},
         hero_label = view.heroes[view.hero_i] or '', class_label = view.class_i == 1 and 'All classes' or (CLASS_LABEL[view.classes[view.class_i]] or ''),
         sort_label = SORTS[view.sort_i].label, count_text = ('%d of %d'):format(#view.shown, #view.all), no_rows = #view.shown == 0,
@@ -634,6 +638,7 @@ local function load_doc()
         doc:on(sel, 'click', guarded)
     end
     on('#mode-load', function()
+        if network then return end      -- the game loads no savegame in a running network game
         view.mode, view.confirm = 'load', nil
         if kb then kb:close() end
         apply_filters()
@@ -839,10 +844,11 @@ local function network_game()
     return mp ~= nil and mp.mode ~= nil and mp.mode() ~= 'single'
 end
 
-local network = false
 local function claim()
-    ui.replace_window(WND_GAME, not network and S.get('in_game') ~= false)
-    ui.replace_window(WND_MENUS, not network and S.get('in_menus') ~= false)
+    -- In a network game only with a Sacred Gear that saves and loads there; else the game's own windows.
+    local usable = not network or (game.network_saves ~= nil and game.network_saves())
+    ui.replace_window(WND_GAME, usable and S.get('in_game') ~= false)
+    ui.replace_window(WND_MENUS, usable and S.get('in_menus') ~= false)
 end
 
 claim()
@@ -881,7 +887,7 @@ gear.on('better-saveload.set', function(t)
     if t.hero_i then view.hero_i = t.hero_i end
     if t.class_i then view.class_i = t.class_i end
     if t.sort_i then view.sort_i = t.sort_i end
-    if t.mode then view.mode = t.mode end
+    if t.mode and not (network and view.open == WND_GAME) then view.mode = t.mode end
     if t.sel then view.sel = t.sel end
     if t.name then view.name, view.name_edited = t.name, true end
     if t.search then view.search = t.search end
