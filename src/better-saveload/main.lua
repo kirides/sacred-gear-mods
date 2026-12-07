@@ -5,6 +5,8 @@
 -- its picture, the hero's name, class and level and when it was saved; filters by character and class; newest first
 -- or by file name, as the game lists them. Loading, saving and deleting go the game's own ways (gear.game.load,
 -- gear.game.save with `window = true`, gear.game.delete_save). If this mod is off or fails, the game's window shows.
+-- Single player only: in a network game (its menus too) the game's own window stays, which saves and loads the network
+-- way; a single player load from this screen broke the session.
 
 local ui, game = gear.ui, gear.game
 local S = gear.settings
@@ -212,7 +214,10 @@ end
 local pic_cache = {}        -- slot -> url: the pictures made (see picture_url)
 local function refresh()
     pic_cache = {}
-    view.all = game.saves()
+    view.all = {}
+    for _, s in ipairs(game.saves()) do
+        if not s.network then view.all[#view.all + 1] = s end       -- (the game hides network savegames here too)
+    end
     local heroes, seen = {}, {}
     for _, s in ipairs(view.all) do
         if s.hero and not seen[s.hero] then
@@ -828,9 +833,16 @@ local function input()
     if ui.key_pressed('delete') then delete_selected() end
 end
 
+-- A network game or its menus. A Sacred Gear that cannot tell has no gear.mp.mode.
+local function network_game()
+    local mp = gear.mp
+    return mp ~= nil and mp.mode ~= nil and mp.mode() ~= 'single'
+end
+
+local network = false
 local function claim()
-    ui.replace_window(WND_GAME, S.get('in_game') ~= false)
-    ui.replace_window(WND_MENUS, S.get('in_menus') ~= false)
+    ui.replace_window(WND_GAME, not network and S.get('in_game') ~= false)
+    ui.replace_window(WND_MENUS, not network and S.get('in_menus') ~= false)
 end
 
 claim()
@@ -877,6 +889,11 @@ gear.on('better-saveload.set', function(t)
 end)
 
 gear.on('draw', function(state)
+    local now_network = network_game()
+    if now_network ~= network then
+        network = now_network
+        claim()
+    end
     if view.stall then
         if view.open then closed() end
         return
