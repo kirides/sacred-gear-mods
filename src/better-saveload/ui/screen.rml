@@ -8,7 +8,7 @@
     <div data-if="dd != ''" id="ddshade"></div>
     <div class="titlerow"><span class="ttl">{{ title }}</span></div>
 
-    <div data-if="in_game" class="tabbar">
+    <div data-if="tabs" class="tabbar">
         <a class="link tab" id="mode-load" data-class-on="load_on">Load</a><span class="tab-sep"></span><a class="link tab" id="mode-save" data-class-on="save_on">Save</a>
     </div>
     <div class="tool">

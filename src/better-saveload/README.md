@@ -21,8 +21,13 @@ start menu's *Load game* screen:
 
 Mouse, keyboard (typing the name or the search, Backspace, Up / Down, Page up / down, Home / End, Enter, Delete, Esc: the first clears the search) and controller (D-pad, A, B) all work. The screen is centered whenever it opens, scales with the UI, and is not previewed in the layout editor.
 
-**Single player only.** In LAN and Internet games, and in their menus, the game's own savegame screens show: those
-save and load differently, and this screen would start a single player load inside the network session.
+**LAN and Internet games** (needs a current Sacred Gear; with an older one the game's own screens show) work as the
+game does them, and only network savegames are listed:
+
+- savegames exist only in the **campaigns**, not in Free Game or Playerkiller;
+- **in game** the **host** saves and deletes (there is no Load tab: the game loads no savegame in a running session);
+- to **load**, the host creates a game of the campaign and presses the game's *Load* button on that screen: the session
+  starts with the savegame picked here.
 
 ## Settings (Mods screen, F11)
 
