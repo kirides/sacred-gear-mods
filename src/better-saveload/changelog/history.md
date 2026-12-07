@@ -1,3 +1,8 @@
+## v1.6.0 (2026-12-07)
+
+- New: the savegame screen now also replaces the game's own screens in LAN and Internet campaigns, listing only network savegames. In game the host saves and deletes; to load, the host presses the game's Load button on the create game screen.
+- Needs Sacred Gear 0.28.0 for network games; with an older one they keep the game's own screens.
+
 ## v1.5.1 (2026-12-07)
 
 - Fixed: in LAN and Internet games the mod replaced the savegame screens too and could start a single player load inside the network session, which can crash or break the game. Network games now keep the game's own screens.

@@ -21,7 +21,7 @@ start menu's *Load game* screen:
 
 Mouse, keyboard (typing the name or the search, Backspace, Up / Down, Page up / down, Home / End, Enter, Delete, Esc: the first clears the search) and controller (D-pad, A, B) all work. The screen is centered whenever it opens, scales with the UI, and is not previewed in the layout editor.
 
-**LAN and Internet games** (needs a current Sacred Gear; with an older one the game's own screens show) work as the
+**LAN and Internet games** (needs Sacred Gear 0.28.0; with an older one the game's own screens show) work as the
 game does them, and only network savegames are listed:
 
 - savegames exist only in the **campaigns**, not in Free Game or Playerkiller;
