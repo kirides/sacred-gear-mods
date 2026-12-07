@@ -21,6 +21,9 @@ start menu's *Load game* screen:
 
 Mouse, keyboard (typing the name or the search, Backspace, Up / Down, Page up / down, Home / End, Enter, Delete, Esc: the first clears the search) and controller (D-pad, A, B) all work. The screen is centered whenever it opens, scales with the UI, and is not previewed in the layout editor.
 
+**Single player only.** In LAN and Internet games, and in their menus, the game's own savegame screens show: those
+save and load differently, and this screen would start a single player load inside the network session.
+
 ## Settings (Mods screen, F11)
 
 | Setting | |
