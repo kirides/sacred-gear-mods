@@ -5,6 +5,8 @@
 -- Safeguards: the extras are made a few per frame from a bounded queue that serves the nearest originals first and fairly (fewer
 -- while the frame rate is low), at most `max_extra` live at once, extras are never multiplied again (they are marked, and the marks
 -- are kept per savegame so loading a game does not multiply it again), and harmless animals are left alone.
+-- The extras are never written into savegames (creature:set_temporary), so saves do not grow with them: the save keeps how many extras
+-- each original still had, and they are made again when the original is seen after a load. An older Sacred Gear saves them like others.
 
 local core = require('core')
 local W, S = gear.world, gear.settings
@@ -19,13 +21,14 @@ local NOTICE_RADIUS = 700                                                    -- 
 local AWAKEN_EVERY = 0.5                                                    -- seconds between the looks at the extras near the hero
 local REORDER_EVERY = 4                                                     -- seconds before an extra that is still near is ordered again
 local ORDERS_PER_PASS = 30                                                  -- attack orders at most per look
+local RESTORE_SECONDS = 5                                                   -- how long after a load the saved extras are looked for
 local DATA = 'multiplied.json'                                              -- the marks, kept per savegame
 
 -- Texts of the "More" page, in the game's language (English as fallback).
 local TEXT = {
     en = {
         title_how = 'How it works',
-        how = 'Every hostile creature around you brings extra ones of its kind: at 10x, nine more appear around it. That covers the creatures the game spawns (sectors that fill when you arrive, scripted waves) and, if you leave "Creatures already there" on, the ones a savegame or an already visited sector has placed: each creature is multiplied once, the first time the mod sees it, and a loaded savegame is not multiplied again. The nearest creatures come first. Only creatures hostile to your hero are multiplied (not rabbits, doves, birds and other harmless animals), only in single player. Extra creatures are never multiplied again. Extras that are near you are told to attack you, as the creatures the game places would notice you. A higher rate means a fuller world and more to fight, but also a higher load: the safeguards below keep the frame rate up.',
+        how = 'Every hostile creature around you brings extra ones of its kind: at 10x, nine more appear around it. That covers the creatures the game spawns (sectors that fill when you arrive, scripted waves) and, if you leave "Creatures already there" on, the ones a savegame or an already visited sector has placed: each creature is multiplied once, the first time the mod sees it, and a loaded savegame is not multiplied again. Extra creatures are not written into savegames: after loading, the ones that were still alive are made again next to their original. The nearest creatures come first. Only creatures hostile to your hero are multiplied (not rabbits, doves, birds and other harmless animals), only in single player. Extra creatures are never multiplied again. Extras that are near you are told to attack you, as the creatures the game places would notice you. A higher rate means a fuller world and more to fight, but also a higher load: the safeguards below keep the frame rate up.',
         off = 'The rate is 1x: the mod does nothing.',
         net = 'Network game: every computer multiplies the creatures it simulates, so the mod must run on all of them (the host has most of the creatures).',
         title_status = 'Status',
@@ -38,7 +41,7 @@ local TEXT = {
     },
     de = {
         title_how = 'So funktioniert es',
-        how = 'Jede feindliche Kreatur um dich herum bringt weitere ihrer Art mit: bei 10x erscheinen neun zusätzliche um sie herum. Das gilt für Kreaturen, die das Spiel erzeugt (Sektoren, die sich bei deiner Ankunft füllen, Wellen aus Skripten) und, wenn "Schon vorhandene Kreaturen" an ist, auch für die aus einem Spielstand oder einem schon besuchten Sektor: jede Kreatur wird einmal vervielfacht, wenn die Mod sie zum ersten Mal sieht, und ein geladener Spielstand wird nicht noch einmal vervielfacht. Die nächsten Kreaturen kommen zuerst. Vervielfacht werden nur Kreaturen, die deinem Helden feindlich sind (keine Kaninchen, Tauben, Vögel und andere harmlose Tiere), und nur im Einzelspielermodus. Zusätzliche Kreaturen werden nicht noch einmal vervielfacht. Zusätzliche Kreaturen in deiner Nähe greifen dich an, so wie die vom Spiel platzierten dich bemerken würden. Eine höhere Rate bedeutet eine vollere Welt und mehr Kämpfe, aber auch mehr Last: die Schutzgrenzen unten halten die Bildrate hoch.',
+        how = 'Jede feindliche Kreatur um dich herum bringt weitere ihrer Art mit: bei 10x erscheinen neun zusätzliche um sie herum. Das gilt für Kreaturen, die das Spiel erzeugt (Sektoren, die sich bei deiner Ankunft füllen, Wellen aus Skripten) und, wenn "Schon vorhandene Kreaturen" an ist, auch für die aus einem Spielstand oder einem schon besuchten Sektor: jede Kreatur wird einmal vervielfacht, wenn die Mod sie zum ersten Mal sieht, und ein geladener Spielstand wird nicht noch einmal vervielfacht. Zusätzliche Kreaturen werden nicht in Spielstände geschrieben: nach dem Laden entstehen die noch lebenden neu neben ihrem Original. Die nächsten Kreaturen kommen zuerst. Vervielfacht werden nur Kreaturen, die deinem Helden feindlich sind (keine Kaninchen, Tauben, Vögel und andere harmlose Tiere), und nur im Einzelspielermodus. Zusätzliche Kreaturen werden nicht noch einmal vervielfacht. Zusätzliche Kreaturen in deiner Nähe greifen dich an, so wie die vom Spiel platzierten dich bemerken würden. Eine höhere Rate bedeutet eine vollere Welt und mehr Kämpfe, aber auch mehr Last: die Schutzgrenzen unten halten die Bildrate hoch.',
         off = 'Die Rate ist 1x: Die Mod tut nichts.',
         net = 'Im Netzwerkspiel nicht verfügbar: Die Mod tut dort nichts.',
         title_status = 'Status',
@@ -60,7 +63,10 @@ local alive = {}            -- id -> type: the extras this mod made and that sti
 local alive_count = 0
 local known = {}            -- 'id:type' -> true: the originals handled and the extras (never multiplied again)
 local pending = {}          -- original id -> true while its extras wait in the queue
-local resume = {}           -- 'id:type' -> extras still owed (from a savegame: the original was only partly done when it was saved)
+local resume = {}           -- 'id:type' -> extras still owed to an original (from a savegame, or its job was given up)
+local temporary = {}        -- extra id -> its type: Sacred Gear leaves it out of savegames (also after it died)
+local origin_of = {}        -- extra id -> 'id:type' of the original it was made for
+local restore               -- {extras = {id, type, ...}, t, next}: extras the loaded savegame holds, to be found once it is there
 local stats = {made = 0, refused = 0, failed = 0, gave_up = 0, from_scan = 0, from_events = 0, ordered = 0}
 local prune_t, scan_t, drop_t, awaken_t, clock = 0, 0, 0, 0, 0
 local ordered = {}          -- extra id -> clock when it was last ordered to attack
@@ -92,6 +98,14 @@ local function key(id, ty) return id .. ':' .. tostring(ty) end
 local function forget_all()
     queue:clear()
     alive, alive_count, known, pending, resume, ordered = {}, 0, {}, {}, {}, {}
+    temporary, origin_of, restore = {}, {}, nil
+end
+
+-- Keeps an extra out of savegames; false with a Sacred Gear that cannot.
+local function keep_out(c, id, ty)
+    if not c.set_temporary or not c:set_temporary(true) then return false end
+    temporary[id] = ty
+    return true
 end
 
 -- The first sight of a hostile creature: it is marked and its extras are queued. `how`: 'from_scan' or 'from_events'.
@@ -103,6 +117,7 @@ local function consider(c, id, ty, x, y, layer, how)
     if not owned(c) then return end                     -- another computer's creature: its mod multiplies it
     if not core.multipliable(c:type_name()) then return end   -- bunnies, doves, birds and the like stay as they are
     known[k] = true
+    temporary[id] = nil                                  -- the id of an extra that is gone, given out again
     local n = resume[k] or core.extras(rate(), math.random)
     resume[k] = nil
     if n <= 0 then return end
@@ -121,12 +136,12 @@ gear.on('creature.created', gear.guard('creature.created', function(ev)
 end))
 
 -- A look around the hero: the hostile creatures the mod has not seen (restored from a savegame, in sectors already populated).
-local function scan()
+local function scan(only_owed)
     for _, hero in ipairs(heroes()) do
         local hx, hy, layer = hero:position()
         for _, c in ipairs(W.creatures_near(hx, hy, SCAN_RADIUS, {layer = layer, limit = SCAN_LIMIT})) do
             local ty = c:type()
-            if c.id ~= hero.id and ty and not c:is_hero() and not known[key(c.id, ty)] then
+            if c.id ~= hero.id and ty and not c:is_hero() and not known[key(c.id, ty)] and (not only_owed or resume[key(c.id, ty)]) then
                 local x, y, l = c:position()
                 if x then consider(c, c.id, ty, x, y, l, 'from_scan') end
             end
@@ -184,26 +199,47 @@ local function prune()
         if not c or not c:exists() or c:is_dead() then
             alive[id] = nil
             ordered[id] = nil
+            origin_of[id] = nil
             alive_count = alive_count - 1
         end
     end
 end
 
--- The marks per savegame: what was multiplied (so a loaded game is not multiplied again) and which creatures are extras.
+-- The marks per savegame: what was multiplied (so a loaded game is not multiplied again), what is still owed to an original (extras
+-- waiting in the queue, and the living ones the savegame leaves out) and which creatures in the save are extras.
 local function write_marks()
     local marks, extras, owed = {}, {}, {}
-    for _, job in ipairs(queue.jobs) do            -- an original whose extras still wait: the rest is made after a load
-        owed[#owed + 1] = job.origin; owed[#owed + 1] = job.type; owed[#owed + 1] = job.left
+    local due, order = {}, {}           -- 'id:type' -> extras to make after a load
+    local function owe(k, n)
+        if not due[k] then order[#order + 1] = k; due[k] = 0 end
+        due[k] = due[k] + n
     end
-    for k in pairs(known) do
+    for k, n in pairs(resume) do owe(k, n) end                              -- not met again since the load
+    for _, job in ipairs(queue.jobs) do owe(key(job.origin, job.type), job.left) end
+    for id in pairs(alive) do
+        if temporary[id] and origin_of[id] then owe(origin_of[id], 1) end
+    end
+    local function living(k)
         local id, ty = k:match('^(%d+):(%d+)$')
         id, ty = tonumber(id), tonumber(ty)
-        if id and not pending[id] then
-            local c = W.object(id)
-            if c and c:exists() and c:type() == ty then marks[#marks + 1] = id; marks[#marks + 1] = ty end
-        end
+        local c = id and W.object(id)
+        if c and c:exists() and c:type() == ty then return id, ty, c end
     end
-    for id, ty in pairs(alive) do extras[#extras + 1] = id; extras[#extras + 1] = ty end
+    for _, k in ipairs(order) do
+        local id, ty, c = living(k)
+        if id and not c:is_dead() then owed[#owed + 1] = id; owed[#owed + 1] = ty; owed[#owed + 1] = due[k] end
+    end
+    for k in pairs(known) do
+        local id, ty = living(k)
+        if id and not due[k] and temporary[id] ~= ty then marks[#marks + 1] = id; marks[#marks + 1] = ty end
+    end
+    for id, ty in pairs(alive) do
+        if not temporary[id] then extras[#extras + 1] = id; extras[#extras + 1] = ty end
+    end
+    for i = 1, restore and #restore.extras or 0, 2 do
+        local id, ty = restore.extras[i], restore.extras[i + 1]
+        if not alive[id] and not temporary[id] then extras[#extras + 1] = id; extras[#extras + 1] = ty end
+    end
     gear.savegame.write(DATA, gear.json.encode({marks = marks, extras = extras, owed = owed}))
 end
 
@@ -216,17 +252,33 @@ local function read_marks()
     local marks, extras, owed = data.marks or {}, data.extras or {}, data.owed or {}
     for i = 1, #owed, 3 do resume[key(owed[i], owed[i + 1])] = owed[i + 2] end
     for i = 1, #marks, 2 do known[key(marks[i], marks[i + 1])] = true end
+    for i = 1, #extras, 2 do known[key(extras[i], extras[i + 1])] = true end
+    if #extras > 0 then restore = {extras = extras, t = 0, next = 0} end
+end
+
+-- The extras a savegame holds (written by an older version, or with an older Sacred Gear) count against the limit again and are
+-- kept out of the next save. `savegame.changed` comes before the game has read its objects, so they are looked for in the first
+-- seconds of play.
+local function restore_extras(dt)
+    restore.t = restore.t + dt
+    if restore.t < restore.next then return end
+    restore.next = restore.t + 1
+    local extras = restore.extras
     for i = 1, #extras, 2 do
         local id, ty = extras[i], extras[i + 1]
-        known[key(id, ty)] = true
         local c = W.object(id)
-        if c and c:exists() and c:type() == ty then alive[id] = ty; alive_count = alive_count + 1 end
+        if c and c:exists() and c:type() == ty and not c:is_dead() then
+            if not alive[id] then alive[id] = ty; alive_count = alive_count + 1 end
+            keep_out(c, id, ty)
+        end
     end
+    if restore.t >= RESTORE_SECONDS then restore = nil end
 end
 
 gear.on('frame', gear.guard('frame', function(dt)
     prune_t = prune_t + dt
     clock = clock + dt
+    if restore and W.can_change() and W.hero() then restore_extras(dt) end
     if alive_count > 0 and prune_t >= PRUNE_EVERY then prune_t = 0; prune() end   -- also at 1x: the status page counts what is alive
     if rate() <= 1 then
         if queue.left > 0 then queue:clear(); pending = {} end
@@ -237,9 +289,10 @@ gear.on('frame', gear.guard('frame', function(dt)
     if not hero then return end
     local list = heroes()
     local hx, hy, hlayer = hero:position()
-    if S.get('existing', true) then
+    local existing = S.get('existing', true)
+    if existing or next(resume) then       -- what a load still owes is made also with "Creatures already there" off
         scan_t = scan_t + dt
-        if scan_t >= SCAN_EVERY then scan_t = 0; scan() end
+        if scan_t >= SCAN_EVERY then scan_t = 0; scan(not existing) end
     end
     awaken_t = awaken_t + dt
     if awaken_t >= AWAKEN_EVERY then
@@ -261,6 +314,7 @@ gear.on('frame', gear.guard('frame', function(dt)
         end
         for _, job in ipairs(queue:drop_if(far)) do
             known[key(job.origin, job.type)] = nil
+            resume[key(job.origin, job.type)] = job.left      -- the rest of it, when the hero comes back
             pending[job.origin] = nil
             stats.gave_up = stats.gave_up + 1
         end
@@ -289,6 +343,8 @@ gear.on('frame', gear.guard('frame', function(dt)
                 alive[c.id] = one.type
                 alive_count = alive_count + 1
                 known[key(c.id, one.type)] = true
+                origin_of[c.id] = key(one.origin, one.type)
+                keep_out(c, c.id, one.type)
                 stats.made = stats.made + 1
             else
                 stats.failed = stats.failed + 1
@@ -318,7 +374,9 @@ gear.on('settings.changed', function(id) if id == 'rate' and rate() <= 1 then qu
 gear.on('spawn-rate.stats', function(answer)
     local ids = {}
     for id in pairs(alive) do ids[#ids + 1] = id end
-    answer({made = stats.made, refused = stats.refused, failed = stats.failed, gave_up = stats.gave_up, from_scan = stats.from_scan,
+    local out = 0
+    for id in pairs(alive) do if temporary[id] then out = out + 1 end end
+    answer({temporary = out, made = stats.made, refused = stats.refused, failed = stats.failed, gave_up = stats.gave_up, from_scan = stats.from_scan,
             from_events = stats.from_events, ordered = stats.ordered, alive = alive_count, queued = queue.left, ids = ids})
 end)
 -- For the self test: sets the numbers without the Mods screen ({rate, max_extra, budget, existing}).

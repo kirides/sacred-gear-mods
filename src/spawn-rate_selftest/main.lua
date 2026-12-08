@@ -305,14 +305,28 @@ gear.task(function()
     -- a loaded game: the marks are written and read again, nothing is multiplied a second time
     local before = stats()
     gear.emit('spawn-rate.marks', 'write')
-    gear.emit('spawn-rate.marks', 'read')
-    gear.wait(5)
-    local after = stats()
-    check('reload: the extras are known again', after.alive == before.alive, ('%d -> %d'):format(before.alive, after.alive))
-    check('reload: nothing is multiplied a second time (only what was still owed is queued again)',
-          after.made == before.made and after.queued <= before.queued + 99 * (after.from_scan - before.from_scan) and after.alive == before.alive,
-          ('made %d -> %d, queued %d -> %d (%d creatures came into reach), alive %d -> %d'):format(before.made, after.made, before.queued, after.queued,
-              after.from_scan - before.from_scan, before.alive, after.alive))
+    if (before.temporary or 0) > 0 then
+        -- the savegame leaves the extras out: take them away as a load would, they are to be made again
+        check('reload: every extra is kept out of savegames', before.temporary == before.alive, ('%d of %d'):format(before.temporary, before.alive))
+        for _, id in ipairs(before.ids) do
+            local c = W.object(id)
+            if c and c:exists() then c:remove() end
+        end
+        gear.emit('spawn-rate.marks', 'read')
+        gear.wait(5)
+        local after = stats()
+        local was, is = before.alive + before.queued, after.alive + after.queued
+        check('reload: the extras are made again, and no more of them', is >= was * 0.9 and is <= was * 1.1 + 5, ('%d -> %d'):format(was, is))
+    else
+        gear.emit('spawn-rate.marks', 'read')
+        gear.wait(5)
+        local after = stats()
+        check('reload: the extras are known again', after.alive == before.alive, ('%d -> %d'):format(before.alive, after.alive))
+        check('reload: nothing is multiplied a second time (only what was still owed is queued again)',
+              after.made == before.made and after.queued <= before.queued + 99 * (after.from_scan - before.from_scan) and after.alive == before.alive,
+              ('made %d -> %d, queued %d -> %d (%d creatures came into reach), alive %d -> %d'):format(before.made, after.made, before.queued, after.queued,
+                  after.from_scan - before.from_scan, before.alive, after.alive))
+    end
     remove_extras()
     configure({rate = 1, existing = false})
     gear.wait(3)
