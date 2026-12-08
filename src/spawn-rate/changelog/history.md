@@ -1,3 +1,9 @@
+## v1.1.1 (2026-12-08)
+
+- Fixed: extra creatures are no longer written into savegames, where they piled up and made saves large. After a load, the ones that were still alive are made again next to their original. Needs Sacred Gear 0.29.0 or newer.
+- Fixed: the limit "Most extra creatures at once" started again from zero after every load.
+- Note: from a savegame that already holds extra creatures, only the ones the mod still knows as extras are left out of the next save; older ones stay as ordinary creatures.
+
 ## v1.1.0 (2026-11-30)
 
 - New: works in network games (LAN, open net) when every player has the mod: each computer multiplies the creatures it simulates, the extras go for the nearest player's hero, and they are made through Sacred Gear's creature packets so every computer has them.
