@@ -104,6 +104,9 @@
                 <div class="frow"><span class="muted lab">Looks like</span>
                     <button class="ibtn" id="look" title="Pick the look of any creature of the game: this hero keeps their class, stats and abilities, and takes that creature's body. A creature without the hero's attack or spell animations stands still for them"><span class="padkey a"></span><span class="icon icon-person"></span> {{ tac.look }}</button>
                     <button class="ibtn" id="lookreset" data-attrif-disabled="!tac.look_set" title="The hero's own look again"><span class="padkey a"></span><span class="icon icon-close"></span> Own</button></div>
+                <div class="frow" data-if="tac.skin_on"><span class="muted lab">Skin</span>
+                    <button class="ibtn" id="skin" title="Pick the texture of the body: the ones that fit the model come first, search finds any texture of the game"><span class="padkey a"></span><span class="icon icon-edit"></span> {{ tac.skin }}</button>
+                    <button class="ibtn" id="skinreset" data-attrif-disabled="!tac.skin_set" title="The automatic skin again (the model's own texture of the game)"><span class="padkey a"></span><span class="icon icon-close"></span> Auto</button></div>
                 <div class="frow"><span class="muted lab">Size</span>
                     <a id="sizeprev" class="arrow prev" data-class-off="tac.size_prev_off" title="Smaller"></a><span class="fleetext">{{ tac.size_text }}</span><a id="sizenext" class="arrow next" data-class-off="tac.size_next_off" title="Larger"></a>
                     <span class="muted small">how large the hero is drawn (looks only: reach, stats and hit boxes stay)</span></div>

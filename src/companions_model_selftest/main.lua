@@ -85,6 +85,22 @@ gear.task(function()
     A.screenshot('cmodel-4c-ogre')
     A.press(0x24) gear.wait(1.5) A.screenshot('cmodel-4d-ogre-clean')
     A.press(0x24) gear.wait(1.2)
+    -- the skin: the picker lists the textures that fit the ogre first; choose another one
+    for _ = 1, 3 do
+        local out = {}
+        gear.emit('companions.rect', out)
+        local r = out.rect and out.rect('#skin')
+        if r and r.w > 0 then break end
+        gear.wait(0.5)
+    end
+    A.screenshot('cmodel-4e-pre')
+    check('the Skin button opens the picker', click_element('#skin'))
+    gear.wait(1)
+    A.screenshot('cmodel-4e-skin-picker')
+    A.type('ogre_metal') gear.wait(0.5)
+    A.press(0x0D) gear.wait(2)
+    A.press(0x24) gear.wait(1.5) A.screenshot('cmodel-4e-skin')
+    A.press(0x24) gear.wait(1.2)
     -- the model is set again when the game or a load forgets it
     local ogre = comp:model()
     comp:set_model(nil)

@@ -175,7 +175,7 @@ end
 
 -- The tactics a hero file carries: kept next to the file (per mod, all savegames) when a hero is kept, given back when they are
 -- brought again, so a hero keeps their tactics from one session to the next.
-local TACTIC_KEYS = {'name', 'behaviour', 'style', 'abilities', 'order', 'flee', 'reposition', 'model', 'scale'}
+local TACTIC_KEYS = {'name', 'behaviour', 'style', 'abilities', 'order', 'flee', 'reposition', 'model', 'scale', 'skin'}
 local function tactics_copy(r)
     local t = {}
     for _, k in ipairs(TACTIC_KEYS) do
@@ -267,7 +267,7 @@ local function apply_models()
             -- model's own texture of the game's Texture.pak (named like the model file) is set as well. A body with no such texture keeps its own.
             local skin = ''
             if want and r.model and c.set_texture and gear.ui and gear.ui.texture_image then
-                local name = tostring(r.model):gsub('%.%w+$', ''):upper() .. '.TGA'
+                local name = r.skin and tostring(r.skin):upper() or (tostring(r.model):gsub('%.%w+$', ''):upper() .. '.TGA')
                 if gear.ui.texture_image(name) then skin = name end
             end
             if (skinned[c.id] or '') ~= skin or (skin ~= '' and (c:model() or nil) ~= want) then
@@ -289,6 +289,52 @@ end
 local function set_model_of(c, internal)
     local r = record(c.id)
     r.model = internal
+    store:changed()
+    apply_models()
+end
+
+-- The skin of the model (the Tactics page): any texture of the game's Texture.pak, the ones most likely for the model first (named like its
+-- file, then starting or containing that name, then sharing its first word), the rest alphabetical. nil is automatic (see apply_models).
+local function skin_label(c)
+    local r = record(c.id)
+    if not (r.model and gear.data.object_types:resolve(r.model)) then return nil end
+    return r.skin or 'Automatic'
+end
+
+local function skin_order(model)
+    local base = tostring(model or ''):gsub('%.%w+$', ''):upper()
+    local first = base:match('^[^_%d]+') or base
+    local ranked = {}
+    for _, name in ipairs(gear.ui.texture_names()) do
+        local stem = name:gsub('%.%w+$', '')
+        local rank = 3
+        if stem == base then rank = 0
+        elseif base ~= '' and (stem:sub(1, #base) == base or stem:find(base, 1, true)) then rank = 1
+        elseif #first >= 3 and stem:sub(1, #first) == first then rank = 2 end
+        ranked[#ranked + 1] = {name = name, rank = rank}
+    end
+    table.sort(ranked, function(a, b)
+        if a.rank ~= b.rank then return a.rank < b.rank end
+        return a.name < b.name
+    end)
+    local list = {}
+    for i, e in ipairs(ranked) do list[i] = {name = e.name, rank = e.rank} end
+    return list
+end
+
+local function pick_skin(c)
+    if not gear.lookup or not gear.ui.texture_names then return toast('This needs a newer Sacred Gear (texture list)') end
+    local r = record(c.id)
+    if not r.model then return toast('Pick a look first') end
+    gear.lookup.register('model_texture', {label = 'Textures', things = function() return skin_order(r.model) end,
+        detail = function(t) return t.rank <= 1 and 'fits the model' or nil end})
+    gear.lookup.open('model_texture', {title = 'Skin of ' .. name_of(c), done = function(_, thing)
+        if thing and thing.name then record(c.id).skin = thing.name; store:changed(); apply_models() end
+    end})
+end
+
+local function clear_skin(c)
+    record(c.id).skin = nil
     store:changed()
     apply_models()
 end
@@ -346,7 +392,7 @@ local function recruit(class)
     r.fallen = nil
     r.behaviour = nil
     r.abilities = {}
-    r.kept, r.order, r.flee, r.reposition, r.style, r.model, r.scale = nil, nil, nil, nil, nil, nil, nil
+    r.kept, r.order, r.flee, r.reposition, r.style, r.model, r.scale, r.skin = nil, nil, nil, nil, nil, nil, nil, nil
     r.name = default_name(c)
     store:changed()
     c:set_name(r.name)
@@ -392,7 +438,7 @@ local function bring(f)
     r.fallen = nil
     r.purse = nil
     r.abilities = {}
-    r.kept, r.order, r.flee, r.reposition, r.style, r.model, r.scale = nil, nil, nil, nil, nil, nil, nil
+    r.kept, r.order, r.flee, r.reposition, r.style, r.model, r.scale, r.skin = nil, nil, nil, nil, nil, nil, nil, nil
     local file_name = clean_name(f.name)
     r.name = (file_name ~= '' and file_name ~= 'Anonymous') and clean_name(file_name:sub(1, 30)) or default_name(c)
     local kept = prefs.data.kept and prefs.data.kept[f.file]
@@ -765,7 +811,7 @@ apply_share()
 local window = require('window').new({
     play = play, recruit = recruit, dismiss = dismiss, keep = keep, bring = bring, bring_all = bring_all, keep_hero = keep_hero,
     keep_all = keep_all, move_to_me = move_to_me, move_all_to_me = move_all_to_me, name_of = name_of, record = record,
-    apply_models = apply_models, pick_model = pick_model, model_label = model_label, clear_model = function(c) set_model_of(c, nil) end,
+    apply_models = apply_models, pick_skin = pick_skin, skin_label = skin_label, clear_skin = clear_skin, pick_model = pick_model, model_label = model_label, clear_model = function(c) set_model_of(c, nil) end,
     may_be_in_party = may_be_in_party, purse_of = purse_of, give_gold = give_gold, take_gold = take_gold, separate = separate,
     setting = setting, store = store, prefs = prefs, files = files, refresh_files = refresh_files,
     NAMES = NAMES, CLASS_LABEL = CLASS_LABEL,

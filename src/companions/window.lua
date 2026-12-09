@@ -213,7 +213,7 @@ function M.new(env)
 
     local function tactics_model(m, c)
         local r = record(c.id)
-        local t = {look = env.model_label(c) or 'Its own', look_set = env.model_label(c) ~= nil,
+        local t = {look = env.model_label(c) or 'Its own', look_set = env.model_label(c) ~= nil, skin = env.skin_label(c) or '', skin_set = record(c.id).skin ~= nil, skin_on = env.skin_label(c) ~= nil,
             title = 'Tactics of ' .. name_of(c), style = STYLE_LABEL[r.style or 'balanced'], style_tip = STYLE_TIP, none = false, abilities = {},
             repos = r.reposition == true}
         local size_at = 6
@@ -359,7 +359,7 @@ function M.new(env)
             picked = '', keep_label = '', can_bring_all = false, merc_label = '', merc_count = '', purses_on = false, amount_label = '', purses = {},
             dd = open_filter, dd_classes = {}, dd_files = {}, dd_mercs = {}, dd_amounts = {}, dd_styles = {},
             pop = {open = false, left = '0dp', top = '0dp', width = '150dp', options = {{id = '', label = '', on = false}}},
-            tac_on = false, tac = {size_text = '100%', size_prev_off = false, size_next_off = false, title = '', look = '', look_set = false, style = '', style_tip = '', none = false, abilities = {}, flee_text = '', flee_prev_off = true, flee_next_off = false, repos = false}}
+            tac_on = false, tac = {size_text = '100%', size_prev_off = false, size_next_off = false, title = '', look = '', look_set = false, skin = '', skin_set = false, skin_on = false, style = '', style_tip = '', none = false, abilities = {}, flee_text = '', flee_prev_off = true, flee_next_off = false, repos = false}}
         by_id = {}
         portraits_model(m)
         window_model(m)
@@ -551,6 +551,16 @@ function M.new(env)
             local c
             for _, h in ipairs(party.heroes()) do if h.id == win.tactics then c = h end end
             if c then env.pick_model(c) end
+        end)
+        on('#skin', function()
+            local c
+            for _, h in ipairs(party.heroes()) do if h.id == win.tactics then c = h end end
+            if c then env.pick_skin(c) end
+        end)
+        on('#skinreset', function()
+            local c
+            for _, h in ipairs(party.heroes()) do if h.id == win.tactics then c = h end end
+            if c then env.clear_skin(c) end
         end)
         on('#lookreset', function()
             local c
