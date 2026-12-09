@@ -244,6 +244,7 @@ end
 
 -- A model of its own (the party window's Tactics page): kept as the model's internal name (the same in every savegame), shown by
 -- creature:set_model. The game forgets it on every load and whenever a hero is made again, so it is set again whenever it differs.
+local skinned = {}    -- hero id -> the texture name set with the model ('' none)
 local scaled = {}     -- hero id -> the scale last set (the game forgets scales with the savegame: cleared on session.start)
 local function apply_models()
     local types = gear.data.object_types
@@ -261,6 +262,19 @@ local function apply_models()
             if (c:model() or nil) ~= want then
                 local ok, err = c:set_model(want)
                 if not ok then note('model of ' .. tostring(c.id) .. ': ' .. tostring(err)) end
+            end
+            -- Some bodies (ogres, the fire troll) get their skin from the object the game made for them and draw untextured on a hero: the
+            -- model's own texture of the game's Texture.pak (named like the model file) is set as well. A body with no such texture keeps its own.
+            local skin = ''
+            if want and r.model and c.set_texture and gear.ui and gear.ui.texture_image then
+                local name = tostring(r.model):gsub('%.%w+$', ''):upper() .. '.TGA'
+                if gear.ui.texture_image(name) then skin = name end
+            end
+            if (skinned[c.id] or '') ~= skin or (skin ~= '' and (c:model() or nil) ~= want) then
+                skinned[c.id] = skin
+                local ok, err
+                if skin == '' then ok, err = c:set_texture(nil) else ok, err = c:set_texture(gear.ui.texture_image(skin)) end
+                if not ok then note('skin of ' .. tostring(c.id) .. ': ' .. tostring(err)) end
             end
         end
     end
@@ -731,6 +745,7 @@ end))
 gear.on('session.start', guard('session', function()
     next_think, next_names = {}, 0
     scaled = {}
+    skinned = {}
     files.loaded = false
     ai.reset()
     apply_share()
