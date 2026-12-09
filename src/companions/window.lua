@@ -180,6 +180,7 @@ function M.new(env)
     end
 
     -- The abilities of a hero for the tactics list: the ones the AI uses, in their priority (the top one first), then the others.
+    local SIZE_STEPS = {50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 175, 200, 250, 300}
     local FLEE_STEPS = {5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60}
     local function ability_entries(c)
         local r = record(c.id)
@@ -215,6 +216,9 @@ function M.new(env)
         local t = {look = env.model_label(c) or 'Its own', look_set = env.model_label(c) ~= nil,
             title = 'Tactics of ' .. name_of(c), style = STYLE_LABEL[r.style or 'balanced'], style_tip = STYLE_TIP, none = false, abilities = {},
             repos = r.reposition == true}
+        local size_at = 6
+        for i, v in ipairs(SIZE_STEPS) do if r.scale and math.abs(r.scale * 100 - v) < 1 then size_at = i end end
+        t.size_text, t.size_prev_off, t.size_next_off = ('%d%%'):format(SIZE_STEPS[size_at]), size_at == 1, size_at == #SIZE_STEPS
         local flee_at = flee_index(r)
         t.flee_text = flee_at == 0 and 'Never' or ('Below %d%% health'):format(FLEE_STEPS[flee_at])
         t.flee_prev_off, t.flee_next_off = flee_at == 0, flee_at == #FLEE_STEPS
@@ -355,7 +359,7 @@ function M.new(env)
             picked = '', keep_label = '', can_bring_all = false, merc_label = '', merc_count = '', purses_on = false, amount_label = '', purses = {},
             dd = open_filter, dd_classes = {}, dd_files = {}, dd_mercs = {}, dd_amounts = {}, dd_styles = {},
             pop = {open = false, left = '0dp', top = '0dp', width = '150dp', options = {{id = '', label = '', on = false}}},
-            tac_on = false, tac = {title = '', look = '', look_set = false, style = '', style_tip = '', none = false, abilities = {}, flee_text = '', flee_prev_off = true, flee_next_off = false, repos = false}}
+            tac_on = false, tac = {size_text = '100%', size_prev_off = false, size_next_off = false, title = '', look = '', look_set = false, style = '', style_tip = '', none = false, abilities = {}, flee_text = '', flee_prev_off = true, flee_next_off = false, repos = false}}
         by_id = {}
         portraits_model(m)
         window_model(m)
@@ -505,6 +509,18 @@ function M.new(env)
             r.flee = at > 0 and FLEE_STEPS[at] / 100 or nil
             store:changed()
         end
+        local function size_step(by)
+            local c = tac_hero(); if not c then return end
+            local r = record(c.id)
+            local at = 6
+            for i, v in ipairs(SIZE_STEPS) do if r.scale and math.abs(r.scale * 100 - v) < 1 then at = i end end
+            at = math.max(1, math.min(#SIZE_STEPS, at + by))
+            r.scale = SIZE_STEPS[at] ~= 100 and SIZE_STEPS[at] / 100 or nil
+            store:changed()
+            if env.apply_models then env.apply_models() end
+        end
+        on('#sizeprev', function() size_step(-1) end)
+        on('#sizenext', function() size_step(1) end)
         on('#fleeprev', function() flee_step(-1) end)
         on('#fleenext', function() flee_step(1) end)
         on('#repos', function()

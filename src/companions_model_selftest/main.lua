@@ -70,6 +70,12 @@ gear.task(function()
     gear.wait(2.5)
     A.screenshot('cmodel-4-chosen')
     check('model type stays a hero', comp:type() >= 1 and comp:type() <= 9, comp:type())
+    -- the size: four steps up (140%), a screenshot, back to 100%
+    for _ = 1, 4 do check('Size larger', click_element('#sizenext')) end
+    gear.wait(1.5)
+    A.screenshot('cmodel-4b-large')
+    for _ = 1, 4 do click_element('#sizeprev') end
+    gear.wait(1)
     -- the model is set again when the game or a load forgets it
     comp:set_model(nil)
     gear.wait(3)

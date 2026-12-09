@@ -175,7 +175,7 @@ end
 
 -- The tactics a hero file carries: kept next to the file (per mod, all savegames) when a hero is kept, given back when they are
 -- brought again, so a hero keeps their tactics from one session to the next.
-local TACTIC_KEYS = {'name', 'behaviour', 'style', 'abilities', 'order', 'flee', 'reposition', 'model'}
+local TACTIC_KEYS = {'name', 'behaviour', 'style', 'abilities', 'order', 'flee', 'reposition', 'model', 'scale'}
 local function tactics_copy(r)
     local t = {}
     for _, k in ipairs(TACTIC_KEYS) do
@@ -244,9 +244,16 @@ end
 
 -- A model of its own (the party window's Tactics page): kept as the model's internal name (the same in every savegame), shown by
 -- creature:set_model. The game forgets it on every load and whenever a hero is made again, so it is set again whenever it differs.
+local scaled = {}     -- hero id -> the scale last set (the game forgets scales with the savegame: cleared on session.start)
 local function apply_models()
     local types = gear.data.object_types
     for _, c in ipairs(party.heroes()) do
+        local r0 = record(c.id)
+        local scale = r0.scale or 1
+        if c.set_pet and (scaled[c.id] or 1) ~= scale then
+            local ok = c:set_pet({scale = scale})
+            if ok then scaled[c.id] = scale end
+        end
         if c.set_model then
             local r = record(c.id)
             local want = r.model and types:resolve(r.model) or nil
@@ -325,7 +332,7 @@ local function recruit(class)
     r.fallen = nil
     r.behaviour = nil
     r.abilities = {}
-    r.kept, r.order, r.flee, r.reposition, r.style, r.model = nil, nil, nil, nil, nil, nil
+    r.kept, r.order, r.flee, r.reposition, r.style, r.model, r.scale = nil, nil, nil, nil, nil, nil, nil
     r.name = default_name(c)
     store:changed()
     c:set_name(r.name)
@@ -371,7 +378,7 @@ local function bring(f)
     r.fallen = nil
     r.purse = nil
     r.abilities = {}
-    r.kept, r.order, r.flee, r.reposition, r.style, r.model = nil, nil, nil, nil, nil, nil
+    r.kept, r.order, r.flee, r.reposition, r.style, r.model, r.scale = nil, nil, nil, nil, nil, nil, nil
     local file_name = clean_name(f.name)
     r.name = (file_name ~= '' and file_name ~= 'Anonymous') and clean_name(file_name:sub(1, 30)) or default_name(c)
     local kept = prefs.data.kept and prefs.data.kept[f.file]
@@ -723,6 +730,7 @@ end))
 
 gear.on('session.start', guard('session', function()
     next_think, next_names = {}, 0
+    scaled = {}
     files.loaded = false
     ai.reset()
     apply_share()
@@ -742,7 +750,7 @@ apply_share()
 local window = require('window').new({
     play = play, recruit = recruit, dismiss = dismiss, keep = keep, bring = bring, bring_all = bring_all, keep_hero = keep_hero,
     keep_all = keep_all, move_to_me = move_to_me, move_all_to_me = move_all_to_me, name_of = name_of, record = record,
-    pick_model = pick_model, model_label = model_label, clear_model = function(c) set_model_of(c, nil) end,
+    apply_models = apply_models, pick_model = pick_model, model_label = model_label, clear_model = function(c) set_model_of(c, nil) end,
     may_be_in_party = may_be_in_party, purse_of = purse_of, give_gold = give_gold, take_gold = take_gold, separate = separate,
     setting = setting, store = store, prefs = prefs, files = files, refresh_files = refresh_files,
     NAMES = NAMES, CLASS_LABEL = CLASS_LABEL,
