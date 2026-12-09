@@ -175,7 +175,7 @@ end
 
 -- The tactics a hero file carries: kept next to the file (per mod, all savegames) when a hero is kept, given back when they are
 -- brought again, so a hero keeps their tactics from one session to the next.
-local TACTIC_KEYS = {'name', 'behaviour', 'style', 'abilities', 'order', 'flee', 'reposition'}
+local TACTIC_KEYS = {'name', 'behaviour', 'style', 'abilities', 'order', 'flee', 'reposition', 'model'}
 local function tactics_copy(r)
     local t = {}
     for _, k in ipairs(TACTIC_KEYS) do
@@ -242,6 +242,45 @@ local function apply_names()
     end
 end
 
+-- A model of its own (the party window's Tactics page): kept as the model's internal name (the same in every savegame), shown by
+-- creature:set_model. The game forgets it on every load and whenever a hero is made again, so it is set again whenever it differs.
+local function apply_models()
+    local types = gear.data.object_types
+    for _, c in ipairs(party.heroes()) do
+        if c.set_model then
+            local r = record(c.id)
+            local want = r.model and types:resolve(r.model) or nil
+            if want == nil and r.model then r.model = nil; store:changed() end   -- a type this game does not have
+            if (c:model() or nil) ~= want then
+                local ok, err = c:set_model(want)
+                if not ok then note('model of ' .. tostring(c.id) .. ': ' .. tostring(err)) end
+            end
+        end
+    end
+end
+
+local function model_label(c)
+    local r = record(c.id)
+    local id = r.model and gear.data.object_types:resolve(r.model)
+    return id and gear.data.object_types:label(id) or nil
+end
+
+local function set_model_of(c, internal)
+    local r = record(c.id)
+    r.model = internal
+    store:changed()
+    apply_models()
+end
+
+-- The picker of the game's creature types: the hero looks like the one chosen (their stats, class and abilities stay).
+local function pick_model(c)
+    if not gear.lookup or not c.set_model then return toast('This needs a newer Sacred Gear (creature models)') end
+    gear.lookup.open('creature_type', {
+        title = 'Looks of ' .. name_of(c),
+        done = function(_, thing) if thing and thing.internal then set_model_of(c, thing.internal) end end,
+    })
+end
+
 ---------------------------------------------------------------------------------------------------------------
 -- Switching
 ---------------------------------------------------------------------------------------------------------------
@@ -286,7 +325,7 @@ local function recruit(class)
     r.fallen = nil
     r.behaviour = nil
     r.abilities = {}
-    r.kept, r.order, r.flee, r.reposition, r.style = nil, nil, nil, nil, nil
+    r.kept, r.order, r.flee, r.reposition, r.style, r.model = nil, nil, nil, nil, nil, nil
     r.name = default_name(c)
     store:changed()
     c:set_name(r.name)
@@ -332,7 +371,7 @@ local function bring(f)
     r.fallen = nil
     r.purse = nil
     r.abilities = {}
-    r.kept, r.order, r.flee, r.reposition, r.style = nil, nil, nil, nil, nil
+    r.kept, r.order, r.flee, r.reposition, r.style, r.model = nil, nil, nil, nil, nil, nil
     local file_name = clean_name(f.name)
     r.name = (file_name ~= '' and file_name ~= 'Anonymous') and clean_name(file_name:sub(1, 30)) or default_name(c)
     local kept = prefs.data.kept and prefs.data.kept[f.file]
@@ -608,6 +647,10 @@ gear.on('frame', guard('frame', function(dt)
         next_think.sun = clock + 1
         ai.remove_sun_copies(heroes)
     end
+    if clock >= (next_think.models or 0) then
+        next_think.models = clock + 2
+        apply_models()
+    end
     if #heroes < 2 and #ai.mercenaries() == 0 then return end
     if clock >= next_names then
         next_names = clock + 2
@@ -699,6 +742,7 @@ apply_share()
 local window = require('window').new({
     play = play, recruit = recruit, dismiss = dismiss, keep = keep, bring = bring, bring_all = bring_all, keep_hero = keep_hero,
     keep_all = keep_all, move_to_me = move_to_me, move_all_to_me = move_all_to_me, name_of = name_of, record = record,
+    pick_model = pick_model, model_label = model_label, clear_model = function(c) set_model_of(c, nil) end,
     may_be_in_party = may_be_in_party, purse_of = purse_of, give_gold = give_gold, take_gold = take_gold, separate = separate,
     setting = setting, store = store, prefs = prefs, files = files, refresh_files = refresh_files,
     NAMES = NAMES, CLASS_LABEL = CLASS_LABEL,

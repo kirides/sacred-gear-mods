@@ -80,6 +80,8 @@ Other shape changes (Ritterform ...), teleports and tricks are left to you.
 Experience: what one party hero earns from kills and quests also goes to the others nearby (setting). If the hero you
 play falls, you play a living companion (setting).
 
+**Looks like** (*Tactics* on a hero's row, needs a Sacred Gear with `creature:set_model`): pick the look of any creature of the game, an Ice Elf for example, from the game's list of creatures. The hero keeps their class, stats, equipment and abilities; they take that creature's body and animations. *Own* gives the hero's own look back. The look is kept with the savegame and with a hero kept for other savegames, and works for the hero you play too. They walk, stand, fight and use combat arts with the creature's body. Not every creature has an animation for everything a hero does (a spell, a combat art, dying): which ones play has been checked for the Ice Elf only. What the hero wears or wields is not shown on a creature's body unless the body has a place for it; the hero still has and uses it.
+
 **Hardcore companions** (setting, off by default): a companion who falls is gone for good, with what they carry. This
 belongs to the savegame: a savegame written before the fall still has them, one written after it does not.
 
