@@ -1,3 +1,10 @@
+## v0.8.0 (2026-12-09)
+
+- New: *Looks like* on the Tactics page: a hero takes the body of any creature of the game (an Ice Elf, an Orc, an Ogre, a Troll ...), picked in a search list of the creature types. Their class, stats, abilities, attacks and hit box stay. The look is kept with the savegame and the hero files.
+- New: *Skin* picks any texture of the game for that body in a search list, the textures that fit the model first. Ogres and the Fire Troll get their own texture automatically (*Auto* goes back to it).
+- New: *Size* draws a hero smaller or larger, 50 to 300 % (looks only: reach, stats and hit box stay).
+- The looks need Sacred Gear 0.30.0; with an older version the buttons say so.
+
 ## v0.7.2 (2026-12-04)
 
 - Fixed: heroes could end up losing health for good, like a Vampiress in daylight. Sharing War Cry (or a buff) could copy the Vampiress's daylight damage to the others.
