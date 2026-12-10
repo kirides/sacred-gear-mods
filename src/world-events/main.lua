@@ -299,14 +299,23 @@ gear.on('world-events.regions', function(out)
     end
 end)
 
+-- The pills' data is gathered ten times a second, not every frame: it shows whole seconds and kill counts.
+local STACK_EVERY = 0.1
+local stack = {at = -1e9}
+
 gear.on('draw', function(state)
     if state.mode ~= 'game' or state.exclusive then return end
     local editing = ui.edit_mode()
     pcall(region_frame)
-    local views = model:views(gear.time(), {area = S.get('area'), results = S.get('results'), preview = editing})
-    local rviews = region_views
-    if editing and #rviews == 0 and S.get('region_pill') ~= false then rviews = {regions.view(regions.sample(gear.data and gear.data.regions))} end
-    local stacked, more = regions.stack(views, rviews, draw.MAX_PILLS)
+    local now = gear.time()
+    if editing or editing ~= stack.editing or now - stack.at >= STACK_EVERY then
+        stack.at, stack.editing = now, editing
+        local views = model:views(now, {area = S.get('area'), results = S.get('results'), preview = editing})
+        local rviews = region_views
+        if editing and #rviews == 0 and S.get('region_pill') ~= false then rviews = {regions.view(regions.sample(gear.data and gear.data.regions))} end
+        stack.views, stack.more = regions.stack(views, rviews, draw.MAX_PILLS)
+    end
+    local stacked, more = stack.views, stack.more
     if #stacked == 0 then return end
     if not editing and S.get('visibility') == 'alt' and not state.show_text then return end
     pill_flags.pulse_until, pill_flags.pinned = pulse_until, pinned

@@ -205,6 +205,12 @@ function M.new(env)
     end
 
     local function draw()
+        -- closed: nothing is built or drawn (the frame after closing still lets the on-screen keyboard go)
+        if not shown then
+            if kb then kb:close(); kb:draw() end
+            pop_rect = nil
+            return
+        end
         if not doc then load_doc() end
         if not doc then return end
         local now = gear.time()
@@ -215,12 +221,9 @@ function M.new(env)
                 if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
             end
         end
-        if shown then doc:draw({layer = 'hud'}) end
-        if kb then
-            if not shown then kb:close() end
-            kb:draw()
-        end
-        local pe = shown and last.pop and last.pop.open and doc:query('#beasts-pop')
+        doc:draw({layer = 'hud'})
+        if kb then kb:draw() end
+        local pe = last.pop and last.pop.open and doc:query('#beasts-pop')
         pop_rect = pe and pe:exists() and pe:rect() or nil
     end
 

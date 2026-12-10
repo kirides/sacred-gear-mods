@@ -148,7 +148,13 @@ local function learn(c)
     end
 end
 
+-- Ten times a second is plenty to follow a walking hero from sector to sector.
+local FOLLOW_EVERY = 0.1
+local followed_at = -1e9
+
 gear.on('frame', function()
+    if gear.time() - followed_at < FOLLOW_EVERY then return end
+    followed_at = gear.time()
     local hero = gear.world.hero()
     local x, y, layer
     if hero then x, y, layer = hero:position() end

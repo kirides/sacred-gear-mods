@@ -1,3 +1,7 @@
+## v0.5.2 (2026-12-10)
+
+- Improved: the closed beastmaster window costs no frame time.
+
 ## v0.5.1 (2026-12-04)
 
 - Fixed: your animals receive the buffs Companions 0.7.2 shares: allies get all of a buff, pets its speed bonus.

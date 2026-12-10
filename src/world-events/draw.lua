@@ -88,7 +88,7 @@ local function show(slot, path, model)
         slot.doc:on('.pill', 'mouseout', function() slot.hover = nil end)
         slot.doc:on('.boss', 'mouseover', function(e) slot.hover = tostring(e.current) end)
         slot.doc:on('.boss', 'mouseout', function() slot.hover = nil end)
-    else
+    elseif model then
         for k, v in pairs(model) do
             if not same(v, slot.last[k]) then slot.doc.model[k] = v; slot.last[k] = v end
         end
@@ -131,8 +131,13 @@ end
 -- All the pills in ONE movable panel, one below the other: the events first (least time left first), then the region boss pill, at most
 -- D.MAX_PILLS and a line "+N more". The layout editor moves and sizes the panel; its height is made from the pills.
 function D.stack(views, more, state, flags)
-    local m = {bar_on = true, pills = {}, more = more > 0 and ('+' .. more .. ' more') or ''}
-    for i, v in ipairs(views) do m.pills[i] = pill_model(v, i, flags) end
+    -- the model is made anew for new views (the caller keeps one list for a tenth of a second) and while a pill glows
+    local m
+    if bar.views ~= views or gear.time() < flags.pulse_until + 0.1 then
+        bar.views = views
+        m = {bar_on = true, pills = {}, more = more > 0 and ('+' .. more .. ' more') or ''}
+        for i, v in ipairs(views) do m.pills[i] = pill_model(v, i, flags) end
+    end
     local doc = show(bar, 'ui/events.rml', m)
     if not doc then return end
     state.tip_drawn = false
