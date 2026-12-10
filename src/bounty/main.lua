@@ -29,6 +29,7 @@ local quests = require('questsmain')     -- daily and weekly quests (own panel, 
 
 local channel = net and net.channel('bounty:state')
 local board = nil          -- the last payload (the server's, or the local board's)
+local stale = true         -- the board or the panel changed: the next frame rebuilds the document's model
 local received = 0         -- gear.time() when it arrived
 local asked = -1e9
 local is_local          -- defined below: whether this is the single player board
@@ -40,7 +41,7 @@ if gear.events then for _, e in ipairs(hooks.EVENTS) do gear.events.declare(e[1]
 
 local function set_board(new, source)
     local old = board
-    board, received = new, gear.time()
+    board, received, stale = new, gear.time(), true
     hooks.diff(old, new, gear.emit, {source = source, claim_on_done = source == 'server'})
 end
 
@@ -324,12 +325,22 @@ local function load_doc()
     doc:on('#open-editor2', 'click', gear.guard('editor', function() editor.open() end))
 end
 
+-- The model changes with the board and the panel (stale) and with the seconds of the time left; a frame in between only draws it.
+local REBUILD = 0.25
+local built, built_open, built_board = 0, false, nil
+
+gear.on('settings.changed', function() stale = true end)
+
 gear.on('draw', function(state)
     if not state or state.mode ~= 'game' or state.exclusive then return end
     if not doc then load_doc() end
     if doc then
-        for k, v in pairs(snapshot()) do
-            if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+        local now = gear.time()
+        if stale or board_open ~= built_open or board ~= built_board or now - built >= REBUILD or ui.edit_mode() then
+            built, stale, built_open, built_board = now, false, board_open, board
+            for k, v in pairs(snapshot()) do
+                if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+            end
         end
         doc:draw({layer = 'hud'})
     end

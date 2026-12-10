@@ -380,12 +380,23 @@ local function load_doc()
     doc:on('#quest-claim', 'click', gear.guard('claim', function() pay_pending() end))
 end
 
+-- The model changes with the window's opening, the settings and the quests' progress and clock: four rebuilds a second are enough,
+-- a frame in between only draws the document.
+local REBUILD = 0.25
+local built, built_open = 0, false
+
+gear.on('settings.changed', function() built = 0 end)
+
 gear.on('draw', function(state)
     if not state or state.mode ~= 'game' or state.exclusive then return end
     if not doc then load_doc() end
     if not doc then return end
-    for k, v in pairs(snapshot()) do
-        if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+    local now = gear.time()
+    if quests_open ~= built_open or now - built >= REBUILD or ui.edit_mode() then
+        built, built_open = now, quests_open
+        for k, v in pairs(snapshot()) do
+            if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+        end
     end
     doc:draw({layer = 'hud'})
 end)

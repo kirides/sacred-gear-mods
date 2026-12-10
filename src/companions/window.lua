@@ -68,6 +68,10 @@ function M.new(env)
     local shown = false
     local doc
     local last = {}
+    -- The model is rebuilt 10 times a second (the pace of the game's own world: life, experience, mercenaries) and in the frame after
+    -- a click or a key; every other frame only draws the document as it is.
+    local REBUILD = 0.1
+    local built = 0
     local by_id = {}          -- element id -> hero / ability, for the click handlers
     local open_filter = ''
     local pop_rect            -- the open list's box last frame (its height decides whether it opens above its button)
@@ -401,7 +405,10 @@ function M.new(env)
         local err
         doc, err = ui.rml.load('ui/party.rml', {dp = true, model = m})
         if not doc then gear.log('companions: ui/party.rml failed: ' .. tostring(err)) return end
-        local function on(sel, fn) doc:on(sel, 'click', gear.guard('click ' .. sel, fn)) end
+        local function on(sel, fn)
+            local guarded = gear.guard('click ' .. sel, fn)
+            doc:on(sel, 'click', function(e) built = 0; return guarded(e) end)
+        end
         local function target(e) return by_id[tostring(e.current)] end
         on('.pt', function(e) local c = target(e); if c and not c:is_dead() then play(c) end end)
         on('[id^=play]', function(e) local c = target(e); if c and c ~= leader_of() and not c:is_dead() then play(c) end end)
@@ -580,17 +587,24 @@ function M.new(env)
     local function draw()
         if not doc then load_doc() end
         if not doc then return end
-        local m = snapshot()
-        for k, v in pairs(m) do
-            if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+        local now, m = gear.time(), nil
+        if now - built >= REBUILD or ui.edit_mode() then
+            built, m = now, snapshot()
+            for k, v in pairs(m) do
+                if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+            end
         end
         doc:draw({layer = 'hud'})
-        local e = m.pop.open and doc:query('#party-pop')
-        pop_rect = e and e:exists() and e:rect() or nil
+        if m then
+            local e = m.pop.open and doc:query('#party-pop')
+            pop_rect = e and e:exists() and e:rect() or nil
+        end
     end
 
+    gear.on('settings.changed', function() built = 0 end)
+
     return {draw = draw,
-        open = function(on) shown = on ~= false end, toggle = function() shown = not shown end,
+        open = function(on) shown, built = on ~= false, 0 end, toggle = function() shown, built = not shown, 0 end,
         rect = function(sel) local e = doc and doc:query(sel); return e and e:rect() or nil end}
 end
 

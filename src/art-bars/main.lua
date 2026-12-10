@@ -55,6 +55,7 @@ local function set_slot(h, bar, slot, id)
     if not b then b = {}; r.bars[tostring(bar)] = b end
     b[tostring(slot)] = id
     store:changed()
+    state.stale = true
 end
 
 ---------------------------------------------------------------------------------------------------------------
@@ -128,6 +129,17 @@ local function bar_count() return setting('paging', false) and 1 or setting('bar
 -- ui/bars.rml (the game theme): up to three bars and the picker window; one model rebuilt every frame, only what changed is written.
 local doc
 local last = {}
+-- The model is rebuilt 10 times a second (the pace of the game's own world: cooldowns, learned arts) and in the frame after the
+-- player changed something here; every other frame only draws the document as it is.
+local REBUILD = 0.1
+local built, seen = 0, {}
+
+local function changed()
+    local p = state.picking
+    local c = seen.edit ~= state.edit or seen.page ~= state.page or seen.picker ~= state.picker or seen.picking ~= p
+    if c then seen.edit, seen.page, seen.picker, seen.picking = state.edit, state.page, state.picker, p end
+    return c
+end
 
 local function same(a, b)
     if type(a) ~= 'table' or type(b) ~= 'table' then return a == b end
@@ -272,11 +284,17 @@ gear.on('draw', guard('draw', function(s)
     if type(s) ~= 'table' or s.mode ~= 'game' or s.exclusive then return end
     if not doc then load_doc() end
     if not doc then return end
-    for k, v in pairs(snapshot()) do
-        if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+    local now = gear.time()
+    if changed() or state.stale or now - built >= REBUILD or ui.edit_mode() then
+        built, state.stale = now, false
+        for k, v in pairs(snapshot()) do
+            if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+        end
     end
     doc:draw({layer = 'hud'})
 end))
+
+gear.on('settings.changed', function() state.stale = true end)
 
 for bar = 1, 3 do
     for slot = 1, 12 do

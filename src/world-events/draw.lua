@@ -118,7 +118,9 @@ local function pill_model(view, i, flags)
     return {
         id = 'pill' .. i, bg = css(bg), alpha = '1',
         frac = view.frac or 0, ring_on = css(outer_on, fade), ring_off = css(region and COLOR.region_off or COLOR.ring_off, fade),
-        timed = view.kind == 'active', time_frac = view.time_frac or 0,
+        timed = view.kind == 'active',
+        -- 10 steps per dot of the ring: the exact fraction changes every frame, which made the document render anew every frame
+        time_frac = math.floor((view.time_frac or 0) * 580 + 0.5) / 580,
         time_on = css(view.late and COLOR.time_late or COLOR.time, fade), time_off = css(COLOR.time_off, fade),
         percent = tostring(view.percent or 0), title = tostring(view.title or ''), title_color = css(region and COLOR.region_title or COLOR.title, fade),
         area = (view.area and view.area ~= '') and ('\194\183 ' .. view.area) or '', line2 = tostring(view.line2 or ''),
