@@ -6,7 +6,7 @@ Changes what spells do, depending on **who casts them**: the hero you play, a co
 
 ## What you need
 
-Sacred Gear with `Creature:casting` (SacredBild from the build that added it) and the mod in your `mods` folder (see [Install](../Install.md)). Single player only.
+Sacred Gear 0.26.0 or newer and the mod in your `mods` folder (see [Install](../Install.md)). Single player only.
 
 ## How to use it
 
@@ -14,25 +14,38 @@ Open the Mods screen (**F11**), pick *Spell tuning*. Each caster has its own sec
 
 | Setting | What it does |
 |---|---|
-| Duration of root, stun, fear | How long the effect lasts on its victim: Pflanzenkäfig (root), Fleisch zu Stein (stun), Irritation, Bekehrung, Bannkreis der Angst, Höllenfurcht. 50 = half as long, 0 = no effect time (never below 1 second while above 0). |
-| Strength of attack, defence, speed changes | The attack, defence and speed numbers of every spell. |
+| Duration of root, stun, fear | How long the effect lasts on its victim: Pflanzenkäfig (root), Fleisch zu Stein (stun), Irritation, Bekehrung, Bannkreis der Angst, Höllenfurcht. 50 = half as long, 0 = no effect. |
+| Strength of attack, defence, speed changes | The attack, defence and speed numbers of every spell. For Höllenfurcht: how much it takes away. |
 | Damage | The damage numbers of every spell. |
 
-Example: *Spells cast by enemies* → Duration 40 %: a root of 20 seconds holds you for 8.
+One more setting protects your heroes (the one you play and your companions):
+
+| Setting | What it does |
+|---|---|
+| Pause after a root or stun on your heroes (s) | After an enemy's crowd control took hold of a hero, further ones do nothing to that hero until this many seconds after it ended. 0 (default) = off. The enemy still casts, and you still hear and see the spell. |
+
+Example: enemies keep rooting you → *Spells cast by enemies* → Duration 50 % (the root holds 1.5 s instead of 3) and *Pause* 10 s.
+
+## How long a root holds
+
+This is not the same for heroes and monsters:
+
+- **A monster's root** holds a hero for **3 seconds**, whatever the spell's record says. A root cast again while it holds starts those seconds anew, which is why a group of casters can keep you in place.
+- **A hero's root** holds a foe for the spell's duration: 14 + spell level seconds, at most 30. Because the game grows one plant per 5 seconds, a hero's root is never shortened below 5 seconds (a shorter one would do nothing); 0 % removes it.
 
 ## How it works and its limits
 
-The game keeps one record per spell for every caster. The mod looks about 20 times a second at the creatures around the hero (3500 units), sees which spell each has in flight, and writes that spell's numbers for the caster's role just before the effect reads them.
+The game keeps one record per spell for every caster. The mod looks about 20 times a second at the creatures around the hero (3500 units), sees which spell each has in flight, and writes that spell's numbers for the caster's role just before the effect reads them. The time a monster's crowd control holds a hero is changed on the effect itself, as the game puts it on the hero.
 
-What is proven in the game (self test): when the hero casts the root (Pflanzenkäfig) the record holds the numbers for *the hero you play*, when a companion casts it the record holds the numbers for *companions*, each with its own percentage. What is **not** solidly proven: that the shorter number shortens the root on the victim. In some runs a root on a foe lasted 1 s with parameter 0 set to 1 and 7 s with 7, but repeated runs with the self test gave erratic times (1 to 21 seconds at the same setting), so check it in a real fight.
+Checked in the game: a hero's and a companion's root on a foe at 100 % and 50 % (self test, 19 s and 10 s at spell level 5); a monster's root (dryad druid) on the hero at 100 %, 50 % and 30 % (3 s, 1.5 s, 0.9 s), at 0 %, and with a pause (one root, then none). **Not checked**: the other crowd control spells, casts by traps and neutral creatures, and strength and damage in a fight.
 
 - Two casters of **different roles** casting the same spell within a fraction of a second get the numbers of the one seen last.
 - A caster counts as an *enemy* if it is hostile to the hero you play, as a *trap* if its type name says so (trap, falle, spike, turret), otherwise *neutral*.
-- Duration works for the listed crowd control spells; whether the other spells measure their effect time in parameter 0 is not checked, so the mod leaves those alone. Strength and damage change the spell record's numbers as the game reads them: some spells use them differently, so try the numbers in a fight.
-- Not tested in game yet: casts by enemies, neutral creatures and traps. Spawned or teleported monsters stand still and never cast, so the test could only use the hero and a companion; `Creature:casting` does read a natural monster's casts (a dark elf NPC showed its arts).
+- A hero's strength and damage are exact for the spell's level. A monster's spell level cannot be read, so the base and the per-level part are scaled on their own; the per-level part is a whole number and stays at least 1, so small percentages take away less than they say for high-level monsters.
+- The monsters that freeze your combat art regeneration do not do it with a spell: no spell of the game's tables does that, so this mod does not change them.
 
 ## Development
 
-- **Files:** `src/spell-tuning/mod.lua` (manifest, settings), `core.lua` (roles, the percentages applied to a record, without the game) and `main.lua` (the polling, the record writes, restoring them on unload).
-- **Depends on:** `Creature:casting()` (the art or spell in flight, the creature word at +0x120) and `gear.data.abilities` (T2 spell records are writable).
-- **Test it:** `luajit tests/spell_tuning_test.lua` runs the logic outside the game. `src/spell-tuning_selftest` is the in-game test (`Sacred.exe -gear-auto -gear-load=10 -gear-mods=spell-tuning,spell-tuning_selftest`, in a copy of the game folder): the hero casts the root spell at 100 % and at 50 % and the root must last clearly shorter.
+- **Files:** `src/spell-tuning/mod.lua` (manifest, settings), `core.lua` (roles, the percentages applied to a record and to a held hero, without the game) and `main.lua` (the polling, the record writes, the effects on heroes, restoring the records on unload).
+- **Depends on:** `Creature:casting()` (the art or spell in flight, the creature word at +0x120; it stays set after the cast), `gear.data.abilities` (T2 spell records are writable), the `effect.start` event and `Creature:remove_effect`.
+- **Test it:** `luajit tests/spell_tuning_test.lua` runs the logic outside the game. `src/spell-tuning_selftest` is the in-game test (`Sacred.exe -gear-auto -gear-load=10 -gear-mods=spell-tuning,spell-tuning_selftest`, in a copy of the game folder): the hero and a companion cast the root at 100 % and 50 %, and the time the game gives the effect must follow. Monsters cast at random, so their side is not in the test.
