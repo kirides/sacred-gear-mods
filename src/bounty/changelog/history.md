@@ -1,3 +1,7 @@
+## v0.6.1 (2026-12-10)
+
+- Improved: the bounty board and the quests cost less frame time; they refresh when something changes and a few times a second, instead of in every frame.
+
 ## v0.6.0 (2026-11-30)
 
 - New: network games without a bounty server (the original game server, LAN, open net) get the mod's own board: your kills come from the engine's `kill` event, other players' kills never count for you. A game server with a bounty board still owns the board.

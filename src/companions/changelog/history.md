@@ -1,3 +1,7 @@
+## v0.8.1 (2026-12-10)
+
+- Improved: the portraits and the party window cost less frame time; they refresh 10 times a second and at once after a click, instead of in every frame.
+
 ## v0.8.0 (2026-12-09)
 
 - New: *Looks like* on the Tactics page: a hero takes the body of any creature of the game (an Ice Elf, an Orc, an Ogre, a Troll ...), picked in a search list of the creature types. Their class, stats, abilities, attacks and hit box stay. The look is kept with the savegame and the hero files.

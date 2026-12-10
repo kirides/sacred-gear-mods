@@ -1,3 +1,7 @@
+## v0.4.1 (2026-12-10)
+
+- Improved: the event pills cost less frame time while a timer is running.
+
 ## v0.4.0 (2026-11-30)
 
 - New: kills count in network games: your own kills come from the engine's `kill` event, other players' kills do not count for you.

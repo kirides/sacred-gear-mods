@@ -1,3 +1,7 @@
+## v0.2.6 (2026-12-10)
+
+- Improved: costs less frame time; the bars refresh 10 times a second and at once after a click or key, instead of in every frame.
+
 ## v0.2.5 (2026-11-25)
 
 - Fixed: the "+", "?", "C1" ... marks and the cool-down seconds in a slot sit in the middle of the slot again instead of a little too low; the key label stays at the bottom.
