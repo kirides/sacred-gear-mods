@@ -2,6 +2,8 @@
 local settings = {}
 local LABEL = {hero = 'the hero you play', companion = 'companions', enemy = 'enemies', neutral = 'neutral creatures', trap = 'traps'}
 local ROLES = {'hero', 'companion', 'enemy', 'neutral', 'trap'}
+settings[1] = {id = 'hero_pause', type = 'number', label = 'Pause after a root or stun on your heroes (s)', min = 0, max = 60, step = 1, default = 0,
+    section = 'Crowd control on your heroes', tooltip = "After an enemy's root, stun or fear took hold of one of your heroes, further ones have no effect on that hero until this many seconds after it ended (0: off, as the game is). The enemy still casts"}
 for i = 1, #ROLES do
     local role = ROLES[i]
     local sec = 'Spells cast by ' .. LABEL[role]
@@ -17,6 +19,6 @@ return {
     name = 'Spell tuning',
     version = '0.1.1',
     author = 'kirides',
-    description = 'Changes what spells do, by who casts them: the hero you play, companions, enemies, neutral creatures or traps. Shorten (or lengthen) root, stun and fear, weaken (or strengthen) the changes of attack, defence and speed, and the damage. Single player only.',
+    description = 'Changes what spells do, by who casts them: the hero you play, companions, enemies, neutral creatures or traps. Shorten (or lengthen) root, stun and fear, weaken (or strengthen) the changes of attack, defence and speed, and the damage, and give your heroes a pause after a root or stun. Single player only.',
     settings = settings,
 }

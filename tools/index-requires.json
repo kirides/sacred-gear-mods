@@ -102,7 +102,7 @@
     "sacred-gear>=0.15.4"
   ],
   "spell-tuning": [
-    "sacred-gear>=0.15.4"
+    "sacred-gear>=0.26.0"
   ],
   "twitch_integration": [
     "sacred-gear>=0.15.4"
