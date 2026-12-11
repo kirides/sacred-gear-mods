@@ -219,6 +219,9 @@ end))
 -- ui/tracker.rml (the game theme): a model of ready-made strings; each frame writes what changed.
 local doc
 local shown = true
+-- The model is made anew a few times a second and at once after the player did something, not every frame (making it is what
+-- costs; the document is drawn every frame all the same).
+local REBUILD, built = 0.25, -1e9
 local last = {}          -- what the model holds now, to write only what changed
 
 local function same(a, b)
@@ -267,7 +270,7 @@ local function load_doc()
     local m = snapshot()
     last = m
     doc, err = gear.ui.rml.load('ui/tracker.rml', {dp = true, model = m, calls = {
-        new_session = guard('new_session', function() begin_session() end),
+        new_session = guard('new_session', function() built = -1e9; begin_session() end),
     }})
     if not doc then gear.log('session tracker: ui/tracker.rml failed: ' .. tostring(err)) end
 end
@@ -278,8 +281,14 @@ gear.on('draw', guard('draw', function(state)
     if state.mode ~= 'game' or state.exclusive or not shown then return end
     if not doc then load_doc() end
     if not doc then return end
-    sync(snapshot())
+    local now = gear.time()
+    if now - built >= REBUILD or ui.edit_mode() then
+        built = now
+        sync(snapshot())
+    end
     doc:draw({layer = 'hud'})
 end))
 
-gear.keys.on('panel', guard('key', function() shown = not shown end))
+gear.keys.on('panel', guard('key', function() shown, built = not shown, -1e9 end))
+
+gear.on('settings.changed', function() built = -1e9 end)

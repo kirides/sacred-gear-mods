@@ -1,3 +1,7 @@
+## v0.6.1 (2026-12-11)
+
+- Improved: the open window costs much less frame time.
+
 ## v0.6.0 (2026-11-30)
 
 - New: art files can carry `zones` (a patch of ground that hurts the creatures standing in it for a while) and `sentries` (a post that picks and hits enemies near it, optionally with a body of its own), started when the art is used or hits; their emitters use the new emitter timing `"when": "zone"`.

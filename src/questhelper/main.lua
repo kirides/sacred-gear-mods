@@ -157,6 +157,9 @@ local ABOUT = 'What this panel can show: quest items (backpack and near you, rea
 
 -- ---- the window: ui/main.rml (the game theme) ----
 local shown = false
+-- The model is made anew a few times a second and at once after the player did something, not every frame (making it is what
+-- costs; the document is drawn every frame all the same).
+local REBUILD, built = 0.25, -1e9
 local doc
 local last = {}
 
@@ -185,7 +188,10 @@ local function load_doc()
     local err
     doc, err = gear.ui.rml.load('ui/main.rml', {dp = true, model = m})
     if not doc then gear.log('quest helper: ui/main.rml failed: ' .. tostring(err)) return end
-    local function on(sel, fn) doc:on(sel, 'click', gear.guard('click ' .. sel, fn)) end
+    local function on(sel, fn)
+        local run = gear.guard('click ' .. sel, fn)
+        doc:on(sel, 'click', function(e) built = -1e9; run(e) end)
+    end
     on('.tab', function(e) local i = tonumber(tostring(e.current):match('^tab(%d+)$')); if i then view.tab = i end end)
     on('#ask', function() ask(true) end)
     on('#refresh', function() ask(true) end)
@@ -193,7 +199,7 @@ local function load_doc()
 end
 
 gear.keys.on('toggle', function()
-    shown = not shown
+    shown, built = not shown, -1e9
     if shown then
         view.opened = true; refresh_near(); ask(true)
     else
@@ -211,11 +217,17 @@ gear.on('draw', function(state)
     if not state or state.mode ~= 'game' or state.exclusive or not shown then return end
     if not doc then load_doc() end
     if not doc then return end
-    for k, v in pairs(snapshot()) do
-        if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+    local now = gear.time()
+    if now - built >= REBUILD or ui.edit_mode() then
+        built = now
+        for k, v in pairs(snapshot()) do
+            if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+        end
     end
     doc:draw({layer = 'hud'})
 end)
+
+gear.on('settings.changed', function() built = -1e9 end)
 
 gear.on('net_caps', function(caps)
     if caps.supported and shown then ask(true) end

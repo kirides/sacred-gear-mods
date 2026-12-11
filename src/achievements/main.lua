@@ -45,6 +45,9 @@ end)
 gear.on('load', function() request() end)
 
 local shown = false
+-- The model is made anew a few times a second and at once after the player did something, not every frame (making it is what
+-- costs; the document is drawn every frame all the same).
+local REBUILD, built = 0.25, -1e9
 
 -- keep the panel's numbers fresh while it is open
 gear.every(30, function()
@@ -52,7 +55,7 @@ gear.every(30, function()
 end)
 
 gear.keys.on('panel', function()
-    shown = not shown
+    shown, built = not shown, -1e9
     if shown then request() end
 end)
 
@@ -106,8 +109,14 @@ gear.on('draw', function(st)
         doc, err = ui.rml.load('ui/panel.rml', {dp = true, model = m})
         if not doc then gear.log('achievements: ui/panel.rml failed: ' .. tostring(err)) return end
     end
-    for k, v in pairs(snapshot()) do
-        if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+    local now = gear.time()
+    if now - built >= REBUILD or ui.edit_mode() then
+        built = now
+        for k, v in pairs(snapshot()) do
+            if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+        end
     end
     doc:draw({layer = 'hud'})
 end)
+
+gear.on('settings.changed', function() built = -1e9 end)

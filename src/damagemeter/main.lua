@@ -484,6 +484,9 @@ end
 -- ready-made strings; each frame writes what changed.
 local doc
 local shown = false
+-- The model is made anew a few times a second and at once after the player did something, not every frame (making it is what
+-- costs; the document is drawn every frame all the same).
+local REBUILD, built = 0.2, -1e9
 local last = {}
 
 local function sorted_rows(list)
@@ -578,8 +581,8 @@ local function load_doc()
     local m = snapshot()
     last = m
     doc, err = ui.rml.load('ui/meter.rml', {dp = true, model = m, calls = {
-        next_view = guard('next_view', go_next_view),
-        reset = guard('reset', reset),
+        next_view = guard('next_view', function() built = -1e9; go_next_view() end),
+        reset = guard('reset', function() built = -1e9; reset() end),
     }})
     if not doc then gear.log('damage meter: ui/meter.rml failed: ' .. tostring(err)) end
 end
@@ -589,16 +592,22 @@ gear.on('draw', guard('draw', function(state)
     if state.mode ~= 'game' or state.exclusive or not shown then return end
     if not doc then load_doc() end
     if not doc then return end
-    for k, v in pairs(snapshot()) do
-        if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+    local now = gear.time()
+    if now - built >= REBUILD or ui.edit_mode() then
+        built = now
+        for k, v in pairs(snapshot()) do
+            if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+        end
     end
     doc:draw({layer = 'hud'})
 end))
 
-local function toggle() shown = not shown end
+local function toggle() shown, built = not shown, -1e9 end
 gear.keys.on('panel', guard('key', toggle))
-gear.keys.on('reset', guard('key', reset))
-gear.keys.on('view', guard('key', next_view))
+gear.keys.on('reset', guard('key', function() built = -1e9; reset() end))
+gear.keys.on('view', guard('key', function() built = -1e9; next_view() end))
+
+gear.on('settings.changed', function() built = -1e9 end)
 
 -- The controller reaches the same things through its mod menu.
 if ui.menu_item then

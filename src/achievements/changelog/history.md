@@ -1,3 +1,7 @@
+## v0.2.5 (2026-12-11)
+
+- Improved: the open window costs much less frame time.
+
 ## v0.2.4 (2026-11-25)
 
 - New: the mod manager offers to install the Sacred theme along with this mod (optional).

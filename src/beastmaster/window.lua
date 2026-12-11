@@ -11,7 +11,7 @@ function M.new(env)
     local q = ''                        -- the filter text
     local kb = gear.kit.osk and gear.kit.osk{}      -- the on-screen keyboard (gear.kit.osk)
     local function set_q(t)
-        q = t:sub(1, 30)
+        q, refresh_at = t:sub(1, 30), 0
         if doc then doc.model.q_text = q; last.q_text = q end
     end
     local function open_osk(on)
@@ -138,7 +138,10 @@ function M.new(env)
             if t ~= q then q = t; last.q_text = t end
         end})
         if not doc then return end
-        local function on(sel, fn) doc:on(sel, 'click', gear.guard('click ' .. sel, fn)) end
+        local function on(sel, fn)
+            local run = gear.guard('click ' .. sel, fn)
+            doc:on(sel, 'click', function(e) refresh_at = 0; run(e) end)
+        end
         local function type_of(e, prefix) return tonumber(tostring(e.current):match('^' .. prefix .. '%-(%d+)$')) end
         on('[id^=sp-]', function(e)
             local id = type_of(e, 'sp')
@@ -201,7 +204,9 @@ function M.new(env)
 
     local function same(a, b)
         if type(a) ~= 'table' or type(b) ~= 'table' then return a == b end
-        return gear.json.encode(a) == gear.json.encode(b)
+        for k, v in pairs(a) do if not same(v, b[k]) then return false end end
+        for k in pairs(b) do if a[k] == nil then return false end end
+        return true
     end
 
     local function draw()
@@ -215,7 +220,7 @@ function M.new(env)
         if not doc then return end
         local now = gear.time()
         if now >= refresh_at or not next(last) then
-            refresh_at = now + 0.15
+            refresh_at = now + 0.25
             local m = snapshot()
             for k, v in pairs(m) do
                 if not same(v, last[k]) then doc.model[k] = v; last[k] = v end

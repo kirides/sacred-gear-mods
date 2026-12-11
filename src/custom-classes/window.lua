@@ -26,6 +26,9 @@ function M.new(env)
     local sel = {id = nil}
     local shown = false
     local doc
+    -- The model is made anew a few times a second and at once after the player did something, not every frame (making it is what
+    -- costs; the document is drawn every frame all the same).
+    local REBUILD, built = 0.25, -1e9
     local last = {}
     local rows = {}          -- row id ('c1' ...) -> profile id
 
@@ -139,7 +142,10 @@ function M.new(env)
         local err
         doc, err = ui.rml.load('ui/classes.rml', {dp = true, model = m})
         if not doc then gear.log('custom classes: ui/classes.rml failed: ' .. tostring(err)) return end
-        local function on(sel_, fn) doc:on(sel_, 'click', gear.guard('click ' .. sel_, fn)) end
+        local function on(sel_, fn)
+            local run = gear.guard('click ' .. sel_, fn)
+            doc:on(sel_, 'click', function(e) built = -1e9; run(e) end)
+        end
         on('.crow', function(e) local id = rows[tostring(e.current)]; if id then sel.id = id end end)
         on('#reload', function() env.reload() end)
         on('#leave', function() local hr = hero(); if hr then leave(hr) end end)
@@ -158,14 +164,20 @@ function M.new(env)
         if not shown then return end
         if not doc then load_doc() end
         if not doc then return end
-        for k, v in pairs(snapshot()) do
-            if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+        local now = gear.time()
+        if now - built >= REBUILD or ui.edit_mode() then
+            built = now
+            for k, v in pairs(snapshot()) do
+                if not same(v, last[k]) then doc.model[k] = v; last[k] = v end
+            end
         end
         doc:draw({layer = 'hud'})
     end
 
-    return {draw = draw, select = function(id) sel.id = id end,
-        open = function(on) shown = on ~= false end, toggle = function() shown = not shown end}
+    gear.on('settings.changed', function() built = -1e9 end)
+
+    return {draw = draw, select = function(id) sel.id, built = id, -1e9 end,
+        open = function(on) shown, built = on ~= false, -1e9 end, toggle = function() shown, built = not shown, -1e9 end}
 end
 
 return M
