@@ -597,7 +597,10 @@ function M.new(env)
         doc:draw({layer = 'hud'})
         if m then
             local e = m.pop.open and doc:query('#party-pop')
+            local was_h = pop_rect and pop_rect.h
             pop_rect = e and e:exists() and e:rect() or nil
+            -- the open list is placed by its measured height: measured anew, it moves in the next frame, not at the next rebuild
+            if pop_rect and pop_rect.h ~= was_h then built = 0 end
         end
     end
 

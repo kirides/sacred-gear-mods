@@ -229,7 +229,10 @@ function M.new(env)
         doc:draw({layer = 'hud'})
         if kb then kb:draw() end
         local pe = last.pop and last.pop.open and doc:query('#beasts-pop')
+        local was_h = pop_rect and pop_rect.h
         pop_rect = pe and pe:exists() and pe:rect() or nil
+        -- the open list is placed by its measured height: measured anew, it moves in the next frame, not at the next rebuild
+        if pop_rect and pop_rect.h ~= was_h then refresh_at = 0 end
     end
 
     -- For the self test: sets the filter text and returns the names that remain.
