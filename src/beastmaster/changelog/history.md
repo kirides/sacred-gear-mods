@@ -1,4 +1,4 @@
-## v0.5.2 (2026-12-10)
+## v0.5.2 (2026-12-11)
 
 - Improved: the closed beastmaster window costs no frame time.
 - Improved: the open window costs less frame time and no longer causes small hitches.

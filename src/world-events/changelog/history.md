@@ -1,7 +1,6 @@
-## v0.4.1 (2026-12-10)
+## v0.4.1 (2026-12-11)
 
-- Improved: the event pills cost less frame time while a timer is running.
-- Improved: less frame time for the event pills in general.
+- Improved: the event pills cost less frame time, especially while a timer is running.
 
 ## v0.4.0 (2026-11-30)
 

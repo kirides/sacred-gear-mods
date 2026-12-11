@@ -2,7 +2,7 @@
 return {
     id = 'sector-tools',
     name = 'Sector tools',
-    version = '0.1.0',
+    version = '0.1.1',
     author = 'kirides',
     recommended = {'sacred-theme'}, -- optional: the look of the game for the windows (the manager offers it on install)
     description = 'For server admins: shows the sector you stand in (id, grid cell, position), draws sector boundaries on the ground, records the sectors you walk through into a named area and copies a ready-to-paste line for the server\'s world_events.lua.',
