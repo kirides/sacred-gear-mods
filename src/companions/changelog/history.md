@@ -1,3 +1,8 @@
+## v0.9.2 (2026-12-29)
+
+- Fixed: portraits of a companion with another look now match it: picking one of the game's soldiers, mages or other variants no longer always showed the first one, and a skin chosen under *Skin* gets its own portrait where the game has one.
+- Improved: a creature picked under *Looks like* wears its own skin; a skin chosen before is reset.
+
 ## v0.9.1 (2026-12-24)
 
 - Fixed: with "Always on", a buff is cast again right after it runs out; before, the first new cast was often lost and only its cooldown started.
