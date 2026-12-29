@@ -179,7 +179,7 @@ end
 
 -- The tactics a hero file carries: kept next to the file (per mod, all savegames) when a hero is kept, given back when they are
 -- brought again, so a hero keeps their tactics from one session to the next.
-local TACTIC_KEYS = {'name', 'behaviour', 'style', 'abilities', 'always', 'order', 'flee', 'reposition', 'model', 'scale', 'skin'}
+local TACTIC_KEYS = {'name', 'behaviour', 'style', 'abilities', 'always', 'order', 'flee', 'reposition', 'model', 'model_type', 'scale', 'skin'}
 local function tactics_copy(r)
     local t = {}
     for _, k in ipairs(TACTIC_KEYS) do
@@ -259,6 +259,59 @@ end
 local skinned = {}    -- hero id -> the texture name set with the model ('' none)
 local dead_since    -- clock the leader was first seen dead (nil while alive)
 local scaled = {}     -- hero id -> the scale last set (the game forgets scales with the savegame: cleared on session.start)
+
+-- Several creature types share a model and differ in skin, name and portrait (31 soldiers). A type record holds its skin as an
+-- index into Texture.pak (+0x08), which is the low 16 bits of the image id gear.ui.texture_image gives for that texture.
+local CREATURE_KIND, TYPE_TEXTURE = 3, 0x08
+local variants, texture_by_index    -- model name -> {type id, ...}; Texture.pak index -> texture name (both built on first use)
+
+local function type_texture(id)
+    local r = gear.data.object_types:get(id)
+    return r and r:u32(TYPE_TEXTURE) or 0
+end
+
+local function texture_name(index)
+    if index == 0 or not gear.ui.texture_names then return nil end
+    if not texture_by_index then
+        texture_by_index = {}
+        for _, name in ipairs(gear.ui.texture_names()) do
+            local image = gear.ui.texture_image(name)
+            if image then texture_by_index[image % 0x10000] = name end
+        end
+    end
+    return texture_by_index[index]
+end
+
+-- The type picked in "Looks like", else (a look saved before the type was kept) the first type of the model; nil without a look.
+local function look_type(r)
+    local types = gear.data.object_types
+    local first = r.model and types:resolve(r.model) or nil
+    if first and r.model_type and types:name(r.model_type) == types:name(first) then return r.model_type end
+    return first
+end
+
+-- The type of the same model that wears texture `name`, so that the portraits show that one (Sacred Gear shows the model
+-- type's portrait where the game has one); `id` itself if it wears it or none does.
+local function type_wearing(id, name)
+    local types = gear.data.object_types
+    local image = gear.ui.texture_image(name)
+    if not image or type_texture(id) == image % 0x10000 then return id end
+    if not variants then
+        variants = {}
+        for t = 1, types:count() - 1 do
+            if types:kind(t) == CREATURE_KIND then
+                local model = (types:name(t) or ''):upper()
+                variants[model] = variants[model] or {}
+                table.insert(variants[model], t)
+            end
+        end
+    end
+    for _, t in ipairs(variants[(types:name(id) or ''):upper()] or {}) do
+        if type_texture(t) == image % 0x10000 then return t end
+    end
+    return id
+end
+
 local function apply_models()
     local types = gear.data.object_types
     for _, c in ipairs(party.heroes()) do
@@ -270,18 +323,23 @@ local function apply_models()
         end
         if c.set_model then
             local r = record(c.id)
-            local want = r.model and types:resolve(r.model) or nil
-            if want == nil and r.model then r.model = nil; store:changed() end   -- a type this game does not have
+            local want = look_type(r)
+            if want == nil and r.model then r.model, r.model_type = nil, nil; store:changed() end   -- a type this game does not have
+            -- Some bodies (ogres, the fire troll) get their skin from the object the game made for them and draw untextured on a hero: a
+            -- texture of the game's Texture.pak is set as well: the chosen one, else the picked type's, else the one named like the
+            -- model file. A body with no such texture keeps its own.
+            local skin = ''
+            if want and r.model and c.set_texture and gear.ui and gear.ui.texture_image then
+                local name = r.skin and tostring(r.skin):upper() or (r.model_type and texture_name(type_texture(want)))
+                    or (tostring(r.model):gsub('%.%w+$', ''):upper() .. '.TGA')
+                if gear.ui.texture_image(name) then
+                    skin = name
+                    want = type_wearing(want, name)
+                end
+            end
             if (c:model() or nil) ~= want then
                 local ok, err = c:set_model(want)
                 if not ok then note('model of ' .. tostring(c.id) .. ': ' .. tostring(err)) end
-            end
-            -- Some bodies (ogres, the fire troll) get their skin from the object the game made for them and draw untextured on a hero: the
-            -- model's own texture of the game's Texture.pak (named like the model file) is set as well. A body with no such texture keeps its own.
-            local skin = ''
-            if want and r.model and c.set_texture and gear.ui and gear.ui.texture_image then
-                local name = r.skin and tostring(r.skin):upper() or (tostring(r.model):gsub('%.%w+$', ''):upper() .. '.TGA')
-                if gear.ui.texture_image(name) then skin = name end
             end
             if (skinned[c.id] or '') ~= skin or (skin ~= '' and (c:model() or nil) ~= want) then
                 skinned[c.id] = skin
@@ -295,13 +353,13 @@ end
 
 local function model_label(c)
     local r = record(c.id)
-    local id = r.model and gear.data.object_types:resolve(r.model)
+    local id = look_type(r)
     return id and gear.data.object_types:label(id) or nil
 end
 
-local function set_model_of(c, internal)
+local function set_model_of(c, internal, type_id)
     local r = record(c.id)
-    r.model = internal
+    r.model, r.model_type, r.skin = internal, type_id, nil     -- a newly picked look comes with its own skin
     store:changed()
     apply_models()
 end
@@ -357,7 +415,7 @@ local function pick_model(c)
     if not gear.lookup or not c.set_model then return toast('This needs a newer Sacred Gear (creature models)') end
     gear.lookup.open('creature_type', {
         title = 'Looks of ' .. name_of(c),
-        done = function(_, thing) if thing and thing.internal then set_model_of(c, thing.internal) end end,
+        done = function(_, thing) if thing and thing.internal then set_model_of(c, thing.internal, thing.id) end end,
     })
 end
 
@@ -405,7 +463,7 @@ local function recruit(class)
     r.fallen = nil
     r.behaviour = nil
     r.abilities = {}
-    r.kept, r.order, r.flee, r.reposition, r.style, r.model, r.scale, r.skin = nil, nil, nil, nil, nil, nil, nil, nil
+    r.kept, r.order, r.flee, r.reposition, r.style, r.model, r.model_type, r.scale, r.skin = nil, nil, nil, nil, nil, nil, nil, nil, nil
     r.always = nil
     r.name = default_name(c)
     store:changed()
@@ -452,7 +510,7 @@ local function bring(f)
     r.fallen = nil
     r.purse = nil
     r.abilities = {}
-    r.kept, r.order, r.flee, r.reposition, r.style, r.model, r.scale, r.skin = nil, nil, nil, nil, nil, nil, nil, nil
+    r.kept, r.order, r.flee, r.reposition, r.style, r.model, r.model_type, r.scale, r.skin = nil, nil, nil, nil, nil, nil, nil, nil, nil
     r.always = nil
     local file_name = clean_name(f.name)
     r.name = (file_name ~= '' and file_name ~= 'Anonymous') and clean_name(file_name:sub(1, 30)) or default_name(c)
